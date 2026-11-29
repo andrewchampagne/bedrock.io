@@ -1,0 +1,27 @@
+{
+  "name": "bedrock",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "test:e2e": "python .claude/skills/webapp-testing/scripts/with_server.py --server \"npx vite --port 5174 --strictPort --bypass-lock\" --port 5174 --timeout 60 -- python tests/e2e/e2e_test.py http://localhost:5174",
+    "prompts:draft": "tsx scripts/generate-prompts.ts",
+    "prompts:check": "tsx scripts/prompts-check.ts",
+    "prompts:accept": "tsx scripts/prompts-check.ts --accept",
+    "prompts:expand": "tsx scripts/expand-prompts.ts",
+    "prompts:expand-accept": "tsx scripts/expand-accept.ts"
+  },
+  "devDependencies": {
+    "@anthropic-ai/sdk": "^1.14.0",
+    "@types/node": "^26.6.11",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.0",
+    "vitest": "^5.1.2",
+    "zod": "^4.6.7"
+  }
+}
