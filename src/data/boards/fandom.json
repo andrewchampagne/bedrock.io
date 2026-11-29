@@ -1,0 +1,142 @@
+{
+  "category": "fandom",
+  "buckets": {
+    "anime": {
+      "aot-fan-favourites": {
+        "q": "Fan-favourite Attack on Titan characters",
+        "kind": "fan",
+        "difficulty": "hard",
+        "top": ["Levi Ackerman|Levi|Captain Levi","Eren Yeager|Eren|Eren Jaeger","Mikasa Ackerman|Mikasa","Armin Arlert|Armin","Erwin Smith|Erwin|Commander Erwin","Hange Zoë|Hange|Hanji|Hanji Zoe"],
+        "near": ["Jean Kirstein","Reiner Braun","Sasha Blouse","Historia Reiss"],
+        "source": "Fan consensus across official and fan polls; Levi tops nearly all of them. Jean is the closest call at #7."
+      },
+      "best-selling-manga": {
+        "q": "Best-selling manga series of all time",
+        "kind": "stat",
+        "difficulty": "hard",
+        "asOf": 2026,
+        "top": ["One Piece","Doraemon","Golgo 13|Golgo Thirteen|Golgo","Detective Conan|Case Closed|Meitantei Conan|Conan","Dragon Ball|Dragonball|Dragon Ball Z|DBZ","Naruto"],
+        "near": ["Demon Slayer|Kimetsu no Yaiba","Slam Dunk","KochiKame","Jujutsu Kaisen|JJK"],
+        "source": "Copies in circulation per Wikipedia's best-selling manga list (2026): One Piece 600M, Doraemon 300M, Golgo 13 300M, Detective Conan 270M, Dragon Ball 260M, Naruto 250M. Demon Slayer (220M, Jul 2025) is #7 and still climbing, so re-check this cut yearly."
+      },
+      "highest-grossing-anime-films": {
+        "q": "Highest-grossing anime films worldwide",
+        "kind": "stat",
+        "difficulty": "hard",
+        "asOf": 2026,
+        "top": ["Demon Slayer: Infinity Castle|Infinity Castle|Demon Slayer Infinity Castle|Kimetsu no Yaiba Infinity Castle","Demon Slayer: Mugen Train|Mugen Train|Demon Slayer Mugen Train|Infinity Train|Kimetsu no Yaiba Mugen Train","Your Name|Kimi no Na wa","Spirited Away|Sen to Chihiro","Suzume|Suzume no Tojimari","The Boy and the Heron|How Do You Live"],
+        "near": ["The First Slam Dunk|Slam Dunk","One Piece Film: Red|One Piece Red|Film Red","Howl's Moving Castle","Princess Mononoke"],
+        "source": "Worldwide grosses (Wikipedia list, 2026): Infinity Castle $794M, Mugen Train $526M, Your Name $409M, Spirited Away $401M, Suzume $315M, The Boy and the Heron $294M. The First Slam Dunk is #7 on $279M. A bare 'Demon Slayer' guess is treated as vague, not a miss."
+      },
+      "one-piece-world-poll-2026": {
+        "q": "Most popular One Piece characters (2026 world poll)",
+        "kind": "fan",
+        "difficulty": "hard",
+        "asOf": 2026,
+        "top": ["Monkey D. Luffy|Luffy|Straw Hat Luffy","Roronoa Zoro|Zoro|Zolo|Roronoa Zolo|Roronoa","Sanji|Vinsmoke Sanji|Black Leg Sanji","Nami|Cat Burglar Nami","Trafalgar Law|Law|Trafalgar D. Water Law|Trafalgar","Nico Robin|Robin|Nico"],
+        "near": ["Portgas D. Ace|Ace","Shanks|Red-Haired Shanks|Red Hair Shanks","Dracule Mihawk|Mihawk","Crocodile|Sir Crocodile"],
+        "source": "One Piece 2nd World Top 100 (WT100) character poll, final results 23 Aug 2026 (Anime News Network): Luffy, Zoro, Sanji, Nami, Law, Robin. Ace is #7 and Shanks #8."
+      }
+    },
+    "characters": {
+      "infinity-stones": {
+        "q": "The Infinity Stones",
+        "kind": "set",
+        "difficulty": "medium",
+        "top": ["Space Stone|Space|Tesseract","Mind Stone|Mind","Reality Stone|Reality|Aether","Power Stone|Power|Orb","Time Stone|Time|Eye of Agamotto","Soul Stone|Soul"],
+        "near": ["Infinity Gauntlet","Ego Stone","Mjolnir"],
+        "source": "Marvel Cinematic Universe; listed in order of first on-screen appearance."
+      },
+      "mario-party-original-six": {
+        "q": "Playable characters in the original Mario Party",
+        "kind": "set",
+        "difficulty": "medium",
+        "top": ["Mario","Luigi","Princess Peach|Peach","Yoshi","Wario","Donkey Kong|DK"],
+        "near": ["Bowser","Toad","Princess Daisy|Daisy","Waluigi"],
+        "source": "Mario Party (N64, 1998) has six playable characters. Bowser and Toad appear only as villain and host; Daisy and Waluigi became playable in Mario Party 3."
+      },
+      "pokedex-first-six": {
+        "q": "The first six Pokémon in the National Pokédex",
+        "kind": "set",
+        "difficulty": "medium",
+        "top": ["Bulbasaur","Ivysaur","Venusaur","Charmander","Charmeleon","Charizard"],
+        "near": ["Squirtle","Pikachu","Wartortle","Blastoise"],
+        "source": "National Pokédex #001-#006: the Bulbasaur and Charmander evolution lines. Squirtle is #007."
+      }
+    },
+    "comics": {
+      "avengers-2012-six": {
+        "q": "The six heroes of The Avengers (2012)",
+        "kind": "set",
+        "difficulty": "easy",
+        "top": ["Iron Man|Tony Stark|Stark|Tony","Captain America|Cap|Steve Rogers|Rogers|Steve","Thor|Thor Odinson","Hulk|Bruce Banner|Banner|Bruce|Incredible Hulk","Black Widow|Natasha Romanoff|Natasha|Romanoff|Nat|Natasha Romanova","Hawkeye|Clint Barton|Barton|Clint"],
+        "near": ["Nick Fury","Loki","Spider-Man","Black Panther"],
+        "source": "Marvel's The Avengers (2012): the six founding heroes of the MCU team."
+      },
+      "justice-league-2017-six": {
+        "q": "The six heroes of Justice League (2017)",
+        "kind": "set",
+        "difficulty": "easy",
+        "top": ["Batman|Bruce Wayne|Bruce|Wayne","Wonder Woman|Diana Prince|Diana","The Flash|Flash|Barry Allen|Barry","Aquaman|Arthur Curry|Arthur","Cyborg|Victor Stone|Vic Stone|Victor","Superman|Clark Kent|Clark|Kal-El"],
+        "near": ["Green Lantern","Martian Manhunter","Steppenwolf","Lex Luthor"],
+        "source": "The team in Justice League (2017) and Zack Snyder's Justice League (2021). Green Lantern, a founding member in the comics, is not on the film team."
+      },
+      "sinister-six-original": {
+        "q": "The original Sinister Six (1964)",
+        "kind": "set",
+        "difficulty": "medium",
+        "top": ["Doctor Octopus|Doc Ock|Dr. Octopus|Otto Octavius|Doc Oc","Vulture|Adrian Toomes","Electro|Max Dillon","Kraven the Hunter|Kraven|Sergei Kravinoff","Mysterio|Quentin Beck","Sandman|Flint Marko"],
+        "near": ["Green Goblin","Venom","Lizard","Rhino","Scorpion"],
+        "source": "The Amazing Spider-Man Annual #1 (1964): Doctor Octopus, Vulture, Electro, Kraven the Hunter, Mysterio and Sandman."
+      }
+    },
+    "franchises": {
+      "best-selling-video-game-franchises": {
+        "q": "Best-selling video game franchises",
+        "kind": "stat",
+        "difficulty": "easy",
+        "asOf": 2026,
+        "top": ["Mario|Super Mario|Super Mario Bros.","Tetris","Pokémon","Grand Theft Auto|GTA","Call of Duty|COD","Minecraft"],
+        "near": ["FIFA|EA Sports FC|EA FC","Assassin's Creed","Resident Evil","Final Fantasy"],
+        "source": "Wikipedia list of best-selling video game franchises (2026): Mario 908M, Tetris 520M, Pokémon 515M, Grand Theft Auto 512M, Call of Duty 500M, Minecraft 425M. FIFA/EA Sports FC is #7 on 325M."
+      }
+    },
+    "video-games": {
+      "best-selling-nintendo-consoles": {
+        "q": "Nintendo's best-selling consoles",
+        "kind": "stat",
+        "difficulty": "easy",
+        "asOf": 2026,
+        "top": ["Nintendo Switch|Switch|Switch OLED|Switch Lite","Nintendo DS|DS|NDS|DS Lite|DSi","Game Boy|Gameboy|Game Boy Color|Gameboy Color|GBC|GB","Wii|Nintendo Wii","Game Boy Advance|GBA|Gameboy Advance|GBA SP","Nintendo 3DS|3DS|3DS XL|2DS|New 3DS"],
+        "near": ["NES|Nintendo Entertainment System|Famicom","Super Nintendo|SNES|Super Famicom","Nintendo 64|N64","GameCube|Nintendo GameCube","Nintendo Switch 2|Switch 2","Wii U"],
+        "source": "Nintendo lifetime hardware sales: Switch 155.4M (Dec 2025, passing the DS), DS 154.0M, Game Boy/Game Boy Color 118.7M, Wii 101.6M, Game Boy Advance 81.5M, 3DS 75.9M. Next is the NES on 61.9M. Switch 2 (2025) is far below the cut."
+      },
+      "best-selling-playstation-consoles": {
+        "q": "Best-selling PlayStation consoles",
+        "kind": "stat",
+        "difficulty": "easy",
+        "asOf": 2026,
+        "top": ["PlayStation 2|PS2|PlayStation Two","PlayStation 4|PS4|PlayStation Four","PlayStation|PS1|PSX|PS One|Original PlayStation|PlayStation 1|PlayStation One","PlayStation 5|PS5|PlayStation Five","PlayStation 3|PS3|PlayStation Three","PlayStation Portable|PSP"],
+        "near": ["PlayStation Vita|PS Vita|Vita","PlayStation Portal|PS Portal","PlayStation TV|PS TV","PocketStation"],
+        "source": "Sony lifetime sales: PS2 over 160M, PS4 about 117M, PS1 102.5M, PS5 90M+ and still selling (passed the PS3 in 2025), PS3 about 87M, PSP about 80M (est.). PS Vita sold an estimated 10-15M, far below the cut."
+      },
+      "best-selling-video-games": {
+        "q": "Best-selling video games of all time",
+        "kind": "stat",
+        "difficulty": "medium",
+        "asOf": 2026,
+        "top": ["Tetris","Minecraft","Grand Theft Auto V|GTA V|GTA 5|Grand Theft Auto 5|GTA","Red Dead Redemption 2|RDR2|Red Dead 2|Red Dead Redemption II|Red Dead","Wii Sports","Mario Kart 8|Mario Kart 8 Deluxe|MK8|MK8D|Mario Kart"],
+        "near": ["PUBG: Battlegrounds|PUBG|PlayerUnknown's Battlegrounds","Terraria","The Elder Scrolls V: Skyrim|Skyrim","The Witcher 3: Wild Hunt|Witcher 3","Super Mario Bros.","Mario Kart Wii"],
+        "source": "Wikipedia list of best-selling video games (2026): Tetris 520M (all versions), Minecraft 425M, GTA V 235M, Red Dead Redemption 2 89M, Wii Sports 82.9M, Mario Kart 8/Deluxe 80.5M. PUBG is #7 on 75M, frozen since it went free-to-play."
+      },
+      "mass-effect-1-squad": {
+        "q": "Squadmates in the original Mass Effect (2007)",
+        "kind": "set",
+        "difficulty": "hard",
+        "top": ["Kaidan Alenko|Kaidan|Alenko","Ashley Williams|Ashley|Ash|Williams","Garrus Vakarian|Garrus|Vakarian","Tali'Zorah|Tali|Tali Zorah|Tali'Zorah nar Rayya","Urdnot Wrex|Wrex|Urdnot","Liara T'Soni|Liara|T'Soni"],
+        "near": ["Commander Shepard|Shepard","Joker|Jeff Moreau","Saren Arterius|Saren","Mordin Solus|Mordin"],
+        "source": "Mass Effect (2007): the six recruitable squad members. Joker pilots the Normandy but never joins the ground squad; Mordin arrives in Mass Effect 2."
+      }
+    }
+  }
+}

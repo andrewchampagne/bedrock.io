@@ -1,0 +1,150 @@
+{
+  "category": "sports",
+  "buckets": {
+    "american-football": {
+      "most-super-bowl-appearances": {
+        "q": "Most Super Bowl appearances",
+        "kind": "stat",
+        "difficulty": "medium",
+        "asOf": 2026,
+        "top": ["New England Patriots|Patriots|Pats|New England","Dallas Cowboys|Cowboys|Dallas","Pittsburgh Steelers|Steelers|Pittsburgh","Denver Broncos|Broncos|Denver","San Francisco 49ers|49ers|Niners|San Francisco|Forty-Niners","Kansas City Chiefs|Chiefs|Kansas City|KC"],
+        "near": ["Green Bay Packers","New York Giants","Philadelphia Eagles","Las Vegas Raiders"],
+        "source": "Through Super Bowl LX (Feb 2026, Seahawks beat Patriots): Patriots 12, Cowboys, Steelers, Broncos, 49ers 8, Chiefs 7; Packers, Giants, Eagles, Raiders, Dolphins, Rams, Washington 5."
+      },
+      "most-super-bowl-mvps": {
+        "q": "Most Super Bowl MVP awards",
+        "kind": "stat",
+        "difficulty": "hard",
+        "asOf": 2026,
+        "top": ["Tom Brady|Brady|TB12","Joe Montana|Montana","Patrick Mahomes|Mahomes","Terry Bradshaw|Bradshaw","Bart Starr|Starr","Eli Manning|Eli|Manning"],
+        "near": ["Peyton Manning","Jerry Rice","John Elway","Steve Young"],
+        "source": "Brady 5, Montana 3, Mahomes 3, Bradshaw, Starr and Eli Manning 2; every other MVP has one (Kenneth Walker III won LX in 2026)."
+      }
+    },
+    "basketball": {
+      "shaquille-oneal-nba-teams": {
+        "q": "NBA teams Shaquille O'Neal played for",
+        "kind": "set",
+        "difficulty": "hard",
+        "top": ["Orlando Magic|Magic|Orlando","Los Angeles Lakers|Lakers|LA Lakers","Miami Heat|Heat|Miami","Phoenix Suns|Suns|Phoenix","Cleveland Cavaliers|Cavaliers|Cavs|Cleveland","Boston Celtics|Celtics|Boston"],
+        "near": ["LSU Tigers","Sacramento Kings","Houston Rockets","Chicago Bulls"],
+        "source": "Shaq's NBA career 1992-2011 in order: Magic, Lakers, Heat, Suns, Cavaliers, Celtics. LSU was his college team."
+      }
+    },
+    "olympics": {
+      "olympic-flag-colours": {
+        "q": "Colours on the Olympic flag",
+        "kind": "set",
+        "difficulty": "easy",
+        "top": ["Blue","Yellow","Black","Green","Red","White"],
+        "near": ["Orange","Purple","Gold","Silver"],
+        "source": "Olympic Charter: five interlaced rings (blue, yellow, black, green, red) on a white field. Rings in official order, then the background."
+      },
+      "paris-2024-medal-table": {
+        "q": "Countries with the most medals at Paris 2024",
+        "kind": "stat",
+        "difficulty": "medium",
+        "asOf": 2024,
+        "top": ["United States|USA|US|America|United States of America|Team USA","China|PRC","Great Britain|GB|Team GB|Britain|United Kingdom|UK|England","France","Australia|Aus","Japan"],
+        "near": ["Italy","Netherlands|Holland","Germany","South Korea|Korea"],
+        "source": "Paris 2024 medal table by total medals: USA 126, China 91, GB 65, France 64, Australia 53, Japan 45; next Italy 40, Netherlands 34, Germany 33, South Korea 32."
+      },
+      "summer-olympic-hosts-since-2001": {
+        "q": "Summer Olympics host cities since 2001",
+        "kind": "set",
+        "difficulty": "easy",
+        "asOf": 2026,
+        "top": ["Athens|Greece","Beijing|Peking|China","London|United Kingdom|UK|Great Britain|Britain|England","Rio de Janeiro|Rio|Brazil","Tokyo|Japan","Paris|France"],
+        "near": ["Sydney","Los Angeles","Brisbane","Atlanta"],
+        "source": "Athens 2004, Beijing 2008, London 2012, Rio 2016, Tokyo 2020 (held 2021), Paris 2024. Sydney 2000 is the trap; LA 2028 is still to come. Host countries accepted as aliases."
+      }
+    },
+    "records": {
+      "most-f1-drivers-titles": {
+        "q": "Most Formula 1 drivers' world titles",
+        "kind": "stat",
+        "difficulty": "medium",
+        "asOf": 2026,
+        "top": ["Lewis Hamilton|Hamilton","Michael Schumacher|Schumacher|Schumi","Juan Manuel Fangio|Fangio","Alain Prost|Prost","Sebastian Vettel|Vettel","Max Verstappen|Verstappen|Max"],
+        "near": ["Ayrton Senna","Jackie Stewart","Niki Lauda","Nelson Piquet"],
+        "source": "Hamilton 7, Schumacher 7, Fangio 5, Prost, Vettel and Verstappen 4; next Brabham, Stewart, Lauda, Piquet, Senna 3. Norris won 2025. Any 2026 result keeps the same six (Verstappen could reach 5)."
+      },
+      "most-grand-slam-singles-titles": {
+        "q": "Most Grand Slam singles titles (men or women)",
+        "kind": "stat",
+        "difficulty": "easy",
+        "asOf": 2026,
+        "top": ["Margaret Court|Court|Margaret Smith Court","Novak Djokovic|Djokovic|Novak|Nole","Serena Williams|Serena|Williams","Steffi Graf|Graf|Stefanie Graf","Rafael Nadal|Nadal|Rafa","Roger Federer|Federer"],
+        "near": ["Helen Wills Moody|Helen Wills","Chris Evert","Martina Navratilova","Pete Sampras"],
+        "source": "Major singles titles: Court 24, Djokovic 24, S. Williams 23, Graf 22, Nadal 22, Federer 20; next Wills Moody 19, Evert and Navratilova 18. Djokovic still on 24 after the 2026 US Open (Zverev won RG and USO 2026)."
+      },
+      "most-mens-golf-majors": {
+        "q": "Most major titles in men's professional golf",
+        "kind": "stat",
+        "difficulty": "hard",
+        "asOf": 2026,
+        "top": ["Jack Nicklaus|Nicklaus|Golden Bear","Tiger Woods|Tiger|Woods","Walter Hagen|Hagen","Ben Hogan|Hogan","Gary Player|Player","Tom Watson|Watson"],
+        "near": ["Arnold Palmer","Sam Snead","Gene Sarazen","Harry Vardon"],
+        "source": "Professional majors: Nicklaus 18, Woods 15, Hagen 11, Hogan 9, Player 9, Watson 8; next Vardon, Sarazen, Bobby Jones, Snead, Palmer 7. Leading active players after 2026: McIlroy 6, Koepka 5, Scheffler 4."
+      },
+      "most-tour-de-france-wins": {
+        "q": "Riders with the most Tour de France wins",
+        "kind": "stat",
+        "difficulty": "hard",
+        "asOf": 2026,
+        "top": ["Jacques Anquetil|Anquetil","Eddy Merckx|Merckx","Bernard Hinault|Hinault","Miguel Induráin|Indurain","Tadej Pogačar|Pogacar|Pogi","Chris Froome|Froome"],
+        "near": ["Greg LeMond","Louison Bobet","Philippe Thys","Jonas Vingegaard"],
+        "source": "Official winners: Anquetil, Merckx, Hinault, Induráin and Pogačar 5 (his fifth came in 2026), Froome 4; next Thys, Bobet, LeMond 3. Armstrong's seven were stripped."
+      }
+    },
+    "rugby": {
+      "six-nations-teams": {
+        "q": "Teams in rugby's Six Nations",
+        "kind": "set",
+        "difficulty": "medium",
+        "asOf": 2026,
+        "top": ["England","Ireland","Scotland","Wales|Cymru","France","Italy|Italia"],
+        "near": ["Georgia","New Zealand","South Africa","Argentina"],
+        "source": "Six Nations Championship in joining order: the four Home Nations (1883), France (1910), Italy (2000). Near = common wrong guesses."
+      }
+    },
+    "soccer": {
+      "most-champions-league-titles": {
+        "q": "Clubs with the most Champions League/European Cup wins",
+        "kind": "stat",
+        "difficulty": "medium",
+        "asOf": 2026,
+        "top": ["Real Madrid|Madrid|Real","AC Milan|Milan","Bayern Munich|Bayern|Bayern München|FC Bayern","Liverpool","Barcelona|Barça|FC Barcelona","Ajax|Ajax Amsterdam|AFC Ajax"],
+        "near": ["Inter Milan|Inter|Internazionale","Manchester United|Man United","Paris Saint-Germain|PSG","Juventus"],
+        "source": "Real Madrid 15, Milan 7, Bayern 6, Liverpool 6, Barcelona 5, Ajax 4; next Inter and Manchester United 3. PSG won 2025 and 2026 (2)."
+      },
+      "most-copa-america-titles": {
+        "q": "Most Copa América titles",
+        "kind": "stat",
+        "difficulty": "hard",
+        "asOf": 2024,
+        "top": ["Argentina","Uruguay","Brazil|Brasil","Paraguay","Chile","Peru"],
+        "near": ["Colombia","Bolivia","Mexico","Ecuador"],
+        "source": "CONMEBOL count after the 2024 edition (no edition since): Argentina 16, Uruguay 15, Brazil 9, Paraguay, Chile and Peru 2; next Colombia and Bolivia 1."
+      },
+      "most-world-cup-final-appearances": {
+        "q": "Most times reaching the men's World Cup final",
+        "kind": "stat",
+        "difficulty": "easy",
+        "asOf": 2026,
+        "top": ["Germany|West Germany","Brazil|Brasil","Argentina","Italy|Italia","France","Netherlands|Holland|Dutch"],
+        "near": ["Spain","Uruguay","Hungary","Czechoslovakia"],
+        "source": "Final matches through 2026 (Spain beat Argentina): Germany 8, Brazil 7 (counting the 1950 decider), Argentina 7, Italy 6, France 4, Netherlands 3; Spain, Uruguay, Hungary, Czechoslovakia 2."
+      },
+      "premier-league-big-six": {
+        "q": "The Premier League's Big Six",
+        "kind": "set",
+        "difficulty": "easy",
+        "asOf": 2026,
+        "top": ["Arsenal","Chelsea","Liverpool","Manchester City|Man City|City|MCFC","Manchester United|Man United|Man Utd|Man U|United|MUFC","Tottenham Hotspur|Tottenham|Spurs"],
+        "near": ["Newcastle United","Aston Villa","Everton","West Ham United"],
+        "source": "Standard media/fan label for the six clubs that signed up to the 2021 European Super League. Listed alphabetically."
+      }
+    }
+  }
+}

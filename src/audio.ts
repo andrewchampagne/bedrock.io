@@ -99,6 +99,21 @@ class Sfx {
     this.tone(3100, 0.05, 'square', 0.04, undefined, 0.01);
   }
 
+  /** Boards pried off a billboard slot: a wooden crack, then a rising note
+   *  that climbs with each find on the board. */
+  pry(find: number): void {
+    this.noise(0.09, 0.3, 900, 'bandpass', 0, 400);
+    this.tone(220, 0.05, 'square', 0.08, 140);
+    this.tone(NOTE(find * 2), 0.12, 'triangle', 0.08, undefined, 0.08);
+    this.tone(NOTE(find * 2 + 7), 0.14, 'square', 0.05, undefined, 0.14);
+  }
+
+  /** "Did you mean…?" — a questioning two-note blip. */
+  ask(): void {
+    this.tone(NOTE(7), 0.06, 'square', 0.05);
+    this.tone(NOTE(12), 0.09, 'triangle', 0.05, undefined, 0.07);
+  }
+
   /** Gem chime: more notes, higher and brighter for rarer tiers. */
   gem(tier: number): void {
     const n = 2 + tier;

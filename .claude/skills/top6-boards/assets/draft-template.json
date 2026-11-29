@@ -1,0 +1,17 @@
+{
+  "category": "geo",
+  "note": "One file per batch. Each board names its own category and bucket. Delete this note.",
+  "boards": [
+    {
+      "category": "geo",
+      "bucket": "natural-features",
+      "id": "highest-mountains",
+      "q": "Highest mountains on Earth",
+      "kind": "stat",
+      "difficulty": "hard",
+      "top": ["Mount Everest|Everest|Sagarmatha|Chomolungma", "K2|Mount Godwin-Austen", "Kangchenjunga|Kanchenjunga", "Lhotse", "Makalu", "Cho Oyu"],
+      "near": ["Dhaulagiri", "Manaslu", "Nanga Parbat", "Annapurna"],
+      "source": "Heights above sea level of the 8,000 m peaks"
+    }
+  ]
+}

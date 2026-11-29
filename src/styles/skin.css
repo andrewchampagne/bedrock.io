@@ -235,8 +235,8 @@
 .logo-spark {
   --s: calc(var(--k) * 1px);
   position: absolute;
-  left: calc((var(--gx) - 6) * var(--k) * 1px);
-  top: calc((var(--gy) - 9) * var(--k) * 1px);
+  left: calc(var(--gx) * var(--k) * 1px);
+  top: calc(var(--gy) * var(--k) * 1px);
   width: var(--s);
   height: var(--s);
   background: #fff;
@@ -244,15 +244,39 @@
   animation: twinkle 2.4s steps(1) infinite;
 }
 
+/* a small placard hung under the logo on two chains */
 .tagline {
-  margin: 0;
-  padding: 3px 10px 4px;
+  position: relative;
+  margin: 10px 0 0;
+  padding: 2px 14px 4px;
   font-family: var(--font-body);
   font-size: 22px;
   letter-spacing: 0;
   text-transform: none;
   color: var(--lamp-hot);
-  background: var(--ink);
+  background: var(--wood);
+  box-shadow:
+    inset 0 var(--u) 0 var(--wood-l),
+    inset 0 calc(-1 * var(--u)) 0 var(--wood-d),
+    0 0 0 var(--u) var(--ink-deep),
+    0 calc(2 * var(--u)) 0 var(--u) var(--ink-deep);
+  text-shadow: 0 2px 0 var(--ink-deep);
+}
+
+.tagline-chain {
+  position: absolute;
+  top: -12px;
+  width: calc(2 * var(--u));
+  height: 12px;
+  background: repeating-linear-gradient(to bottom, var(--iron-hl) 0 var(--u), var(--iron-d) var(--u) calc(2 * var(--u)));
+}
+
+.tagline-chain.left {
+  left: 14px;
+}
+
+.tagline-chain.right {
+  right: 14px;
 }
 
 .title-ground .menu {

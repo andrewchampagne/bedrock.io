@@ -1,102 +1,104 @@
-// Builds the seven prompts for each Daily Delve (and Practice runs).
+// Builds the seven boards for each Daily Delve (and Practice runs).
 //
 // How the daily schedule works:
-// - All prompts sit in a queue made of seeded shuffles of the whole bank
-//   ("cycles"). Each day walks the queue from the front and takes the first
-//   prompts that keep the set varied:
-//     · at most 2 prompts from any one theme, and at least 5 themes overall
-//     · at least 2 "wide" prompts (lots of valid answers) and at most 2
-//       "narrow" ones (short finite lists)
+// - Slots follow the difficulty ramp: easy, easy, medium, medium, medium,
+//   hard, hard (config DIFFICULTY_BY_DIG).
+// - All boards sit in a queue made of seeded shuffles of the whole bank
+//   ("cycles"). Each slot takes the first queued board of its difficulty that
+//   keeps the day varied:
+//     · at most 2 boards from any one category, and at least 5 categories
+//     · at most 3 "fan" boards and 2 "set" boards
 //     · nothing used in the last 10 days
-// - Prompts that get skipped stay at the front, so they're first in line
+// - Boards that get skipped stay at the front, so they're first in line
 //   tomorrow. When the queue runs low the next cycle is appended (minus
-//   anything still waiting), so every prompt comes round once per cycle.
+//   anything still waiting), so every board comes round once per cycle.
 // - The schedule is simulated day by day from launch, so it's the same for
-//   everyone and fully determined by the bank. Adding prompts reshapes future
-//   days only — a delve already saved keeps its own prompt list.
+//   everyone and fully determined by the bank. Adding boards reshapes future
+//   days only — a delve already saved keeps its own board list.
 // - Hand-picked overrides for special dates live in data/schedule.json.
 
-import { LAUNCH_DATE, QUESTIONS_PER_DELVE } from '../config';
-import { allMeta, type PromptMeta } from '../data/meta';
+import { DIFFICULTY_BY_DIG, LAUNCH_DATE } from '../config';
+import { BOARDS, type Board, type Difficulty } from '../data/boards';
 import schedule from '../data/schedule.json';
 import { daysBetween } from './daily';
 import { hashString, mulberry32, shuffled } from './rng';
 
 export interface SetRules {
-  size: number;
-  maxPerTheme: number;
-  minThemes: number;
-  minWide: number;
-  maxNarrow: number;
+  /** Difficulty of each slot, in play order. */
+  slots: readonly Difficulty[];
+  maxPerCategory: number;
+  minCategories: number;
+  maxFan: number;
+  maxSet: number;
   cooldownDays: number;
 }
 
-export const DAILY_RULES: SetRules = { size: QUESTIONS_PER_DELVE, maxPerTheme: 2, minThemes: 5, minWide: 2, maxNarrow: 2, cooldownDays: 10 };
+export const DAILY_RULES: SetRules = { slots: DIFFICULTY_BY_DIG, maxPerCategory: 2, minCategories: 5, maxFan: 3, maxSet: 2, cooldownDays: 10 };
 
-interface PickState {
-  picked: string[];
-  themes: Map<string, number>;
-  doubles: number;
-  wide: number;
-  narrow: number;
+export type BoardMeta = Pick<Board, 'id' | 'category' | 'bucket' | 'kind' | 'difficulty'>;
+
+let metaCache: Map<string, BoardMeta> | null = null;
+export function allMeta(): Map<string, BoardMeta> {
+  if (!metaCache) metaCache = new Map(BOARDS.map((b) => [b.id, { id: b.id, category: b.category, bucket: b.bucket, kind: b.kind, difficulty: b.difficulty }]));
+  return metaCache;
 }
 
-/** Strictness levels, tried in order until the set fills (small banks only
- *  ever need the later ones). */
-type Level = 0 | 1 | 2 | 3;
+/** Difficulties to fall back on when a slot's own runs dry. */
+const NEIGHBOURS: Record<Difficulty, Difficulty[]> = { easy: ['medium', 'hard'], medium: ['easy', 'hard'], hard: ['medium', 'easy'] };
 
-function accepts(m: PromptMeta | undefined, s: PickState, r: SetRules, level: Level, coolOk: boolean): boolean {
+interface PickState {
+  picked: (string | null)[];
+  categories: Map<string, number>;
+  doubles: number;
+  fan: number;
+  set: number;
+}
+
+/** Strictness levels, tried in order until a slot fills (small banks only
+ *  ever need the later ones): 0 all rules, 1 ignore cooldown, 2 ignore kind
+ *  caps, 3 ignore category caps, 4 borrow a neighbouring difficulty. */
+type Level = 0 | 1 | 2 | 3 | 4;
+
+function accepts(m: BoardMeta | undefined, want: Difficulty, s: PickState, r: SetRules, level: Level, coolOk: boolean): boolean {
   if (!m || s.picked.includes(m.id)) return false;
+  if (level < 4 ? m.difficulty !== want : !NEIGHBOURS[want].includes(m.difficulty) && m.difficulty !== want) return false;
   if (level < 1 && !coolOk) return false;
-  if (level < 3) {
-    const tc = s.themes.get(m.theme) ?? 0;
-    if (tc >= r.maxPerTheme) return false;
-    if (tc >= 1 && s.doubles >= r.size - r.minThemes) return false;
-  }
   if (level < 2) {
-    if (m.breadth === 'narrow' && s.narrow >= r.maxNarrow) return false;
-    const slotsAfter = r.size - s.picked.length - 1;
-    if (m.breadth !== 'wide' && s.wide + slotsAfter < r.minWide) return false;
+    if (m.kind === 'fan' && s.fan >= r.maxFan) return false;
+    if (m.kind === 'set' && s.set >= r.maxSet) return false;
+  }
+  if (level < 3) {
+    const n = s.categories.get(m.category) ?? 0;
+    if (n >= r.maxPerCategory) return false;
+    if (n >= 1 && s.doubles >= r.slots.length - r.minCategories) return false;
   }
   return true;
 }
 
-function take(m: PromptMeta, s: PickState): void {
-  const tc = s.themes.get(m.theme) ?? 0;
-  if (tc >= 1) s.doubles++;
-  s.themes.set(m.theme, tc + 1);
-  if (m.breadth === 'wide') s.wide++;
-  if (m.breadth === 'narrow') s.narrow++;
-  s.picked.push(m.id);
+function take(m: BoardMeta, slot: number, s: PickState): void {
+  const n = s.categories.get(m.category) ?? 0;
+  if (n >= 1) s.doubles++;
+  s.categories.set(m.category, n + 1);
+  if (m.kind === 'fan') s.fan++;
+  if (m.kind === 'set') s.set++;
+  s.picked[slot] = m.id;
 }
 
-/** Pick a varied set from an ordered candidate list. */
+/** Pick a varied set from an ordered candidate list, one board per slot. */
 export function pickSet(candidates: readonly string[], rules: SetRules, meta = allMeta(), cooledDown: (id: string) => boolean = () => true): string[] {
-  const s: PickState = { picked: [], themes: new Map(), doubles: 0, wide: 0, narrow: 0 };
-  for (const level of [0, 1, 2, 3] as Level[]) {
-    for (const id of candidates) {
-      if (s.picked.length >= rules.size) break;
-      const m = meta.get(id);
-      if (accepts(m, s, rules, level, cooledDown(id))) take(m!, s);
+  const s: PickState = { picked: rules.slots.map(() => null), categories: new Map(), doubles: 0, fan: 0, set: 0 };
+  // Slots fill in play order, each walking the candidates from the front.
+  for (let slot = 0; slot < rules.slots.length; slot++) {
+    const want = rules.slots[slot];
+    for (const level of [0, 1, 2, 3, 4] as Level[]) {
+      const id = candidates.find((c) => accepts(meta.get(c), want, s, rules, level, cooledDown(c)));
+      if (id) {
+        take(meta.get(id)!, slot, s);
+        break;
+      }
     }
-    if (s.picked.length >= rules.size) break;
   }
-  return orderForPlay(s.picked, meta);
-}
-
-/** Open with a wide prompt (an easy warm-up), keep narrow ones away from the
- *  very start, otherwise keep the chosen order. */
-function orderForPlay(ids: string[], meta: Map<string, PromptMeta>): string[] {
-  const wide = ids.findIndex((id) => meta.get(id)?.breadth === 'wide');
-  if (wide > 0) {
-    const [w] = ids.splice(wide, 1);
-    ids.unshift(w);
-  }
-  if (ids.length > 2 && meta.get(ids[1])?.breadth === 'narrow') {
-    const swap = ids.findIndex((id, i) => i > 1 && meta.get(id)?.breadth !== 'narrow');
-    if (swap > 0) [ids[1], ids[swap]] = [ids[swap], ids[1]];
-  }
-  return ids;
+  return s.picked.filter((id): id is string => !!id);
 }
 
 class DailyScheduler {
@@ -112,7 +114,7 @@ class DailyScheduler {
 
   private refill(): void {
     const inQueue = new Set(this.queue);
-    const fresh = shuffled(this.ids, mulberry32(hashString(`bedrock-daily-cycle-${this.cycle++}`)));
+    const fresh = shuffled(this.ids, mulberry32(hashString(`bedrock-top6-cycle-${this.cycle++}`)));
     for (const id of fresh) if (!inQueue.has(id)) this.queue.push(id);
   }
 
@@ -124,20 +126,21 @@ class DailyScheduler {
 
   private build(day: number): string[] {
     const meta = allMeta();
+    const size = this.rules.slots.length;
     const forced = this.overrides.get(day)?.filter((id) => meta.has(id));
-    if (forced && forced.length >= this.rules.size) {
-      const picked = forced.slice(0, this.rules.size);
+    if (forced && forced.length >= size) {
+      const picked = forced.slice(0, size);
       this.mark(day, picked);
       return picked;
     }
-    while (this.queue.length < this.rules.size * 3 && this.cycle < 10000) this.refill();
+    while (this.queue.length < this.ids.length / 2 && this.cycle < 10000) this.refill();
     const cooled = (id: string) => {
       const last = this.lastUsed.get(id);
       return last === undefined || day - last >= this.rules.cooldownDays;
     };
     // The queue comes first; behind it, everything else from least to most
-    // recently used, so a thin day (say, every wide prompt already taken
-    // this cycle) can still meet the rules before any rule is relaxed.
+    // recently used, so a thin day can still meet the rules before any rule
+    // is relaxed.
     const inQueue = new Set(this.queue);
     const rest = this.ids
       .filter((id) => !inQueue.has(id))
@@ -166,15 +169,18 @@ function getScheduler(): DailyScheduler {
   return scheduler;
 }
 
-/** The seven prompt ids for a given local date key (YYYY-MM-DD). */
+/** The seven board ids for a given local date key (YYYY-MM-DD). */
 export function dailySet(key: string): string[] {
   const day = daysBetween(LAUNCH_DATE, key);
   if (day < 0) return practiceSet(hashString(`before-launch-${key}`));
   return [...getScheduler().day(day)];
 }
 
-/** A varied random set for Practice runs. */
-export function practiceSet(seed = Date.now()): string[] {
-  const ids = [...allMeta().keys()];
-  return pickSet(shuffled(ids, mulberry32(seed >>> 0)), DAILY_RULES);
+/** A varied random set for Practice runs. Boards in `seen` go to the back of
+ *  the line, so regulars keep meeting new ones until the bank runs out. */
+export function practiceSet(seed = Date.now(), seen: ReadonlySet<string> = new Set()): string[] {
+  const ids = shuffled([...allMeta().keys()], mulberry32(seed >>> 0));
+  const fresh = ids.filter((id) => !seen.has(id));
+  const old = ids.filter((id) => seen.has(id));
+  return pickSet([...fresh, ...old], DAILY_RULES);
 }

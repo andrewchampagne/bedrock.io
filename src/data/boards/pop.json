@@ -1,0 +1,147 @@
+{
+  "category": "pop",
+  "buckets": {
+    "awards": {
+      "egot-women": {
+        "q": "Women who've won a competitive EGOT",
+        "kind": "set",
+        "difficulty": "hard",
+        "asOf": 2026,
+        "top": ["Helen Hayes|Hayes","Rita Moreno|Moreno","Audrey Hepburn|Audrey","Whoopi Goldberg|Whoopi|Goldberg","Jennifer Hudson|J Hud","Viola Davis|Viola"],
+        "near": ["Barbra Streisand|Streisand","Liza Minnelli|Minnelli","Cynthia Erivo|Erivo","Julie Andrews"],
+        "source": "Competitive Emmy, Grammy, Oscar and Tony, in order of completion (1977-2023); no other woman had one by Nov 2026. Streisand (special Tony) and Minnelli (Grammy Legend Award) hold honorary pieces only. Hepburn and Davis are left out as aliases so Katharine Hepburn and Bette Davis guesses miss cleanly."
+      },
+      "oscar-acting-nominations-men": {
+        "q": "Men with the most Oscar acting nominations",
+        "kind": "stat",
+        "difficulty": "hard",
+        "asOf": 2026,
+        "top": ["Jack Nicholson|Nicholson","Laurence Olivier|Olivier|Lawrence Olivier","Spencer Tracy|Tracy","Paul Newman|Newman","Al Pacino|Pacino","Denzel Washington|Denzel|Washington"],
+        "near": ["Marlon Brando|Brando","Robert De Niro|De Niro","Jack Lemmon|Lemmon","Peter O'Toole|O'Toole"],
+        "source": "Academy Award acting nominations through the 2026 ceremony: Nicholson 12, Olivier 10, then Tracy, Newman, Pacino and Washington with 9 each. Brando, De Niro, Lemmon and O'Toole have 8."
+      }
+    },
+    "brands": {
+      "most-valuable-brands-2026": {
+        "q": "World's most valuable brands (Interbrand 2026)",
+        "kind": "stat",
+        "difficulty": "medium",
+        "asOf": 2026,
+        "top": ["Apple","Microsoft","Google|Alphabet","Amazon","Samsung","Nvidia"],
+        "near": ["Instagram","Coca-Cola|Coke","Toyota","YouTube"],
+        "source": "Interbrand Best Global Brands 2026 (Oct 2026): Apple $515B down to Nvidia $74.0B at #6; Instagram is #7 at $65.5B, then Coca-Cola $60.3B and Toyota $59.5B."
+      }
+    },
+    "celebrities": {
+      "afi-female-screen-legends": {
+        "q": "AFI's greatest female screen legends",
+        "kind": "fan",
+        "difficulty": "hard",
+        "asOf": 1999,
+        "top": ["Katharine Hepburn|Katharine|Katherine Hepburn|Kate Hepburn","Bette Davis|Bette","Audrey Hepburn|Audrey","Ingrid Bergman|Ingrid|Bergman","Greta Garbo|Garbo|Greta","Marilyn Monroe|Marilyn|Monroe"],
+        "near": ["Elizabeth Taylor|Liz Taylor","Judy Garland","Marlene Dietrich","Joan Crawford"],
+        "source": "AFI's 100 Years...100 Stars (1999), female legends ranks 1-10. Two Hepburns, so the surname is not an alias."
+      },
+      "instagram-most-followed-people": {
+        "q": "Most-followed people on Instagram",
+        "kind": "stat",
+        "difficulty": "medium",
+        "asOf": 2026,
+        "top": ["Cristiano Ronaldo|Ronaldo|Cristiano|CR7","Lionel Messi|Messi","Selena Gomez|Selena","Kylie Jenner|Kylie","Dwayne Johnson|The Rock|Dwayne","Ariana Grande|Ariana"],
+        "near": ["Kim Kardashian","Beyoncé","Khloé Kardashian","Justin Bieber|Bieber"],
+        "source": "Wikipedia's most-followed Instagram accounts, Nov 2026, people only (@instagram itself is #1 overall): Ronaldo 681M down to Ariana Grande 362M; Kim Kardashian is next at 343M."
+      },
+      "kris-jenner-children": {
+        "q": "Kris Jenner's six children",
+        "kind": "set",
+        "difficulty": "easy",
+        "top": ["Kourtney Kardashian|Kourtney|Kourt","Kim Kardashian|Kim|Kim K","Khloé Kardashian|Khloé|Koko","Rob Kardashian|Rob|Robert Kardashian","Kendall Jenner|Kendall","Kylie Jenner|Kylie"],
+        "near": ["Brody Jenner|Brody","Kris Jenner|Kris","Caitlyn Jenner|Caitlyn","Scott Disick"],
+        "source": "Kris Jenner's children in birth order: four with Robert Kardashian (1979-1987), two with Caitlyn Jenner (1995-1997). Brody is Caitlyn's son from an earlier marriage."
+      }
+    },
+    "social-media": {
+      "biggest-social-apps": {
+        "q": "Biggest social & messaging apps by monthly users",
+        "kind": "stat",
+        "difficulty": "easy",
+        "asOf": 2026,
+        "top": ["Facebook|FB","WhatsApp","Instagram|Insta|IG","YouTube|YT","TikTok","WeChat|Weixin"],
+        "near": ["Telegram","Messenger|Facebook Messenger|FB Messenger","Snapchat|Snap","Douyin"],
+        "source": "Monthly active users, 2026: Facebook, WhatsApp and Instagram ~3B each (Meta), YouTube ~2.5B and TikTok ~1.6-1.9B (DataReportal estimates), WeChat ~1.41B (Tencent). Telegram and Messenger (~1B each) trail well behind."
+      },
+      "facebook-original-reactions": {
+        "q": "Facebook's original six reactions (2016)",
+        "kind": "set",
+        "difficulty": "easy",
+        "top": ["Like|Thumbs up","Love|Heart","Haha|Laugh|Laughing|LOL","Wow|Surprised|Shocked","Sad|Crying|Cry","Angry|Mad|Anger"],
+        "near": ["Care|Hug","Thankful|Flower","Pride|Rainbow","Yay"],
+        "source": "Facebook Reactions as launched in February 2016: Like plus Love, Haha, Wow, Sad and Angry. Care was added in 2020; Thankful and Pride were temporary."
+      },
+      "most-downloaded-apps-2010s": {
+        "q": "Most-downloaded apps of the 2010s",
+        "kind": "stat",
+        "difficulty": "hard",
+        "asOf": 2019,
+        "top": ["Facebook|FB","Facebook Messenger|Messenger|FB Messenger","WhatsApp","Instagram|Insta|IG","Snapchat|Snap","Skype"],
+        "near": ["TikTok|Musical.ly","UC Browser","YouTube","Twitter|X.com"],
+        "source": "App Annie's top apps of the decade (2010-2019) by worldwide downloads on iOS and Google Play, games excluded."
+      }
+    },
+    "stage": {
+      "longest-running-broadway-shows": {
+        "q": "Longest-running Broadway shows",
+        "kind": "stat",
+        "difficulty": "medium",
+        "asOf": 2026,
+        "top": ["The Phantom of the Opera|Phantom","Chicago","The Lion King","Wicked","Cats","Les Misérables|Les Mis|Les Miz"],
+        "near": ["A Chorus Line","Oh! Calcutta!","The Book of Mormon","Mamma Mia!"],
+        "source": "Broadway performances as of Nov 2026: Phantom 13,981, Chicago (1996 revival) 11,848, The Lion King 11,473, Wicked 9,011, Cats 7,485, Les Mis 6,680; A Chorus Line is #7 at 6,137. The Book of Mormon (5,835, running) should pass Les Mis around 2028."
+      }
+    },
+    "trends-toys": {
+      "chess-pieces": {
+        "q": "The six kinds of chess piece",
+        "kind": "set",
+        "difficulty": "easy",
+        "top": ["King","Queen","Rook|Castle|Tower","Bishop","Knight|Horse","Pawn"],
+        "near": ["Checker|Draught","Prince","Jester","Soldier"],
+        "source": "Standard chess pieces, back rank from the king outward, then the pawn."
+      },
+      "clue-suspects": {
+        "q": "Suspects in classic Clue (Cluedo)",
+        "kind": "set",
+        "difficulty": "medium",
+        "top": ["Miss Scarlett|Scarlett|Miss Scarlet|Scarlet","Colonel Mustard|Mustard|Col Mustard","Mrs. White|White","Mr. Green|Green|Reverend Green|Rev Green","Mrs. Peacock|Peacock","Professor Plum|Plum|Prof Plum"],
+        "near": ["Dr. Orchid|Orchid","Mr. Boddy|Boddy","Dr. Black","Wadsworth"],
+        "source": "The six suspects of the classic board game in turn order. Dr. Orchid replaced Mrs. White in US editions from 2016; the victim is Mr. Boddy (US) or Dr. Black (UK)."
+      },
+      "monopoly-priciest-properties": {
+        "q": "Most expensive properties on a Monopoly board",
+        "kind": "stat",
+        "difficulty": "hard",
+        "top": ["Boardwalk|Mayfair","Park Place|Park Lane","Pennsylvania Avenue|Pennsylvania Ave|Pennsylvania|Bond Street","Pacific Avenue|Pacific Ave|Pacific|Regent Street","North Carolina Avenue|North Carolina Ave|North Carolina|Oxford Street","Marvin Gardens|Marvin|Piccadilly"],
+        "near": ["Atlantic Avenue|Atlantic|Leicester Square","Ventnor Avenue|Ventnor|Coventry Street","Illinois Avenue|Illinois|Trafalgar Square","Kentucky Avenue|Kentucky|Strand"],
+        "source": "Purchase prices on the classic US board ($400 down to $280), with the UK London board's names as aliases (£400 down to £280). Atlantic and Ventnor ($260) come next."
+      },
+      "us-boys-names-century": {
+        "q": "Most popular US boys' names of the past century",
+        "kind": "stat",
+        "difficulty": "easy",
+        "asOf": 2026,
+        "top": ["James|Jim|Jimmy","Michael|Mike|Mikey","John|Johnny","Robert|Bob|Bobby|Rob","David|Dave","William|Bill|Billy|Will"],
+        "near": ["Richard|Rick|Dick","Joseph|Joe","Thomas|Tom","Charles|Charlie"],
+        "source": "SSA top names over the last 100 years (births 1926-2025): James ~4.6M, Michael, John and Robert ~4.3M each, David ~3.6M, William ~3.4M. Richard and Joseph follow at about 2.5M, a clean gap."
+      },
+      "us-girls-names-century": {
+        "q": "Most popular US girls' names of the past century",
+        "kind": "stat",
+        "difficulty": "medium",
+        "asOf": 2026,
+        "top": ["Mary","Patricia|Patty|Pat","Jennifer|Jenny|Jen","Linda","Elizabeth|Liz|Beth","Barbara|Barb"],
+        "near": ["Susan|Sue","Jessica|Jess","Sarah","Karen"],
+        "source": "SSA top names over the last 100 years (births 1926-2025): Mary (~2.9M) far ahead, Patricia ~1.54M, Jennifer ~1.47M; Barbara (~1.4M) is well clear of Susan (~1.1M) at #7."
+      }
+    }
+  }
+}

@@ -1,0 +1,143 @@
+{
+  "category": "music",
+  "buckets": {
+    "albums": {
+      "rolling-stone-greatest-albums-2003": {
+        "q": "Rolling Stone's greatest albums (2003 list)",
+        "kind": "fan",
+        "difficulty": "hard",
+        "asOf": 2003,
+        "top": ["Sgt. Pepper's Lonely Hearts Club Band|Sgt. Pepper|Sgt. Pepper's|Sergeant Pepper","Pet Sounds","Revolver","Highway 61 Revisited|Highway 61","Rubber Soul","What's Going On"],
+        "near": ["Exile on Main St.|Exile on Main Street","London Calling","Blonde on Blonde","The White Album|White Album|The Beatles"],
+        "source": "Rolling Stone's 500 Greatest Albums of All Time (2003; the 2012 revision kept the same top 10). Exile on Main St. is #7."
+      },
+      "spotify-top-albums-2025": {
+        "q": "Spotify's most-streamed albums of 2025",
+        "kind": "stat",
+        "difficulty": "medium",
+        "asOf": 2025,
+        "top": ["DeBÍ TiRAR MáS FOToS|Debi Tirar Mas Fotos|DTMF","KPop Demon Hunters soundtrack|KPop Demon Hunters|KPop Demon Hunters OST|KPDH","Hit Me Hard and Soft|HMHAS","SOS Deluxe: Lana|SOS|Lana|SOS Deluxe|SOS Lana","Short n' Sweet|Short and Sweet","Mayhem"],
+        "near": ["You'll Be Alright Kid","I'm the Problem","GNX","Un Verano Sin Ti"],
+        "source": "Spotify Wrapped 2025, Top Albums Globally (3 Dec 2025): Bad Bunny, the KPop Demon Hunters cast, Billie Eilish, SZA, Sabrina Carpenter, Lady Gaga. #7 is Alex Warren's You'll Be Alright, Kid."
+      }
+    },
+    "artists": {
+      "beatles-official-members": {
+        "q": "Every official member of The Beatles",
+        "kind": "set",
+        "difficulty": "easy",
+        "top": ["John Lennon|Lennon|John","Paul McCartney|McCartney|Paul|Macca","George Harrison|Harrison|George","Stuart Sutcliffe|Sutcliffe|Stuart|Stu|Stu Sutcliffe","Pete Best|Pete","Ringo Starr|Ringo|Starr|Richard Starkey"],
+        "near": ["Brian Epstein","George Martin","Billy Preston","Jimmie Nicol"],
+        "source": "The band's six members in joining order: the Fab Four plus early bassist Stuart Sutcliffe (1960-61) and drummer Pete Best (1960-62). Stand-in Jimmie Nicol and 'fifth Beatles' Epstein, Martin and Preston were never members."
+      },
+      "linkin-park-classic-lineup": {
+        "q": "Linkin Park's classic lineup (2000-2017)",
+        "kind": "set",
+        "difficulty": "hard",
+        "top": ["Chester Bennington|Chester|Bennington","Mike Shinoda|Mike|Shinoda","Brad Delson|Brad|Delson","Dave Farrell|Phoenix|Dave|Farrell|Dave Phoenix Farrell","Rob Bourdon|Rob|Bourdon","Joe Hahn|Joe|Hahn|Mr. Hahn"],
+        "near": ["Emily Armstrong","Colin Brittain","Mark Wakefield","Kyle Christner"],
+        "source": "The six-man lineup from Dave 'Phoenix' Farrell's return in 2000 until Chester Bennington's death in 2017. The 2024 relaunch added Emily Armstrong and Colin Brittain."
+      },
+      "rolling-stone-greatest-artists": {
+        "q": "Rolling Stone's greatest artists of all time",
+        "kind": "fan",
+        "difficulty": "medium",
+        "asOf": 2011,
+        "top": ["The Beatles|Beatles","Bob Dylan|Dylan","Elvis Presley|Elvis|Presley","The Rolling Stones|Rolling Stones|Stones","Chuck Berry|Berry","Jimi Hendrix|Hendrix|Jimi Hendrix Experience"],
+        "near": ["James Brown","Little Richard","Aretha Franklin","Ray Charles"],
+        "source": "Rolling Stone's 100 Greatest Artists of All Time (2004; the 2011 update kept the same top 10). James Brown is #7."
+      },
+      "spotify-top-artists-2025": {
+        "q": "Spotify's most-streamed artists of 2025",
+        "kind": "stat",
+        "difficulty": "medium",
+        "asOf": 2025,
+        "top": ["Bad Bunny|Benito","Taylor Swift|Taylor|Swift|T Swift","The Weeknd|Weeknd|The Weekend|Abel Tesfaye","Drake|Drizzy|Aubrey Graham","Billie Eilish|Billie|Eilish","Kendrick Lamar|Kendrick|K-Dot|Lamar"],
+        "near": ["Bruno Mars","Ariana Grande","Arijit Singh","Fuerza Regida"],
+        "source": "Spotify Wrapped 2025, Top Artists Globally (newsroom.spotify.com, 3 Dec 2025)."
+      }
+    },
+    "genres": {
+      "classical-music-eras": {
+        "q": "Eras of Western classical music",
+        "kind": "set",
+        "difficulty": "easy",
+        "top": ["Medieval|Middle Ages|Mediaeval|Medieval era|Medieval period","Renaissance|Renaissance era|Renaissance period","Baroque|Baroque era|Baroque period","Classical|Classical era|Classical period|Classicism","Romantic|Romantic era|Romantic period|Romanticism","Modern|Modern era|20th century|Twentieth century|Contemporary|Modernism"],
+        "near": ["Impressionist|Impressionism","Ancient","Victorian","Gothic"],
+        "source": "The standard six-period timeline from school music history: Medieval (to c.1400), Renaissance (c.1400-1600), Baroque (c.1600-1750), Classical (c.1750-1820), Romantic (c.1820-1900), Modern/20th century onward. Contemporary is folded into Modern."
+      },
+      "eurovision-most-wins": {
+        "q": "Countries with the most Eurovision wins",
+        "kind": "stat",
+        "difficulty": "hard",
+        "asOf": 2026,
+        "top": ["Ireland|Republic of Ireland|Eire","Sweden","France","Luxembourg","United Kingdom|UK|Britain|Great Britain|England","Netherlands|Holland"],
+        "near": ["Israel","Norway","Denmark","Ukraine"],
+        "source": "Winners through 2026 (Bulgaria won its first title in Vienna): Ireland 7, Sweden 7, France 5, Luxembourg 5, UK 5, Netherlands 5; Israel 4; several countries on 3. An Israel win in 2027 would tie the cut, so re-check then."
+      },
+      "ive-members": {
+        "q": "The six members of K-pop group IVE",
+        "kind": "set",
+        "difficulty": "hard",
+        "top": ["Yujin|An Yujin|Ahn Yujin|An Yu-jin","Gaeul|Kim Gaeul|Kim Ga-eul","Rei|Naoi Rei|Rei Naoi","Wonyoung|Jang Wonyoung|Jang Won-young|Wony","Liz|Kim Jiwon|Kim Ji-won","Leeseo|Lee Hyunseo|Lee Hyun-seo"],
+        "near": ["Kim Chaewon|Chaewon","Sakura|Miyawaki Sakura","Karina","Minji"],
+        "source": "IVE (Starship Entertainment, debuted Dec 2021): unchanged six-member lineup through 2026, listed in official order. Near = common mix-ups from IZ*ONE, aespa and NewJeans."
+      },
+      "village-people-characters": {
+        "q": "The six Village People characters",
+        "kind": "set",
+        "difficulty": "easy",
+        "top": ["Cop|Policeman|Police officer|Police|Officer","Native American|Native American chief|Indian chief|Chief|Indian","Cowboy","Construction worker|Construction|Builder|Hard hat|Hardhat","Biker|Leatherman|Leather man|Motorcyclist","Soldier|GI|Sailor|Military man|Army man|Navy"],
+        "near": ["Firefighter|Fireman","Lumberjack","Doctor","Pilot"],
+        "source": "Original costumed lineup (1977-79): Victor Willis (cop), Felipe Rose (Native American), Randy Jones (cowboy), David Hodo (construction worker), Glenn Hughes (biker/leatherman), Alex Briley (G.I., also seen in sailor whites)."
+      }
+    },
+    "instruments": {
+      "rolling-stone-greatest-guitarists": {
+        "q": "Rolling Stone's greatest guitarists (2011 list)",
+        "kind": "fan",
+        "difficulty": "hard",
+        "asOf": 2011,
+        "top": ["Jimi Hendrix|Hendrix|Jimi","Eric Clapton|Clapton|Slowhand","Jimmy Page|Page","Keith Richards|Richards|Keef","Jeff Beck|Beck","B.B. King|BB King|Riley B. King"],
+        "near": ["Chuck Berry","Eddie Van Halen|Van Halen","Duane Allman","Pete Townshend"],
+        "source": "Rolling Stone's 100 Greatest Guitarists (2011, voted by a panel of guitarists and editors). Chuck Berry is #7 and Eddie Van Halen #8."
+      },
+      "solfege-original-six": {
+        "q": "The six original solfège syllables",
+        "kind": "set",
+        "difficulty": "easy",
+        "top": ["Do|Ut|Doh|Doe","Re|Ray","Mi|Me","Fa|Fah|Far","Sol|So|Soh|Sew","La|Lah"],
+        "near": ["Ti|Si|Te|Tea","Sa","Pa","Ni"],
+        "source": "Guido of Arezzo's 11th-century hexachord: ut re mi fa sol la, from the hymn Ut queant laxis. Ut later became do, and si/ti was added afterwards, so ti is the classic wrong guess. Sa, Pa and Ni are Indian sargam syllables."
+      }
+    },
+    "songs": {
+      "rolling-stone-greatest-songs-2004": {
+        "q": "Rolling Stone's greatest songs (2004 list)",
+        "kind": "fan",
+        "difficulty": "medium",
+        "asOf": 2004,
+        "top": ["Like a Rolling Stone","(I Can't Get No) Satisfaction|Satisfaction|I Can't Get No Satisfaction|Can't Get No Satisfaction","Imagine","What's Going On","Respect","Good Vibrations"],
+        "near": ["Johnny B. Goode","Hey Jude","Smells Like Teen Spirit","What'd I Say"],
+        "source": "Rolling Stone's 500 Greatest Songs of All Time (2004; the 2010 revision kept the same top 10). Johnny B. Goode is #7 and Hey Jude #8."
+      },
+      "spotify-top-songs-2025": {
+        "q": "Spotify's most-streamed songs of 2025",
+        "kind": "stat",
+        "difficulty": "medium",
+        "asOf": 2025,
+        "top": ["Die With a Smile","Birds of a Feather|BOAF","APT.|Apateu","Ordinary","DtMF|Debi Tirar Mas Fotos","Back to Friends"],
+        "near": ["Golden","Luther","That's So True","Wildflower"],
+        "source": "Spotify Wrapped 2025, Top Songs Globally: Lady Gaga & Bruno Mars, Billie Eilish, Rosé & Bruno Mars, Alex Warren, Bad Bunny, sombr. #7 is KPop Demon Hunters' Golden."
+      },
+      "twelve-days-first-six-gifts": {
+        "q": "First six gifts in The Twelve Days of Christmas",
+        "kind": "set",
+        "difficulty": "easy",
+        "top": ["A partridge in a pear tree|Partridge in a pear tree|Partridge|Pear tree","Two turtle doves|Turtle doves|Doves|2 turtle doves","Three French hens|French hens|Hens|3 French hens","Four calling birds|Calling birds|Colly birds|Collie birds|Four colly birds|4 calling birds|Birds","Five gold rings|Gold rings|Golden rings|Five golden rings|5 gold rings|5 golden rings|Rings","Six geese a-laying|Geese a-laying|Geese|Laying geese|6 geese a-laying|Six geese"],
+        "near": ["Seven swans a-swimming|Swans a-swimming|Swans","Eight maids a-milking|Maids a-milking|Maids","Nine ladies dancing|Ladies dancing|Ladies","Ten lords a-leaping|Lords a-leaping|Lords"],
+        "source": "Traditional carol, standard modern lyrics, days 1-6 in order. 'Colly birds' is the older wording of 'calling birds'."
+      }
+    }
+  }
+}

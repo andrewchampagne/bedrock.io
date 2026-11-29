@@ -1,0 +1,139 @@
+{
+  "category": "history",
+  "buckets": {
+    "ancient": {
+      "lost-wonders-of-the-ancient-world": {
+        "q": "The six lost Wonders of the Ancient World",
+        "kind": "set",
+        "difficulty": "medium",
+        "top": ["Hanging Gardens of Babylon|Hanging Gardens|Gardens of Babylon|Babylon","Temple of Artemis|Temple of Artemis at Ephesus|Artemision|Temple of Diana|Ephesus","Statue of Zeus|Statue of Zeus at Olympia|Zeus|Olympia","Mausoleum at Halicarnassus|Mausoleum of Halicarnassus|Mausoleum|Tomb of Mausolus|Halicarnassus","Colossus of Rhodes|Colossus|Rhodes","Lighthouse of Alexandria|Pharos of Alexandria|Pharos|Lighthouse|Alexandria"],
+        "near": ["Great Pyramid of Giza|Great Pyramid|Pyramids of Giza|Pyramids|Pyramid of Khufu","Colosseum","Great Wall of China|Great Wall","Stonehenge"],
+        "source": "The classical Seven Wonders (Antipater of Sidon's list); only the Great Pyramid of Giza still stands. Listed in rough order of construction. Near = the survivor plus common mix-ups with the New Seven Wonders; Colosseum is in near so it isn't offered as a typo of Colossus."
+      }
+    },
+    "empires": {
+      "largest-empires-by-area": {
+        "q": "Largest empires in history by land area",
+        "kind": "stat",
+        "difficulty": "medium",
+        "top": ["British Empire|British|Britain|United Kingdom|UK|England","Mongol Empire|Mongols|Mongolian Empire|Mongolia","Russian Empire|Russia|Tsarist Russia|Imperial Russia","Qing dynasty|Qing|Qing Empire|Ching dynasty|Manchu|Chinese Empire|China","Spanish Empire|Spain|Spanish","French colonial empire|French Empire|France|French"],
+        "near": ["Abbasid Caliphate|Abbasids|Abbasid","Umayyad Caliphate|Umayyads|Umayyad","Yuan dynasty|Yuan","United States|USA|US|America|American Empire"],
+        "source": "Wikipedia 'List of largest empires' (peak land area, Taagepera-based): British 35.5M km2 (1920), Mongol 24.0M, Russian 22.8M, Qing 14.7M, Spanish 13.7M, Second French colonial empire 11.5M; next Abbasid 11.1M, Umayyad 11.1M, Yuan 11.0M, United States 9.5M. Rome (5.0M) and the Ottomans (5.2M) are far down. The #6/#7 gap is small (0.4M km2), so recheck if the list is revised."
+      },
+      "six-flags-over-texas": {
+        "q": "The six flags that have flown over Texas",
+        "kind": "set",
+        "difficulty": "easy",
+        "top": ["Spain|Spanish Empire|New Spain|Spanish","France|Kingdom of France|French","Mexico|Mexican Republic|Mexican","Republic of Texas|Texas Republic|Lone Star Republic|Texas","Confederate States|Confederate States of America|Confederacy|CSA","United States|USA|US|America|United States of America"],
+        "near": ["United Kingdom|Britain|Great Britain|England|UK","Germany","Portugal","Republic of the Rio Grande"],
+        "source": "Texas State Library and Archives: Spain (1519-1685; 1690-1821), France (1685-1690), Mexico (1821-1836), Republic of Texas (1836-1845), Confederate States (1861-1865), United States (1845-1861; 1865-). Listed chronologically. Near = common wrong guesses."
+      }
+    },
+    "firsts": {
+      "first-states-to-ratify-constitution": {
+        "q": "First six states to ratify the US Constitution",
+        "kind": "stat",
+        "difficulty": "hard",
+        "top": ["Delaware","Pennsylvania","New Jersey","Georgia","Connecticut","Massachusetts"],
+        "near": ["Maryland","South Carolina","New Hampshire","Virginia"],
+        "source": "Ratification dates Dec 7 1787 to Feb 6 1788; Maryland next on Apr 28 1788."
+      },
+      "oldest-uk-universities": {
+        "q": "Oldest universities in the UK",
+        "kind": "stat",
+        "difficulty": "hard",
+        "top": ["University of Oxford|Oxford|Oxford University","University of Cambridge|Cambridge|Cambridge University","University of St Andrews|St Andrews|Saint Andrews|St Andrews University","University of Glasgow|Glasgow|Glasgow University","University of Aberdeen|Aberdeen|Aberdeen University","University of Edinburgh|Edinburgh|Edinburgh University"],
+        "near": ["University College London|UCL","King's College London|KCL","Durham University|Durham"],
+        "source": "Founding: Oxford c.1096, Cambridge 1209, St Andrews 1413, Glasgow 1451, Aberdeen 1495, Edinburgh 1583; next UCL 1826. Trinity College Dublin is outside the UK."
+      }
+    },
+    "inventions": {
+      "apollo-moon-landings": {
+        "q": "The six Apollo Moon landings",
+        "kind": "set",
+        "difficulty": "easy",
+        "top": ["Apollo 11|Apollo XI|11","Apollo 12|Apollo XII|12","Apollo 14|Apollo XIV|14","Apollo 15|Apollo XV|15","Apollo 16|Apollo XVI|16","Apollo 17|Apollo XVII|17"],
+        "near": ["Apollo 13|Apollo XIII|13","Apollo 10|Apollo X|10","Apollo 8|Apollo VIII","Apollo 9|Apollo IX","Apollo 18|Apollo XVIII|18"],
+        "source": "NASA: the six crewed lunar landings, July 1969 to December 1972, in mission order. Apollo 13 aborted its landing; Apollo 8 and 10 orbited the Moon without landing; Apollo 18 was cancelled. Near = common wrong guesses."
+      },
+      "space-shuttle-orbiters": {
+        "q": "NASA's six Space Shuttle orbiters",
+        "kind": "set",
+        "difficulty": "easy",
+        "top": ["Enterprise|Space Shuttle Enterprise","Columbia|Space Shuttle Columbia","Challenger|Space Shuttle Challenger","Discovery|Space Shuttle Discovery","Atlantis|Space Shuttle Atlantis","Endeavour|Endeavor|Space Shuttle Endeavour"],
+        "near": ["Buran","Apollo","Voyager","Pathfinder"],
+        "source": "NASA: six orbiters built by Rockwell International, in rollout order. Enterprise flew only the 1977 approach-and-landing tests; the other five flew the 135 missions of 1981-2011. Pathfinder was a non-flying mock-up and Buran the Soviet shuttle. Near = common wrong guesses."
+      }
+    },
+    "leaders": {
+      "greatest-britons-2002": {
+        "q": "Greatest Britons (BBC public vote 2002)",
+        "kind": "fan",
+        "difficulty": "easy",
+        "asOf": 2002,
+        "top": ["Winston Churchill|Churchill|Sir Winston Churchill","Isambard Kingdom Brunel|Brunel|Isambard Brunel|IK Brunel","Princess Diana|Diana|Diana Princess of Wales|Lady Diana|Lady Di|Diana Spencer","Charles Darwin|Darwin","William Shakespeare|Shakespeare|The Bard","Isaac Newton|Newton|Sir Isaac Newton"],
+        "near": ["Elizabeth I|Queen Elizabeth I|Elizabeth the First","John Lennon|Lennon","Horatio Nelson|Lord Nelson|Admiral Nelson","Oliver Cromwell|Cromwell"],
+        "source": "BBC Two '100 Greatest Britons' phone and online vote (2002), ranks 1-10: Newton #6, Elizabeth I #7, Lennon #8, Nelson #9, Cromwell #10. Elizabeth II was #24 and Thatcher #16."
+      },
+      "longest-lived-us-presidents": {
+        "q": "Longest-lived US presidents",
+        "kind": "stat",
+        "difficulty": "medium",
+        "asOf": 2026,
+        "top": ["Jimmy Carter|Carter|James Carter","George H. W. Bush|George HW Bush|HW Bush|Bush Sr|Bush Senior|George Bush Sr|Bush 41","Gerald Ford|Ford|Jerry Ford","Ronald Reagan|Reagan","John Adams|Adams","Herbert Hoover|Hoover"],
+        "near": ["Harry Truman|Harry S. Truman|Truman","James Madison|Madison","Joe Biden|Biden","Thomas Jefferson|Jefferson"],
+        "source": "Lifespans: Carter 100y 89d, G. H. W. Bush 94y 171d, Ford 93y 165d, Reagan 93y 120d, John Adams 90y 247d, Hoover 90y 71d; next Truman 88y 232d, Madison 85y 104d, Biden (living, 84 in Nov 2026), Jefferson 83y 82d. Biden would pass Truman only in mid-2031 and Hoover in 2033; recheck then."
+      },
+      "longest-reigning-british-monarchs": {
+        "q": "Longest-reigning monarchs of England and Britain",
+        "kind": "stat",
+        "difficulty": "hard",
+        "top": ["Elizabeth II|Queen Elizabeth II|Elizabeth 2","Victoria|Queen Victoria","George III|King George III|George 3","Henry III|King Henry III|Henry 3","Edward III|King Edward III|Edward 3","Elizabeth I|Queen Elizabeth I|Elizabeth 1"],
+        "near": ["Henry VI","Henry VIII","Charles II"],
+        "source": "Reign lengths since 1066: Elizabeth II 70y, Victoria 63y, George III 59y, Henry III 56y, Edward III 50y, Elizabeth I 44y; next Henry VI ~39y. James VI's 57 years were in Scotland."
+      },
+      "longest-serving-uk-prime-ministers": {
+        "q": "Longest-serving British prime ministers (total time)",
+        "kind": "stat",
+        "difficulty": "hard",
+        "top": ["Robert Walpole|Walpole|Sir Robert Walpole","William Pitt the Younger|Pitt the Younger|Younger Pitt","Lord Liverpool|Liverpool|Robert Jenkinson","Lord Salisbury|Salisbury|Robert Gascoyne-Cecil","William Gladstone|Gladstone","Lord North|North|Frederick North"],
+        "near": ["Margaret Thatcher|Thatcher","Henry Pelham|Pelham","Tony Blair|Blair","Lord Palmerston|Palmerston"],
+        "source": "Total tenure: Walpole 20y314d, Pitt 18y343d, Liverpool 14y305d, Salisbury 13y252d, Gladstone 12y126d, North 12y58d; Thatcher 11y209d."
+      },
+      "most-common-english-monarch-names": {
+        "q": "Most common names of English and British monarchs",
+        "kind": "stat",
+        "difficulty": "medium",
+        "top": ["Edward|King Edward","Henry|King Henry","George|King George","William|King William","Charles|King Charles","Richard|King Richard"],
+        "near": ["Elizabeth|Queen Elizabeth","James|King James","Mary|Queen Mary","Victoria|Queen Victoria"],
+        "source": "Regnal names of monarchs of England (from 1066), Great Britain and the UK: Edward 8 (11 counting three Anglo-Saxon Edwards), Henry 8, George 6, William 4, Charles 3 (incl. Charles III), Richard 3; then James, Mary and Elizabeth 2 each; Victoria, Anne, John and Stephen 1. Scotland-only kings are not counted (James VI and I counts once, as James I)."
+      },
+      "youngest-us-presidents": {
+        "q": "Youngest US presidents at inauguration",
+        "kind": "stat",
+        "difficulty": "hard",
+        "top": ["Theodore Roosevelt|Teddy Roosevelt|TR","John F. Kennedy|JFK|Kennedy|John Kennedy","Bill Clinton|Clinton|William Clinton","Ulysses S. Grant|Ulysses Grant|Grant","Barack Obama|Obama","Grover Cleveland|Cleveland"],
+        "near": ["Franklin Pierce|Pierce","James Garfield|Garfield","James K. Polk|Polk","Millard Fillmore|Fillmore"],
+        "source": "Ages at first inauguration: TR 42y322d, JFK 43y236d, Clinton 46y154d, Grant 46y311d, Obama 47y169d, Cleveland 47y351d; Pierce 48y101d."
+      }
+    },
+    "wars": {
+      "germany-invasions-1940": {
+        "q": "Countries Germany invaded in 1940",
+        "kind": "set",
+        "difficulty": "medium",
+        "top": ["Denmark","Norway","Netherlands|The Netherlands|Holland|Dutch","Belgium","Luxembourg|Luxemburg","France"],
+        "near": ["Poland","United Kingdom|Britain|Great Britain|England|UK","Soviet Union|USSR|Russia","Czechoslovakia","Greece","Yugoslavia"],
+        "source": "Operation Weseruebung (Denmark and Norway, 9 April 1940) and the western offensive (Netherlands, Belgium, Luxembourg and France, 10 May 1940); USHMM and Britannica. Poland was 1939; Greece, Yugoslavia and the USSR 1941; German troops entered Romania by invitation in October 1940. Near = common wrong guesses."
+      },
+      "ww1-most-troops-mobilised": {
+        "q": "Countries that mobilised the most troops in WWI",
+        "kind": "stat",
+        "difficulty": "easy",
+        "top": ["Russia|Russian Empire|Imperial Russia","Germany|German Empire","British Empire|United Kingdom|UK|Britain|Great Britain|England|GB","France","Austria-Hungary|Austro-Hungarian Empire|Austria|Hungary","Italy|Kingdom of Italy"],
+        "near": ["United States|USA|US|America","Ottoman Empire|Turkey|Ottomans","Bulgaria","Japan"],
+        "source": "Total forces mobilised 1914-18 (Britannica/Spartacus table; Library of Congress figures agree on the six): Russia 12.0M, Germany 11.0M (some put it at 13M), British Empire 8.9M, France 8.4M, Austria-Hungary 7.8M, Italy 5.6M; next United States 4.4M (VA: 4.7M), Ottoman Empire 2.9M, Bulgaria 1.2M, Japan 0.8M."
+      }
+    }
+  }
+}

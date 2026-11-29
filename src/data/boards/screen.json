@@ -1,0 +1,147 @@
+{
+  "category": "screen",
+  "buckets": {
+    "animation": {
+      "disney-animation-box-office": {
+        "q": "Highest-grossing Disney Animation films (no Pixar)",
+        "kind": "stat",
+        "difficulty": "medium",
+        "asOf": 2026,
+        "top": ["Zootopia 2|Zootropolis 2","Frozen II|Frozen 2","Frozen","Moana 2","Zootopia|Zootropolis","The Lion King"],
+        "near": ["Big Hero 6","Moana","Tangled","Ralph Breaks the Internet"],
+        "source": "Walt Disney Animation Studios worldwide grosses: Zootopia 2 $1.86B, Frozen II $1.45B, Frozen $1.29B, Moana 2 $1.06B, Zootopia $1.02B, The Lion King (1994, with re-releases) $968M; Big Hero 6 is #7 at $658M."
+      },
+      "disney-sensational-six": {
+        "q": "Disney's Sensational Six cartoon stars",
+        "kind": "set",
+        "difficulty": "easy",
+        "top": ["Mickey Mouse|Mickey","Minnie Mouse|Minnie","Pluto","Goofy|Goof","Donald Duck|Donald","Daisy Duck|Daisy"],
+        "near": ["Chip 'n' Dale|Chip and Dale|Chip|Dale","Pete","Scrooge McDuck|Scrooge","Clarabelle Cow|Clarabelle"],
+        "source": "Disney's official 'Sensational 6' classic characters, in order of debut: Mickey and Minnie 1928, Pluto 1930, Goofy 1932, Donald 1934, Daisy 1940."
+      },
+      "pixar-first-six-films": {
+        "q": "Pixar's first six feature films",
+        "kind": "set",
+        "difficulty": "medium",
+        "top": ["Toy Story","A Bug's Life","Toy Story 2","Monsters Inc.|Monsters Incorporated","Finding Nemo|Nemo","The Incredibles"],
+        "near": ["Cars","Ratatouille","WALL-E","Up"],
+        "source": "Pixar features in release order, 1995-2004. Cars (2006) was the seventh, then Ratatouille, WALL-E and Up."
+      }
+    },
+    "box-office": {
+      "box-office-hits-2022": {
+        "q": "Biggest box-office hits of 2022 (worldwide)",
+        "kind": "stat",
+        "difficulty": "hard",
+        "asOf": 2022,
+        "top": ["Avatar: The Way of Water|The Way of Water|Avatar 2|Avatar","Top Gun: Maverick|Top Gun|Maverick","Jurassic World Dominion|Dominion|Jurassic World","Doctor Strange in the Multiverse of Madness|Doctor Strange 2|Dr Strange 2|Doctor Strange|Dr Strange|Multiverse of Madness","Minions: The Rise of Gru|Rise of Gru|Minions 2|Minions","Black Panther: Wakanda Forever|Wakanda Forever|Black Panther 2|Black Panther"],
+        "near": ["The Batman","Thor: Love and Thunder|Love and Thunder|Thor","Water Gate Bridge|The Battle at Lake Changjin II","Puss in Boots: The Last Wish|Puss in Boots"],
+        "source": "Box Office Mojo worldwide grosses for 2022 releases: Avatar: The Way of Water $2.32B down to Black Panther: Wakanda Forever $859M; The Batman is #7 at $772M."
+      },
+      "james-cameron-box-office": {
+        "q": "Highest-grossing James Cameron films",
+        "kind": "stat",
+        "difficulty": "medium",
+        "asOf": 2026,
+        "top": ["Avatar|Avatar 1","Avatar: The Way of Water|The Way of Water|Avatar 2","Titanic","Avatar: Fire and Ash|Fire and Ash|Avatar 3","Terminator 2: Judgment Day|Terminator 2|T2|Judgment Day","True Lies"],
+        "near": ["Aliens","The Abyss","The Terminator","Piranha II: The Spawning|Piranha II|Piranha 2"],
+        "source": "Films Cameron directed, worldwide gross: Avatar $2.92B, The Way of Water $2.32B, Titanic $2.26B, Fire and Ash $1.49B, Terminator 2 $519M, True Lies $379M; Aliens is #7 at $131M."
+      },
+      "spielberg-box-office": {
+        "q": "Highest-grossing Steven Spielberg films",
+        "kind": "stat",
+        "difficulty": "hard",
+        "asOf": 2026,
+        "top": ["Jurassic Park","E.T. the Extra-Terrestrial|E.T.","Indiana Jones and the Kingdom of the Crystal Skull|Kingdom of the Crystal Skull|Crystal Skull|Indiana Jones 4","The Lost World: Jurassic Park|The Lost World|Jurassic Park 2","Ready Player One","War of the Worlds"],
+        "near": ["Jaws","Saving Private Ryan","Indiana Jones and the Last Crusade|Last Crusade|Indiana Jones 3","Raiders of the Lost Ark|Raiders"],
+        "source": "Films Spielberg directed, worldwide gross (Aug 2026): Jurassic Park $1.1B, E.T. $797M, Crystal Skull $786M, The Lost World $618M, Ready Player One $608M, War of the Worlds $604M; Jaws is #7 at $490M after its 2025 re-release. Disclosure Day (2026) was near $240M."
+      }
+    },
+    "characters": {
+      "afi-greatest-villains": {
+        "q": "AFI's greatest film villains",
+        "kind": "fan",
+        "difficulty": "hard",
+        "asOf": 2003,
+        "top": ["Hannibal Lecter|Hannibal|Lecter","Norman Bates|Norman|Bates","Darth Vader|Vader|Anakin Skywalker","The Wicked Witch of the West|Wicked Witch","Nurse Ratched|Ratched","Mr. Potter|Potter|Henry Potter"],
+        "near": ["Alex Forrest","Phyllis Dietrichson","Regan MacNeil","The Evil Queen|The Queen"],
+        "source": "AFI's 100 Years...100 Heroes & Villains (2003), villains ranks 1-10."
+      },
+      "batman-actors-since-1989": {
+        "q": "Live-action film Batmen since 1989",
+        "kind": "set",
+        "difficulty": "easy",
+        "asOf": 2026,
+        "top": ["Michael Keaton|Keaton","Val Kilmer|Kilmer","George Clooney|Clooney","Christian Bale|Bale","Ben Affleck|Affleck","Robert Pattinson|Pattinson"],
+        "near": ["Adam West","Kevin Conroy","Will Arnett","Lewis Wilson"],
+        "source": "Batman in live-action theatrical films from Batman (1989) to The Batman (2022), in order. Adam West (1966) predates the window; Conroy and Arnett were voice roles. The DCU's Batman was still uncast in Oct 2026."
+      },
+      "james-bond-actors": {
+        "q": "Actors who've played Bond in the official films",
+        "kind": "set",
+        "difficulty": "easy",
+        "asOf": 2026,
+        "top": ["Sean Connery|Connery","George Lazenby|Lazenby","Roger Moore|Moore","Timothy Dalton|Dalton","Pierce Brosnan|Brosnan","Daniel Craig|Craig"],
+        "near": ["Robert Pattinson|Pattinson","David Niven|Niven","Barry Nelson","Idris Elba|Elba"],
+        "source": "Eon Productions' 25 films, Dr. No (1962) to No Time to Die (2021), in order of debut. Robert Pattinson was announced as the seventh Bond in Nov 2026 but hasn't appeared yet; Niven led the 1967 Casino Royale spoof and Nelson a 1954 TV version."
+      }
+    },
+    "movies": {
+      "disney-remakes-box-office": {
+        "q": "Highest-grossing Disney live-action remakes",
+        "kind": "stat",
+        "difficulty": "easy",
+        "asOf": 2026,
+        "top": ["The Lion King|Lion King 2019","Beauty and the Beast","Aladdin","Lilo & Stitch","Alice in Wonderland","The Jungle Book"],
+        "near": ["Maleficent","Mufasa: The Lion King|Mufasa","The Little Mermaid","Cinderella"],
+        "source": "Worldwide grosses: The Lion King (2019) $1.66B, Beauty and the Beast (2017) $1.26B, Aladdin (2019) $1.05B, Lilo & Stitch (2025) $1.04B, Alice in Wonderland (2010) $1.03B, The Jungle Book (2016) $967M; Maleficent is #7 at $759M. Counts the photoreal Lion King, as Disney does."
+      },
+      "empire-greatest-movies-2017": {
+        "q": "Empire readers' greatest movies (2017 poll)",
+        "kind": "fan",
+        "difficulty": "medium",
+        "asOf": 2017,
+        "top": ["The Godfather","The Empire Strikes Back|Star Wars: The Empire Strikes Back|Star Wars Episode V|Episode V","The Dark Knight","The Shawshank Redemption|Shawshank","Pulp Fiction","Goodfellas"],
+        "near": ["Raiders of the Lost Ark|Raiders","Jaws","Star Wars|A New Hope|Star Wars Episode IV","The Fellowship of the Ring|Lord of the Rings|The Lord of the Rings: The Fellowship of the Ring"],
+        "source": "Empire magazine readers' poll of the 100 greatest movies (June 2017), ranks 1-10."
+      }
+    },
+    "tv-shows": {
+      "britains-best-sitcom": {
+        "q": "Britain's Best Sitcom (BBC 2004 vote)",
+        "kind": "fan",
+        "difficulty": "hard",
+        "asOf": 2004,
+        "top": ["Only Fools and Horses|Only Fools","Blackadder","The Vicar of Dibley","Dad's Army","Fawlty Towers","Yes Minister|Yes Prime Minister"],
+        "near": ["Porridge","Open All Hours","The Good Life","One Foot in the Grave"],
+        "source": "BBC Britain's Best Sitcom public vote, 2004 final: Only Fools and Horses 342,426 votes down to Yes Minister (with Yes, Prime Minister) 123,502; Porridge was #7 with 93,902."
+      },
+      "friends-main-six": {
+        "q": "The six friends of Friends",
+        "kind": "set",
+        "difficulty": "easy",
+        "top": ["Rachel Green|Rachel|Rach","Monica Geller|Monica","Phoebe Buffay|Phoebe|Pheebs|Buffay","Joey Tribbiani|Joey|Tribbiani","Chandler Bing|Chandler|Bing","Ross Geller|Ross"],
+        "near": ["Gunther","Janice","Mike Hannigan","Richard Burke"],
+        "source": "Main cast of Friends (NBC, 1994-2004). Geller is shared by Ross and Monica, so it is not an alias."
+      },
+      "most-watched-series-finales": {
+        "q": "Most-watched US TV series finales",
+        "kind": "stat",
+        "difficulty": "hard",
+        "asOf": 2026,
+        "top": ["M*A*S*H|MASH","Cheers","The Fugitive","Seinfeld","Friends","Magnum P.I.|Magnum PI|Magnum"],
+        "near": ["The Cosby Show|Cosby","All in the Family","Family Ties","Home Improvement"],
+        "source": "Estimated US viewers: M*A*S*H (1983) 105.9M, Cheers (1993) 80-93M, The Fugitive (1967) 78M, Seinfeld (1998) 76.3M, Friends (2004) 52.5M, Magnum P.I. (1988) 50.7M; The Cosby Show (1992) is #7 with 44.4M. Miniseries such as Roots are not counted."
+      },
+      "rolling-stone-greatest-tv-2022": {
+        "q": "Rolling Stone's greatest TV shows (2022 list)",
+        "kind": "fan",
+        "difficulty": "medium",
+        "asOf": 2022,
+        "top": ["The Sopranos","The Simpsons","Breaking Bad","The Wire","Fleabag","Seinfeld"],
+        "near": ["Mad Men","Cheers","Atlanta","The Mary Tyler Moore Show|Mary Tyler Moore"],
+        "source": "Rolling Stone's 100 Greatest TV Shows of All Time (Sept 2022), ranks 1-10."
+      }
+    }
+  }
+}

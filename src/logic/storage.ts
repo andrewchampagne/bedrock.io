@@ -52,53 +52,86 @@ export const loadSettings = (): Settings => read('settings', DEFAULT_SETTINGS);
 export const saveSettings = (s: Settings): void => write('settings', s);
 
 // ---------------------------------------------------------------- delves
-export interface RoundRecord {
-  promptId: string;
+/** One guess on a board. rank = 1..6 when it pried a slot open, null for the miss. */
+export interface GuessRecord {
   input: string;
-  /** Display name of the matched answer, null on cave-in. */
-  answer: string | null;
-  tier: number; // 0 = cave-in
-  points: number;
-  bonus: number;
+  rank: number | null;
+}
+
+export type EndReason = 'miss' | 'timeout' | 'clear' | 'reload';
+
+/** One finished board. */
+export interface RoundRecord {
+  boardId: string;
+  guesses: GuessRecord[];
+  /** Ranks found, in the order they were found. */
+  found: number[];
+  /** Number of finds (0..6); also the gem tier. */
+  count: number;
   depthGain: number;
   gemId: string | null;
-  secondsLeft: number;
+  endedBy: EndReason;
+}
+
+/** The board currently on the billboard, saved after every guess. */
+export interface CurrentBoard {
+  found: number[];
+  guesses: GuessRecord[];
 }
 
 export type DelveKind = 'shaft' | 'tunnels';
 
 export interface DelveRecord {
   mode: 'daily' | 'practice';
-  /** Absent on records saved before Tunnels mode existed (= 'shaft'). */
-  kind?: DelveKind;
-  /** Tunnels: run seed, path taken (L/R per fork) and theme of each shaft. */
+  kind: DelveKind;
+  /** Tunnels: run seed, path taken (L/R per fork) and category of each shaft. */
   seed?: string;
   path?: ('L' | 'R')[];
   shafts?: string[];
   key: string;
   number: number;
-  promptIds: string[];
+  boardIds: string[];
   rounds: RoundRecord[];
-  /** Index of the question currently on screen (for reload-as-cave-in). */
-  active: number | null;
+  /** The board in progress (index = rounds.length), or null between boards. */
+  current: CurrentBoard | null;
   finished: boolean;
 }
 
-const dailySlot = (kind: DelveKind = 'shaft') => (kind === 'tunnels' ? 'tunnels-daily' : 'daily');
-const statsSlot = (kind: DelveKind = 'shaft') => (kind === 'tunnels' ? 'stats-tunnels' : 'stats');
+const dailySlot = (kind: DelveKind = 'shaft') => (kind === 'tunnels' ? 'tunnels-daily-v2' : 'daily-v2');
+const statsSlot = (kind: DelveKind = 'shaft') => (kind === 'tunnels' ? 'stats-tunnels-v2' : 'stats-v2');
 
 export function loadDaily(key: string, kind: DelveKind = 'shaft'): DelveRecord | null {
   const raw = readRaw(dailySlot(kind));
   if (!raw) return null;
   try {
     const rec = JSON.parse(raw) as DelveRecord;
-    return rec.key === key ? rec : null;
+    return rec.key === key && Array.isArray(rec.boardIds) ? rec : null;
   } catch {
     return null;
   }
 }
 
 export const saveDaily = (rec: DelveRecord): void => write(dailySlot(rec.kind), rec);
+
+// ---------------------------------------------------------------- seen boards
+/** Boards this player has already met, so Practice can prefer fresh ones. */
+export function loadSeen(): string[] {
+  const raw = readRaw('seen');
+  if (!raw) return [];
+  try {
+    const v = JSON.parse(raw);
+    return Array.isArray(v) ? v.filter((x): x is string => typeof x === 'string') : [];
+  } catch {
+    return [];
+  }
+}
+
+export function addSeen(ids: readonly string[], cap = 2000): void {
+  const seen = loadSeen();
+  const set = new Set(seen);
+  for (const id of ids) if (!set.has(id)) seen.push(id);
+  write('seen', seen.slice(-cap));
+}
 
 // ---------------------------------------------------------------- stats
 export interface HistoryEntry {
@@ -117,7 +150,7 @@ export interface Stats {
   bestDepth: number;
   bestScore: number;
   totalScore: number;
-  /** index 0 = cave-ins, 1..6 = tiers */
+  /** index n = boards finished with n finds (0..6) */
   tierCounts: number[];
   history: HistoryEntry[];
 }
@@ -151,8 +184,8 @@ export function recordDailyFinished(rec: DelveRecord, score: number, depth: numb
   s.bestDepth = Math.max(s.bestDepth, depth);
   s.bestScore = Math.max(s.bestScore, score);
   s.totalScore += score;
-  for (const r of rec.rounds) s.tierCounts[r.tier] = (s.tierCounts[r.tier] ?? 0) + 1;
-  s.history = [{ key: rec.key, number: rec.number, score, depth, tiers: rec.rounds.map((r) => r.tier) }, ...s.history].slice(0, 60);
+  for (const r of rec.rounds) s.tierCounts[r.count] = (s.tierCounts[r.count] ?? 0) + 1;
+  s.history = [{ key: rec.key, number: rec.number, score, depth, tiers: rec.rounds.map((r) => r.count) }, ...s.history].slice(0, 60);
   write(statsSlot(rec.kind), s);
   return s;
 }

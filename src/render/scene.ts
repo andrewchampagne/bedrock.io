@@ -4,14 +4,15 @@
 // mode, the fork mouths and the minecart ride from one shaft to the next.
 
 import { PX_PER_M, ZONES, zoneIndexAt } from '../config';
-import type { ThemeDef } from '../data/themes';
+import { Cosmos } from './cosmos';
+import type { CategoryDef as ThemeDef } from '../data/boards/categories';
 import { prefersReducedMotion } from '../ui/dom';
 import { LightLayer, type Light } from './light';
 import { drawCable, drawCageBack, drawCageFront, drawMiner, drawMinecart, drawThemeSign, drawTorch, type Pose } from './miner';
 import { Particles } from './particles';
 import { rgbStr } from './pixel';
 import { Surface, HEADFRAME_TOP, WHEEL_Y } from './surface';
-import { World, zoneAtWorld, zoneStyle } from './world';
+import { CHUNK_H, GLIMPSE_Y, World, bandColors, bedrockBand, zoneAtWorld, zoneStyle } from './world';
 
 interface Tween {
   from: number;
@@ -55,7 +56,12 @@ const linear = (t: number) => t;
 const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
 
 /** Darkness by depth (metres). */
-const AMBIENT: [number, number][] = [[0, 0.06], [150, 0.28], [500, 0.46], [1200, 0.6], [2200, 0.7], [3500, 0.64], [5000, 0.84], [7000, 0.9]];
+// Glowing biomes sit darker so their light pops; Pearl Hollow is pale and
+// bright; the Eternal Bedrock is luminous: the cosmos lights itself.
+const AMBIENT: [number, number][] = [
+  [0, 0.06], [150, 0.28], [400, 0.44], [800, 0.55], [1400, 0.62], [2000, 0.74], [2800, 0.62], [3700, 0.66],
+  [4800, 0.3], [6050, 0.34], [6350, 0.8], [7100, 0.7], [7500, 0.2], [9000, 0.14],
+];
 function ambientAt(m: number): number {
   if (m <= 0) return 0;
   for (let i = 1; i < AMBIENT.length; i++) {
@@ -89,6 +95,7 @@ export class Scene {
   private surface = new Surface();
   private light = new LightLayer();
   private fx = new Particles();
+  private cosmos = new Cosmos();
 
   depth = 0;
   camBlend = 0;
@@ -148,6 +155,7 @@ export class Scene {
     this.world.reset(W);
     this.nextWorld?.reset(W);
     this.light.resize(W, H);
+    this.cosmos.resize(W, H);
   }
 
   /** Where (as a fraction of screen height) the cage floor should sit, so
@@ -210,6 +218,9 @@ export class Scene {
     this.cheering = false;
     this.pose = 'idle';
     this.abortRide();
+    // From very deep, cut most of the way up instead of scrolling through
+    // kilometres of rock (and building every chunk on the way).
+    if (this.depth > 2400) this.setDepthInstant(1200);
     const d = this.depth;
     const dur = this.reduced ? 0.3 : Math.min(2.4, 1 + d / 3000);
     void this.tween('depth', d, 0, dur, (v) => this.setDepthValue(v, false), easeInOutCubic);
@@ -442,23 +453,28 @@ export class Scene {
     this.fx.update(dt, this.time);
     this.ambientParticles(dt);
 
+    // Build chunks ahead of the camera a few rows at a time (≈7 ms a frame),
+    // following the whole drop when the cage is on its way down.
+    const deadline = performance.now() + 7;
+    const drop = this.tweens.get('depth');
     for (const w of [this.world, this.nextWorld]) {
       if (!w) continue;
-      const want = w.visible(this.camY - 64, this.H + 256);
-      for (const i of want) {
-        if (!w.has(i)) {
-          w.chunk(i);
-          break;
-        }
-      }
+      const from = this.camY - 64;
+      const to = drop ? cageWorldY(drop.to) - Math.round(this.H * this.focus) : this.camY;
+      const lo = Math.min(from, to);
+      const hi = Math.max(from, to) + this.H + 192;
+      const want = w.visible(lo, hi - lo).sort((a, b) => Math.abs(a * CHUNK_H - this.camY) - Math.abs(b * CHUNK_H - this.camY)).slice(0, 16);
+      const next = want.find((i) => !w.has(i));
+      if (next !== undefined) w.prepare(next, deadline);
     }
+    if (!drop && this.depth > 6000 && performance.now() < deadline) this.cosmos.prewarm();
   }
 
   private ambientParticles(dt: number): void {
     if (this.reduced) return;
     const { cx, half } = this.world.geom;
     const cy = cageWorldY(this.depth);
-    const z = zoneIndexAt(this.depth);
+    const key = ZONES[zoneIndexAt(this.depth)].key;
     this.spawnAcc += dt;
     const underground = this.camBlend > 0.5;
     if (this.spawnAcc < 0.08) return;
@@ -477,26 +493,42 @@ export class Scene {
             vy: this.velocity * 0.55, max: 1.2, color: Math.random() > 0.5 ? '#6a5a4c' : '#3a2f28',
           });
         }
-        if (z <= 2 && Math.random() < 0.012 && !this.ride) {
+        if ((key === 'topsoil' || key === 'clay' || key === 'granite') && Math.random() < 0.012 && !this.ride) {
           const dir = Math.random() > 0.5 ? 1 : -1;
           this.fx.add('bat', dir > 0 ? -6 : this.W + 6, this.camY + 10 + Math.random() * this.H * 0.4, {
             vx: dir * (40 + Math.random() * 30), vy: (Math.random() - 0.5) * 8, max: 6, color: '#120c0e', emissive: false,
           });
         }
-        if (z === 4 && Math.random() < 0.3) {
-          this.fx.add('sparkle', this.panX + cx + (Math.random() - 0.5) * this.W, this.camY + Math.random() * this.H, {
-            vy: -3, max: 2.4, color: Math.random() > 0.5 ? '#b07bff' : '#5fe3ff',
-          });
+        const rx = this.panX + cx + (Math.random() - 0.5) * this.W;
+        const ry = this.camY + Math.random() * this.H;
+        const pick = (cols: string[]) => cols[(Math.random() * cols.length) | 0];
+        if (key === 'cascade' && Math.random() < 0.25) {
+          this.fx.add('dust', rx, ry, { vx: (Math.random() - 0.5) * 4, vy: -2 - Math.random() * 3, max: 3 + Math.random() * 2, color: '#c8e8f8' });
         }
-        if (z === 5 && Math.random() < 0.55) {
-          this.fx.add('ember', this.panX + cx + (Math.random() - 0.5) * this.W, this.camY + this.H + 4, {
+        if (key === 'crystal' && Math.random() < 0.3) {
+          this.fx.add('sparkle', rx, ry, { vy: -3, max: 2.4, color: Math.random() > 0.5 ? '#b07bff' : '#5fe3ff' });
+        }
+        if (key === 'glowshroom' && Math.random() < 0.3) {
+          this.fx.add('firefly', rx, ry, { max: 4 + Math.random() * 4, color: pick(['#5ae8ff', '#b06aff', '#5affc8']) });
+        }
+        if (key === 'hive' && Math.random() < 0.26) {
+          this.fx.add('firefly', rx, ry, { max: 4 + Math.random() * 4, color: pick(['#ffd23a', '#c8ff6a', '#ffb52a']) });
+        }
+        if (key === 'magma' && Math.random() < 0.55) {
+          this.fx.add('ember', rx, this.camY + this.H + 4, {
             vy: -14 - Math.random() * 18, max: 4 + Math.random() * 3, color: Math.random() > 0.4 ? '#ffb547' : '#ff6a1f',
           });
         }
-        if (z === 6 && Math.random() < 0.12) {
-          this.fx.add('sparkle', this.panX + cx + (Math.random() - 0.5) * this.W, this.camY + Math.random() * this.H, {
-            vy: -1, max: 2.6, color: '#c8d8ff',
-          });
+        if (key === 'pearl' && Math.random() < 0.4) {
+          this.fx.add('sparkle', rx, ry, { vy: -2, max: 2.6, color: pick(['#ffc8f0', '#a8f0e0', '#d8c8ff', '#fff0c0']) });
+        }
+        if (key === 'diamond' && Math.random() < 0.3) {
+          this.fx.add('sparkle', rx, ry, { vy: -1, max: 2.6, color: pick(['#e8faff', '#7ad0ff', '#ffffff']) });
+        }
+        if (key === 'bedrock' && Math.random() < 0.55) {
+          // motes of light rising out of the deep
+          const band = bandColors(bedrockBand(this.depth));
+          this.fx.add('sparkle', rx, this.camY + this.H * (0.4 + Math.random() * 0.7), { vy: -5 - Math.random() * 6, max: 3 + Math.random() * 3, color: pick([band.rim, band.vein, band.core]) });
         }
       } else {
         const shackX = cx - half - 62;
@@ -511,10 +543,11 @@ export class Scene {
         }
       }
     }
-    if (underground && z <= 3 && !this.ride) {
+    const wet = key === 'topsoil' || key === 'clay' || key === 'granite' || key === 'cascade';
+    if (underground && wet && !this.ride) {
       this.nextDrip -= dt;
       if (this.nextDrip <= 0) {
-        this.nextDrip = 3 + Math.random() * 5;
+        this.nextDrip = key === 'cascade' ? 0.8 + Math.random() * 2 : 3 + Math.random() * 5;
         const x = cx + (Math.random() - 0.5) * (half * 2 - 10);
         this.fx.add('drip', x, this.camY + 4, {
           vy: 10, max: 2.5, color: '#9ccbe8', floorY: Math.abs(x - cx) < 14 ? cy - 29 : cy + 2, onLand: () => this.onDrip?.(),
@@ -535,7 +568,7 @@ export class Scene {
     for (const l of surfLights) lights.push({ ...l, x: l.x + ox });
     for (const i of w.visible(camY, H)) {
       const c = w.chunk(i);
-      ctx.drawImage(c.albedo, 0, Math.round(i * 128 - camY));
+      ctx.drawImage(c.albedo, 0, Math.round(i * CHUNK_H - camY));
       for (const l of c.lights) lights.push({ ...l, x: l.x + ox, y: l.y - camY, r: l.r + (Math.sin(t * 2 + l.x) > 0.6 ? 1 : 0) });
       for (const tc of c.torches) {
         const y = tc.y - camY;
@@ -553,7 +586,7 @@ export class Scene {
     for (const i of w.visible(camY, H)) {
       const c = w.chunk(i);
       ctx.globalAlpha = 0.82 + Math.sin(t * 2.2 + i) * 0.18;
-      ctx.drawImage(c.emissive, ox, Math.round(i * 128 - camY));
+      ctx.drawImage(c.emissive, ox, Math.round(i * CHUNK_H - camY));
       ctx.globalAlpha = 1;
       for (const tw of c.twinkles) {
         const s = Math.sin(t * 3 + tw.x * 0.7 + tw.y * 0.3);
@@ -570,6 +603,33 @@ export class Scene {
         const y = Math.round(tc.y - camY);
         if (y < -10 || y > H + 10) continue;
         drawTorch(ctx, tc.x + ox, y, tc.side, t, tc.y);
+      }
+      for (const f of c.falls) this.drawFall(f, ox, camY, t);
+    }
+  }
+
+  /** Animated water over a waterfall's static base: bright streaks sliding
+   *  down, and flickering foam where it hits the pool. */
+  private drawFall(f: { x: number; top: number; bottom: number; w: number }, ox: number, camY: number, t: number): void {
+    const { ctx, H } = this;
+    const top = Math.round(f.top - camY);
+    const bot = Math.round(f.bottom - camY);
+    if (bot < -2 || top > H + 2) return;
+    const shift = Math.floor(t * 64);
+    for (let y = Math.max(top, 0); y <= Math.min(bot, H); y++) {
+      for (let i = 0; i < f.w; i++) {
+        const k = (((y + Math.round(camY) - shift + i * 5) % 11) + 11) % 11;
+        if (k > 3) continue;
+        ctx.fillStyle = k < 2 ? '#e8faff' : '#9ad8f0';
+        ctx.fillRect(f.x + ox + i, y, 1, 1);
+      }
+    }
+    if (bot >= 0 && bot <= H) {
+      for (let k = -3; k < f.w + 3; k++) {
+        const s = Math.sin(t * 11 + k * 1.9);
+        if (s < 0.3) continue;
+        ctx.fillStyle = s > 0.8 ? '#ffffff' : '#c8f0ff';
+        ctx.fillRect(f.x + ox + k, bot - (s > 0.9 ? 2 : 1), 1, 1);
       }
     }
   }
@@ -637,6 +697,8 @@ export class Scene {
     ctx.translate(-shakeX, 0);
     ctx.fillStyle = '#050304';
     ctx.fillRect(-8, 0, W + 16, H);
+    // the Eternal Expanse behind bedrock's floating islands
+    if (camY + H > GLIMPSE_Y) this.cosmos.draw(ctx, camY, t);
 
     // rock for the shaft we're in, and the one we're riding to
     this.drawRock(this.world, -panX, camY, lights);

@@ -1,6 +1,6 @@
 // Modal dialogs: How to play, Gem Codex, Stats, Settings, Confirm.
 
-import { CAVE_IN, TIERS, ZONES } from '../config';
+import { BEDROCK_DEPTH, TIERS, ZONES, digDepth, questionDepth } from '../config';
 import { GEMS, type GemDef } from '../data/gems';
 import { gemCanvas } from '../render/gemArt';
 import { currentStreak, loadCodex, loadStats, type DelveKind, type Settings } from '../logic/storage';
@@ -62,32 +62,32 @@ export function openHelp(onDone?: () => void): void {
     h('li', { class: `tier-row tier-${t.id}` },
       h('span', { class: 'tier-swatch' }),
       h('span', { class: 'tier-name' }, t.name),
-      h('span', { class: 'tier-pts' }, `${t.points} PTS`),
-      h('span', { class: 'tier-depth' }, `+${fmt(t.depth)} M`),
+      h('span', { class: 'tier-pts' }, `${t.id} of 6`),
+      h('span', { class: 'tier-depth' }, `▼${fmt(questionDepth(t.id))} M`),
     ),
   );
   let close: () => void = () => {};
   const go = h('button', { class: 'btn btn-primary', onclick: () => { sfx.ui(); close(); } }, h('span', { html: icon('pick') }), "LET'S DIG");
+  const ladder = [1, 2, 3, 4, 5, 6].map((k) => fmt(digDepth(k))).join(' → ');
   const body = h('div', { class: 'help' },
     h('ol', { class: 'help-steps' },
-      h('li', null, h('b', null, '7 DIGS A DAY. '), 'Each one is a prompt like ', h('em', null, '“Name a fruit.”'), ' Type any answer that fits.'),
-      h('li', null, h('b', null, 'GO RARE. '), 'Obvious answers barely scratch the surface. The fewer people who would say it, the deeper you dig.'),
-      h('li', null, h('b', null, 'MIND THE FUSE. '), '20 seconds per dig. Wrong guesses just bounce off the rock, so keep swinging. If the fuse burns out: ', h('span', { class: 'cave-in-text' }, 'CAVE-IN.')),
-      h('li', null, h('b', null, 'STRIKE GEMS. '), 'Every answer unearths a gem. Deeper strata hide fancier gems. Fill your Codex.'),
-      h('li', null, h('b', null, 'OR TAKE THE TUNNELS. '), 'Every other dig you reach a fork: ride the left or right cart to a new shaft with its own theme. Same scoring, same depth.'),
+      h('li', null, h('b', null, '7 BOARDS A DAY. '), 'Each is a Top 6, like ', h('em', null, '“Most populous countries.”'), ' Name anything on it.'),
+      h('li', null, h('b', null, 'EVERY FIND DIGS DEEPER. '), `Each answer pries a slot open, and each one digs twice as far as the last: ${ladder} m.`),
+      h('li', null, h('b', null, 'ONE MISS CLOSES IT. '), 'Your first wrong answer ends the board. Close spellings ask ', h('em', null, '“Did you mean…?”'), ': press Enter again to say yes.'),
+      h('li', null, h('b', null, 'MIND THE FUSE. '), '20 seconds per guess, relit after every find. If it burns out, that counts as your miss.'),
+      h('li', null, h('b', null, 'STRIKE GEMS. '), 'Every board pays one gem: the more you found, the rarer it is. Deeper strata hide fancier cuts.'),
+      h('li', null, h('b', null, 'OR TAKE THE TUNNELS. '), 'Every other board you reach a fork: ride the left or right cart into a new category.'),
     ),
     h('ul', { class: 'tier-table' }, tierRows),
-    h('p', { class: 'help-foot' }, 'Seven Motherlodes reach 7,000 m: true bedrock. A new Daily Delve opens at midnight.'),
+    h('p', { class: 'help-foot' }, `Boards start easy and get harder the deeper you go. Bedrock lies at ${fmt(BEDROCK_DEPTH)} m, and it never ends. A new Daily Delve opens at midnight.`),
   );
   close = openModal({ title: 'HOW TO DIG', body, cls: 'modal-help', onClose: onDone, footer: go });
 }
 
 // ------------------------------------------------------------ codex
 function zoneRangeForVariant(v: number): string {
-  if (v === 0) return `${ZONES[0].name} & ${ZONES[1].name}`;
-  if (v === 1) return `${ZONES[2].name} & ${ZONES[3].name}`;
-  if (v === 2) return `${ZONES[4].name} & ${ZONES[5].name}`;
-  return ZONES[6].name;
+  const names = ZONES.filter((z) => z.variant === v).map((z) => z.name);
+  return names.length > 1 ? `${names.slice(0, -1).join(', ')} & ${names[names.length - 1]}` : names[0] ?? '';
 }
 
 export function openCodex(): void {
@@ -100,7 +100,7 @@ export function openCodex(): void {
     detail.append(
       h('div', { class: 'codex-detail-art' }, gemCanvas(g, 6, !have)),
       h('div', { class: 'codex-detail-text' },
-        h('div', { class: `tier-tag tier-${g.tier}` }, TIERS[g.tier - 1].name),
+        h('div', { class: `tier-tag tier-${g.tier}` }, `${TIERS[g.tier - 1].name} · ${g.tier} of 6`),
         h('h3', null, have ? g.name : '???'),
         h('p', { class: 'lore' }, have ? g.lore : 'Not yet unearthed.'),
         h('p', { class: 'where' }, h('b', null, 'FOUND IN: '), zoneRangeForVariant(g.variant)),
@@ -111,7 +111,7 @@ export function openCodex(): void {
   const grid = h('div', { class: 'codex-grid' },
     TIERS.map((t) =>
       h('div', { class: `codex-row tier-${t.id}` },
-        h('div', { class: 'codex-row-label' }, t.name),
+        h('div', { class: 'codex-row-label', title: `${t.id} of 6 found` }, t.name),
         GEMS.filter((g) => g.tier === t.id).map((g) => {
           const have = !!codex[g.id];
           return h('button', {
@@ -147,20 +147,17 @@ function statsBody(todayKey: string, kind: DelveKind): HTMLElement {
   const avg = s.played ? Math.round(s.totalScore / s.played) : 0;
   const totalAnswers = s.tierCounts.reduce((a, b) => a + b, 0);
   const maxCount = Math.max(1, ...s.tierCounts);
-  const bars = [
-    ...TIERS.map((t) => ({ label: t.name, n: s.tierCounts[t.id] ?? 0, cls: `tier-${t.id}` })),
-    { label: 'Cave-in', n: s.tierCounts[0] ?? 0, cls: 'tier-0' },
-  ];
+  const bars = [6, 5, 4, 3, 2, 1, 0].map((n) => ({ label: n ? `${n} of 6` : 'Bust', n: s.tierCounts[n] ?? 0, cls: `tier-${n}` }));
   const body = h('div', { class: 'stats' },
     h('div', { class: 'stat-grid' },
       statBox('PLAYED', fmt(s.played)),
       statBox('STREAK', fmt(streak), 'flame'),
       statBox('BEST STREAK', fmt(s.maxStreak)),
       statBox('BEST DEPTH', `${fmt(s.bestDepth)}m`),
-      statBox('BEST SCORE', fmt(s.bestScore)),
-      statBox('AVG SCORE', fmt(avg)),
+      statBox('AVG DEPTH', `${fmt(avg)}m`),
+      statBox('TOTAL DUG', `${fmt(s.totalScore)}m`),
     ),
-    h('h3', { class: 'stats-sub' }, `WHAT YOU'VE STRUCK · ${fmt(totalAnswers)} DIGS`),
+    h('h3', { class: 'stats-sub' }, `FINDS PER BOARD · ${fmt(totalAnswers)} BOARDS`),
     h('ul', { class: 'bars' },
       bars.map((b) =>
         h('li', { class: `bar ${b.cls}` },
@@ -184,7 +181,7 @@ function statsBody(todayKey: string, kind: DelveKind): HTMLElement {
           ),
         )
       : h('p', { class: 'empty-note' }, `No ${kind === 'tunnels' ? 'Daily Tunnels' : 'Daily Delves'} finished yet. Your stats start with your first one.`),
-    h('p', { class: 'stats-note' }, `${CAVE_IN.points} points for a cave-in. Practice runs don't count here.`),
+    h('p', { class: 'stats-note' }, `Score is metres dug. Practice runs don't count here.`),
   );
   return body;
 }

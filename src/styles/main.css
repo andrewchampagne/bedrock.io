@@ -523,9 +523,13 @@ body.crt-on #fx-crt {
 .zone-topsoil { --zc: var(--z-topsoil); --zg: var(--zg-topsoil); }
 .zone-clay { --zc: var(--z-clay); --zg: var(--zg-clay); }
 .zone-granite { --zc: var(--z-granite); --zg: var(--zg-granite); }
-.zone-slate { --zc: var(--z-slate); --zg: var(--zg-slate); }
+.zone-cascade { --zc: var(--z-cascade); --zg: var(--zg-cascade); }
 .zone-crystal { --zc: var(--z-crystal); --zg: var(--zg-crystal); }
+.zone-glowshroom { --zc: var(--z-glowshroom); --zg: var(--zg-glowshroom); }
+.zone-hive { --zc: var(--z-hive); --zg: var(--zg-hive); }
 .zone-magma { --zc: var(--z-magma); --zg: var(--zg-magma); }
+.zone-pearl { --zc: var(--z-pearl); --zg: var(--zg-pearl); }
+.zone-diamond { --zc: var(--z-diamond); --zg: var(--zg-diamond); }
 .zone-bedrock { --zc: var(--z-bedrock); --zg: var(--zg-bedrock); }
 
 .gauge-zone {

@@ -4,7 +4,7 @@
 
 import { zoneIndexAt } from '../config';
 import type { GemDef } from '../data/gems';
-import { themeById, type ThemeId } from '../data/themes';
+import { categoryById } from '../data/boards/categories';
 import { hash2 } from '../logic/rng';
 import type { Side } from '../logic/tunnels';
 import { prefersReducedMotion } from '../ui/dom';
@@ -156,8 +156,8 @@ export function rubbleIcon(scale: number): HTMLElement {
 }
 
 // ------------------------------------------------------------ theme badge
-export function themeBadge(theme: ThemeId, scale: number): HTMLCanvasElement {
-  const t = themeById(theme);
+export function themeBadge(theme: string, scale: number): HTMLCanvasElement {
+  const t = categoryById(theme);
   const [c, ctx] = makeCanvas(12, 12);
   ctx.fillStyle = '#120b07';
   ctx.fillRect(0, 0, 12, 12);
@@ -174,7 +174,7 @@ export function themeBadge(theme: ThemeId, scale: number): HTMLCanvasElement {
 
 // ------------------------------------------------------------ route map
 /** A little mine map: each shaft a badge, tunnels between them. */
-export function routeMap(shafts: readonly ThemeId[], path: readonly Side[], scale: number): HTMLCanvasElement {
+export function routeMap(shafts: readonly string[], path: readonly Side[], scale: number): HTMLCanvasElement {
   const step = 16;
   const xs: number[] = [0];
   path.forEach((s, i) => xs.push(xs[i] + (s === 'L' ? -step : step)));

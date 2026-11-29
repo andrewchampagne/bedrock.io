@@ -125,6 +125,48 @@ function soilTile(): string {
   return c.toDataURL();
 }
 
+/** The boards nailed over a hidden billboard slot: two weathered planks with
+ *  offset seams, a diagonal brace and nail heads. Repeats sideways. */
+function boardsTile(): string {
+  const W = 40;
+  const H = 14;
+  const [c, ctx] = makeCanvas(W, H);
+  const px = (x: number, y: number, col: string) => {
+    ctx.fillStyle = col;
+    ctx.fillRect(x, y, 1, 1);
+  };
+  const grain = ['#5a3519', '#6b4022', '#7a4b28', '#86552d'];
+  for (let y = 0; y < H; y++) {
+    const plank = y < 7 ? 0 : 1;
+    const py = y % 7;
+    const seam = plank === 0 ? 27 : 9;
+    for (let x = 0; x < W; x++) {
+      let col: string;
+      if (py === 6) col = '#120a06';
+      else if (x === seam) col = '#1a0f08';
+      else if (py === 0) col = hash2(x, y, 61) > 0.8 ? '#9a6234' : '#a8703f';
+      else if (py === 5) col = '#3d2414';
+      else {
+        const streak = Math.floor((x + hash2(y, plank, 62) * 7) / (3 + hash2(y, 4, 63) * 4));
+        col = grain[Math.floor(hash2(streak, y, 64) * 4)];
+        if (hash2(x, y, 65) > 0.94) col = '#4a2c16';
+      }
+      px(x, y, col);
+    }
+  }
+  // diagonal brace, top-left to bottom-right
+  for (let i = 0; i < H; i++) {
+    const bx = 6 + Math.round(i * 2);
+    for (let k = 0; k < 4; k++) px(bx + k, i, k === 0 ? '#2a170c' : k === 3 ? '#4a2c16' : i % 3 ? '#9a6234' : '#8a5a30');
+  }
+  // nails
+  [[3, 2], [33, 3], [16, 9], [37, 10], [11, 1]].forEach(([x, y]) => {
+    px(x, y, '#c8cdd6');
+    px(x + 1, y + 1, '#1c1f25');
+  });
+  return c.toDataURL();
+}
+
 export function installChrome(): void {
   const root = document.documentElement.style;
   for (const [name, value] of Object.entries(PALETTE)) root.setProperty(`--${name}`, value);
@@ -132,4 +174,5 @@ export function installChrome(): void {
   root.setProperty('--tile-slate', `url(${slateTile()})`);
   root.setProperty('--tile-iron', `url(${ironTile()})`);
   root.setProperty('--tile-soil', `url(${soilTile()})`);
+  root.setProperty('--tile-boards', `url(${boardsTile()})`);
 }

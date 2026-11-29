@@ -1,0 +1,138 @@
+{
+  "category": "science",
+  "buckets": {
+    "animals": {
+      "akc-most-popular-dog-breeds": {
+        "q": "America's most popular dog breeds (AKC 2025)",
+        "kind": "stat",
+        "difficulty": "medium",
+        "asOf": 2025,
+        "top": ["French Bulldog|Frenchie","Labrador Retriever|Labrador|Lab","Golden Retriever|Golden|Goldie","German Shepherd|German Shepherd Dog|Alsatian|GSD","Dachshund|Sausage dog|Wiener dog|Doxie","Poodle|Standard poodle|Toy poodle|Miniature poodle"],
+        "near": ["Beagle","Rottweiler|Rottie","German Shorthaired Pointer|Shorthaired Pointer|GSP","Bulldog|English Bulldog|British Bulldog"],
+        "source": "AKC registration rankings for 2025 (announced 2026): French Bulldog, Labrador, Golden, German Shepherd, Dachshund, Poodle; then Beagle, Rottweiler, German Shorthaired Pointer, Bulldog. 2024 had the same six (Poodle 5th, Dachshund 6th) with Beagle 7th both years."
+      },
+      "insect-orders-most-species": {
+        "q": "Insect orders with the most known species",
+        "kind": "stat",
+        "difficulty": "hard",
+        "top": ["Beetles|Coleoptera|Ladybirds|Ladybugs|Lady bugs|Weevils|Fireflies|Scarabs","Butterflies and moths|Lepidoptera|Butterflies|Moths|Caterpillars","Flies|Diptera|True flies|Mosquitoes|Gnats|Midges|Houseflies|Hoverflies|Horseflies","Ants bees and wasps|Hymenoptera|Ants|Bees|Wasps|Hornets|Bumblebees|Honeybees","True bugs|Hemiptera|Bugs|Aphids|Cicadas|Shield bugs|Stink bugs|Bed bugs|Whiteflies|Leafhoppers","Grasshoppers and crickets|Orthoptera|Grasshoppers|Crickets|Locusts|Katydids"],
+        "near": ["Caddisflies|Trichoptera","Lice|Psocodea|Booklice|Barklice","Cockroaches and termites|Blattodea|Cockroaches|Termites","Dragonflies and damselflies|Odonata|Dragonflies|Damselflies"],
+        "source": "Described species per order (Stork 2018, Annual Review of Entomology): Coleoptera 386,500; Lepidoptera 157,338; Diptera 155,477; Hymenoptera 116,861; Hemiptera 103,590; Orthoptera 23,855; then Trichoptera 14,391, Psocodea 11,000, Blattodea 7,314, Odonata 5,899. Well-known members (fireflies, hornets, aphids) count for their order."
+      },
+      "most-numerous-livestock": {
+        "q": "Most numerous livestock animals worldwide",
+        "kind": "stat",
+        "difficulty": "easy",
+        "asOf": 2022,
+        "top": ["Chickens|Hens|Chooks","Cattle|Cows|Bulls|Oxen|Ox|Steers","Sheep|Lambs|Ewes|Rams","Goats","Ducks","Pigs|Swine|Hogs|Sows|Piglets"],
+        "near": ["Geese|Goose","Turkeys","Buffalo|Water buffalo|Buffaloes","Rabbits|Hares"],
+        "source": "FAOSTAT live-animal stocks, 2022: chickens 26.6 bn, cattle 1.55 bn, sheep 1.32 bn, goats 1.15 bn, ducks 1.13 bn, pigs 0.98 bn; then geese 0.37 bn, turkeys 0.26 bn, buffalo 0.21 bn, rabbits 0.16 bn. 2023-24 figures (FAO via OWID/Destatis) keep the same six."
+      }
+    },
+    "elements": {
+      "crust-most-abundant-metals": {
+        "q": "Most abundant metals in Earth's crust",
+        "kind": "stat",
+        "difficulty": "hard",
+        "top": ["Aluminium|Aluminum","Iron","Calcium","Sodium","Magnesium","Potassium"],
+        "near": ["Titanium","Manganese","Barium","Strontium"],
+        "source": "By mass (CRC Handbook): Al 8.2%, Fe 5.6%, Ca 4.2%, Na 2.4%, Mg 2.3%, K 2.1%; then Ti 0.57%, Mn 0.095%, Ba 0.04%, Sr 0.04%. Sources swap Na/Mg/K but all keep Ti far below them. Silicon (#2 element overall) is a metalloid, not a metal."
+      },
+      "mohs-scale-hardest-minerals": {
+        "q": "Mohs scale minerals, hardest first",
+        "kind": "stat",
+        "difficulty": "medium",
+        "top": ["Diamond","Corundum|Ruby|Sapphire","Topaz","Quartz","Orthoclase|Feldspar|Orthoclase feldspar","Apatite"],
+        "near": ["Fluorite|Fluorspar","Calcite","Gypsum","Talc"],
+        "source": "Friedrich Mohs's 1812 reference scale: 10 diamond, 9 corundum (ruby and sapphire are gem corundum), 8 topaz, 7 quartz, 6 orthoclase feldspar, 5 apatite; then 4 fluorite, 3 calcite, 2 gypsum, 1 talc. Gems that aren't reference minerals (emerald, garnet) are misses."
+      },
+      "natural-noble-gases": {
+        "q": "The six naturally occurring noble gases",
+        "kind": "set",
+        "difficulty": "easy",
+        "top": ["Helium","Neon","Argon","Krypton","Xenon","Radon"],
+        "near": ["Oganesson","Hydrogen","Nitrogen","Oxygen"],
+        "source": "Group 18 of the periodic table in order. The seventh member, oganesson (element 118), is synthetic: only a handful of atoms have ever been made."
+      },
+      "seawater-elements": {
+        "q": "Most abundant elements in seawater",
+        "kind": "stat",
+        "difficulty": "medium",
+        "top": ["Oxygen","Hydrogen","Chlorine","Sodium","Magnesium","Sulfur|Sulphur"],
+        "near": ["Calcium","Potassium","Bromine","Carbon"],
+        "source": "By mass at salinity 35: O 85.8%, H 10.8%, Cl 1.94%, Na 1.08%, Mg 0.13%, S 0.09%; then Ca and K at about 0.04% each, Br 0.0067%, C 0.0028%. The same six lead by atom count (H first). Wikipedia, Seawater."
+      }
+    },
+    "human-body": {
+      "cranial-bones": {
+        "q": "The six kinds of cranial bone",
+        "kind": "set",
+        "difficulty": "hard",
+        "top": ["Frontal|Frontal bone","Parietal|Parietal bone|Parietals","Temporal|Temporal bone|Temporals","Occipital|Occipital bone","Sphenoid|Sphenoid bone","Ethmoid|Ethmoid bone"],
+        "near": ["Mandible|Jawbone|Jaw","Maxilla","Zygomatic|Cheekbone","Nasal|Nasal bone"],
+        "source": "OpenStax Anatomy and Physiology 7.2 (The Skull): eight cranial bones in six kinds, the paired parietal and temporal plus the single frontal, occipital, sphenoid and ethmoid. Mandible, maxilla, zygomatic and nasal bones are facial bones."
+      },
+      "human-body-elements": {
+        "q": "Most abundant elements in the human body",
+        "kind": "stat",
+        "difficulty": "easy",
+        "top": ["Oxygen","Carbon","Hydrogen","Nitrogen","Calcium","Phosphorus|Phosphorous"],
+        "near": ["Sulfur|Sulphur","Potassium","Sodium","Chlorine"],
+        "source": "By mass: O 65%, C 18.5%, H 9.5%, N 2.6-3.2%, Ca 1.3-1.5%, P 0.6-1.0%; #7 sulfur about 0.3%, then K, Na, Cl at about 0.2%. By atom count the same six lead (H, O, C, N, Ca, P). Wikipedia, Composition of the human body."
+      },
+      "synovial-joint-types": {
+        "q": "The six types of synovial (movable) joint",
+        "kind": "set",
+        "difficulty": "medium",
+        "top": ["Pivot|Pivot joint|Trochoid","Hinge|Hinge joint|Ginglymus","Condyloid|Condyloid joint|Ellipsoid|Ellipsoidal|Condylar","Saddle|Saddle joint|Sellar","Plane|Plane joint|Gliding|Gliding joint|Planar","Ball and socket|Ball and socket joint|Spheroidal"],
+        "near": ["Fixed|Fibrous|Immovable","Cartilaginous","Suture","Symphysis"],
+        "source": "OpenStax Anatomy and Physiology, 9.4 Synovial Joints, in its order: pivot, hinge, condyloid, saddle, plane, ball-and-socket. Fibrous and cartilaginous joints are the other two structural classes."
+      }
+    },
+    "plants": {
+      "basic-parts-of-a-plant": {
+        "q": "The six basic parts of a plant",
+        "kind": "set",
+        "difficulty": "easy",
+        "top": ["Roots","Stems|Stalk|Trunk|Branches","Leaves|Leaf","Flowers|Blossoms|Blooms|Petals","Fruit|Fruits","Seeds"],
+        "near": ["Bark","Buds","Pollen","Thorns"],
+        "source": "The standard six-part model in university extension and school lessons (UC ANR Master Gardener lesson, Clemson open textbook): roots, stems, leaves, flowers, fruits, seeds, listed bottom to top."
+      }
+    },
+    "space": {
+      "largest-constellations": {
+        "q": "Largest constellations by area",
+        "kind": "stat",
+        "difficulty": "hard",
+        "top": ["Hydra|Water Snake","Virgo|Virgin","Ursa Major|Great Bear|Big Dipper|Plough","Cetus|Whale","Hercules|Heracles","Eridanus|River Eridanus"],
+        "near": ["Pegasus|Winged Horse","Draco|Dragon","Centaurus|Centaur","Aquarius|Water Bearer"],
+        "source": "Fixed IAU boundaries, in square degrees: Hydra 1,303, Virgo 1,294, Ursa Major 1,280, Cetus 1,231, Hercules 1,225, Eridanus 1,138; then Pegasus 1,121, Draco 1,083, Centaurus 1,060, Aquarius 980. The areas are exact by definition, so every source agrees on the cut. The Big Dipper (Plough) is part of Ursa Major."
+      },
+      "largest-moons": {
+        "q": "Largest moons in the Solar System",
+        "kind": "stat",
+        "difficulty": "hard",
+        "top": ["Ganymede","Titan","Callisto","Io","The Moon|Moon|Luna|Earth's Moon","Europa"],
+        "near": ["Triton","Titania","Rhea","Oberon"],
+        "source": "Mean diameters (NASA): Europa 3,122 km at #6, Triton 2,707 km at #7"
+      },
+      "largest-planets": {
+        "q": "Largest planets in the Solar System",
+        "kind": "stat",
+        "difficulty": "easy",
+        "top": ["Jupiter","Saturn","Uranus","Neptune","Earth","Venus"],
+        "near": ["Mars","Mercury","Pluto"],
+        "source": "By diameter (NASA). By mass Neptune and Uranus swap, which changes nothing in play. Pluto (a dwarf planet since 2006, smaller than Mercury) is in near as the usual wrong guess."
+      },
+      "mars-rovers": {
+        "q": "Rovers that have driven on Mars",
+        "kind": "set",
+        "difficulty": "medium",
+        "asOf": 2026,
+        "top": ["Sojourner|Mars Pathfinder|Pathfinder","Spirit","Opportunity|Oppy","Curiosity|Mars Science Laboratory|MSL","Perseverance|Percy|Mars 2020","Zhurong|Tianwen-1|Tianwen"],
+        "near": ["Ingenuity","Viking","InSight","Rosalind Franklin|ExoMars"],
+        "source": "In landing order: NASA's Sojourner (1997), Spirit and Opportunity (2004), Curiosity (2012), Perseverance (Feb 2021) and China's Zhurong (May 2021). Ingenuity was a helicopter; Viking and InSight were landers; ESA's Rosalind Franklin rover launches no earlier than late 2028."
+      }
+    }
+  }
+}

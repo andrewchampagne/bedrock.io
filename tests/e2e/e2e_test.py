@@ -3,10 +3,12 @@
 Run with the helper so a fresh dev server is started and stopped:
   npm run test:e2e
 
-Covers: title render, no rules popup on first play, a full Daily Delve
-(wrong guess, typo match, a cave-in, rare answers), results + share text,
-reload-as-cave-in, Today's Haul, stats tabs, a full Daily Tunnels run
-(3 forks, rides, route map, share arrows), resume at a fork, and mobile.
+Covers: title render, no rules popup on first play, a full Daily Delve on
+Top 6 billboards (finds doubling the dig, a "Did you mean…?" confirmed with
+Enter, the No button, an answer already up, a miss closing the board, a
+burned-out fuse, a cleared board), results + share grid, reload mid-board,
+Today's Haul, stats tabs, a full Daily Tunnels run (3 forks, rides, route
+map, share arrows), resume at a fork, and mobile layout.
 Fails on any page error or console error.
 """
 
@@ -34,19 +36,21 @@ def watch(page) -> None:
 
 
 LOAD_BANK = """async () => {
-  const m = await import('/src/data/prompts.ts');
-  window.__bank = m.PROMPTS;
-  return m.PROMPTS.length;
+  const m = await import('/src/data/boards/index.ts');
+  window.__boards = m.BOARDS;
+  return m.BOARDS.length;
 }"""
 
-ANSWER_FOR = """(tier) => {
-  const txt = document.querySelector('.prompt-text').textContent;
-  const p = window.__bank.find(x => x.text === txt);
-  return p.t[tier - 1].split(',')[0].split('|')[0].trim();
+ANSWER_FOR = """(rank) => {
+  const q = document.querySelector('.board-q').textContent;
+  const b = window.__boards.find(x => x.q === q);
+  return b.top[rank - 1].split('|')[0].trim();
 }"""
 
+OPEN_SLOTS = "document.querySelectorAll('.slot.open, .slot.prying').length"
 
-def open_title(page, path: str = "/") -> None:
+
+def open_title(page, path: str = "/?date=2026-11-28") -> None:
     page.goto(BASE + path)
     page.wait_for_load_state("networkidle")
     page.locator(".logo-canvas").wait_for(timeout=5000)
@@ -56,16 +60,28 @@ def open_title(page, path: str = "/") -> None:
 
 def start(page, act: str) -> None:
     page.click(f"[data-act={act}]")
-    page.locator(".panel-prompt, .panel-fork").first.wait_for(timeout=8000)
+    page.locator(".panel-board, .panel-fork").first.wait_for(timeout=8000)
 
 
 def answer(page, text: str) -> None:
     page.fill(".answer-input", text)
     page.press(".answer-input", "Enter")
+    page.wait_for_timeout(120)
 
 
-def next_dig(page) -> None:
-    page.locator(".btn-next").wait_for(timeout=4000)
+def find(page, rank: int) -> None:
+    before = page.evaluate(OPEN_SLOTS)
+    answer(page, page.evaluate(ANSWER_FOR, rank))
+    page.wait_for_function(f"{OPEN_SLOTS} > {before}", timeout=3000)
+
+
+def miss(page) -> None:
+    answer(page, "zzqxv carburetor")
+    page.locator(".board-result").wait_for(timeout=5000)
+
+
+def next_board(page) -> None:
+    page.locator(".btn-next").wait_for(timeout=6000)
     page.wait_for_timeout(450)
     page.keyboard.press("Enter")
 
@@ -74,7 +90,15 @@ def take_fork(page, key: str) -> None:
     page.locator(".panel-fork").wait_for(timeout=6000)
     page.wait_for_timeout(200)
     page.keyboard.press(key)
-    page.locator(".panel-prompt").wait_for(timeout=8000)
+    page.locator(".panel-board").wait_for(timeout=8000)
+
+
+def typo_of(word: str) -> str:
+    """Swap two middle letters: a typo the matcher should question, not accept."""
+    if len(word) < 6 or " " in word[:6]:
+        return word
+    i = len(word) // 2
+    return word[:i - 1] + word[i] + word[i - 1] + word[i + 1:]
 
 
 def desktop_delve(p) -> None:
@@ -86,54 +110,95 @@ def desktop_delve(p) -> None:
     open_title(page)
     expect(page.locator("[data-act=daily]")).to_contain_text("Daily Delve #")
     expect(page.locator("[data-act=daily-tunnels]")).to_contain_text("Daily Tunnels #")
-    ok("title shows both modes (Shaft and Tunnels)")
+    expect(page.locator(".tagline")).to_contain_text("Top 6")
+    ok("title shows both modes and the Top 6 tagline")
 
     start(page, "daily")
     expect(page.locator(".modal-help")).to_have_count(0)
     expect(page.locator(".coach")).to_be_visible()
-    expect(page.locator(".dig-no")).to_contain_text("Dig 1 of 7")
-    ok("no rules popup on first play; one-line hint shows instead")
+    expect(page.locator(".dig-no")).to_contain_text("Board 1 of 7")
+    expect(page.locator(".slot")).to_have_count(6)
+    expect(page.locator(".slot-answer").first).to_have_text("")
+    ok("billboard hangs with six boarded slots and no answers in the page")
 
-    answer(page, "zzqxv carburetor")
-    expect(page.locator(".feedback")).not_to_be_empty()
-    expect(page.locator(".tried li")).to_have_count(1)
-    ok("wrong guess shows feedback and stays on the dig")
-    rare = page.evaluate(ANSWER_FOR, 6)
-    typo = (rare[:-1] + ("x" if rare[-1] != "x" else "y")) if len(rare) >= 5 else rare
-    answer(page, typo)
-    expect(page.locator(".panel-reveal")).to_be_visible()
-    expect(page.locator(".tier-banner .tier-name")).to_have_text("Motherlode")
-    if typo != rare:
-        expect(page.locator(".typed")).to_contain_text(typo)
-    ok(f"typo '{typo}' matched '{rare}' as Motherlode and the reveal shows what was typed")
-    depth = 1000
-    next_dig(page)
+    # board 1: a find, a confirmed typo, an answer already up, then a miss
+    find(page, 1)
+    expect(page.locator(".slot[data-rank='1']")).to_contain_text(page.evaluate(ANSWER_FOR, 1))
+    expect(page.locator(".next-chip")).to_contain_text("200m")
+    second = page.evaluate(ANSWER_FOR, 2)
+    typo = typo_of(second)
+    if typo != second:
+        answer(page, typo)
+        expect(page.locator(".ask-row")).to_be_visible()
+        expect(page.locator(".ask-row")).to_contain_text("Did you mean")
+        assert page.evaluate(OPEN_SLOTS) == 1, "a typo must not open a slot by itself"
+        page.press(".answer-input", "Enter")
+        page.wait_for_function(f"{OPEN_SLOTS} == 2", timeout=3000)
+        ok(f"typo '{typo}' asks 'Did you mean {second}?' and Enter says yes")
+    else:
+        find(page, 2)
+    answer(page, page.evaluate(ANSWER_FOR, 1))
+    expect(page.locator(".feedback")).to_contain_text("already up")
+    expect(page.locator(".board-result")).to_have_count(0)
+    ok("an answer already on the board bounces off without ending it")
+    miss(page)
+    expect(page.locator(".result-count")).to_have_text("2 of 6")
+    expect(page.locator(".slot.missed")).to_have_count(4)
+    expect(page.locator(".result-depth")).to_contain_text("300")
+    ok("first miss closes the board: 2 of 6, 100+200 m, the other four revealed")
+    depth = 300
+    next_board(page)
 
-    expect(page.locator(".dig-no")).to_contain_text("Dig 2 of 7")
+    # board 2: let the fuse burn out
+    expect(page.locator(".dig-no")).to_contain_text("Board 2 of 7")
     expect(page.locator(".coach")).to_have_count(0)
-    page.locator(".panel-reveal.tier-0").wait_for(timeout=24000)
-    expect(page.locator(".tier-banner")).to_contain_text("Cave-in")
-    ok("hint is gone after the first dig; timer runs out into a cave-in")
-    depth += 10
-    next_dig(page)
+    page.locator(".board-result.tier-0").wait_for(timeout=25000)
+    expect(page.locator(".result-head .tier-name")).to_have_text("Bust!")
+    ok("hint is gone after the first board; a burned-out fuse is the miss")
+    next_board(page)
 
-    for tier in [1, 3, 4, 5, 2]:
-        answer(page, page.evaluate(ANSWER_FOR, tier).upper())
-        expect(page.locator(".panel-reveal")).to_be_visible()
-        depth += [0, 50, 150, 300, 500, 750, 1000][tier]
-        next_dig(page)
-    page.locator(".results-panel").wait_for(timeout=6000)
+    # board 3: clear it
+    for rank in [6, 5, 4, 3, 2, 1]:
+        find(page, rank)
+    page.locator(".board-result.tier-6").wait_for(timeout=5000)
+    expect(page.locator(".result-depth")).to_contain_text("6,300")
+    depth += 6300
+    ok("a full board digs 6,300 m and pays a Motherlode gem")
+    next_board(page)
+
+    # board 4: a find, then a typo answered with "No, keep…"
+    find(page, 1)
+    fourth = page.evaluate(ANSWER_FOR, 2)
+    if typo_of(fourth) != fourth:
+        answer(page, typo_of(fourth))
+        page.locator("[data-ask=no]").click()
+        page.locator(".board-result").wait_for(timeout=5000)
+        ok("'No, keep…' submits the guess as typed, which counts as the miss")
+    else:
+        miss(page)
+    depth += 100
+    next_board(page)
+
+    for _ in range(3):
+        find(page, 1)
+        miss(page)
+        depth += 100
+        next_board(page)
+    page.locator(".results-panel").wait_for(timeout=8000)
     page.wait_for_timeout(1800)
     shown = int(page.locator(".big-depth-num").inner_text().replace(",", ""))
     assert shown == depth, f"results depth {shown} != {depth}"
     expect(page.locator(".round-row")).to_have_count(7)
-    ok(f"results show final depth {depth} m with 7 rounds")
+    ok(f"results show final depth {depth:,} m with 7 boards")
 
     page.click(".results-actions .btn-primary")
     page.wait_for_timeout(300)
     clip = page.evaluate("navigator.clipboard.readText()")
+    lines = clip.splitlines()
     assert clip.startswith("BEDROCK #1"), clip
-    ok("share copies 'BEDROCK #1 …' with the emoji grid")
+    assert lines[3] == "🟩" * 6, clip
+    assert lines[2] == "⬛" * 6, clip
+    ok("share copies 'BEDROCK #1' with one 6-square row per board")
 
     page.reload()
     page.wait_for_load_state("networkidle")
@@ -159,23 +224,23 @@ def desktop_tunnels(p) -> None:
     open_title(page)
     start(page, "daily-tunnels")
     expect(page.locator(".sign-sub")).to_contain_text("Shaft 1")
-    themes = []
+    names_taken = []
     for shaft, key in enumerate(["ArrowLeft", "ArrowRight", "ArrowLeft", None]):
-        digs = 1 if shaft == 3 else 2
-        for _ in range(digs):
-            answer(page, page.evaluate(ANSWER_FOR, 4))
-            expect(page.locator(".panel-reveal")).to_be_visible()
-            next_dig(page)
+        boards = 1 if shaft == 3 else 2
+        for _ in range(boards):
+            find(page, 1)
+            miss(page)
+            next_board(page)
         if key:
             page.locator(".panel-fork").wait_for(timeout=6000)
             expect(page.locator(".fork-btn")).to_have_count(2)
             names = page.locator(".fork-text b").all_inner_texts()
             assert len(set(names)) == 2, names
-            themes.append(names[0] if key == "ArrowLeft" else names[1])
+            names_taken.append(names[0] if key == "ArrowLeft" else names[1])
             take_fork(page, key)
             expect(page.locator(".sign-sub")).to_contain_text(f"Shaft {shaft + 2}")
-            expect(page.locator(".dig-theme")).to_contain_text(themes[-1])
-    ok(f"3 forks taken (L, R, L) through {', '.join(themes)}; each shaft shows its theme")
+            expect(page.locator(".dig-theme")).to_contain_text(names_taken[-1])
+    ok(f"3 forks taken (L, R, L) through {', '.join(names_taken)}; each shaft shows its category")
     page.locator(".results-panel").wait_for(timeout=6000)
     expect(page.locator(".route-map")).to_be_visible()
     expect(page.locator(".route-legend li")).to_have_count(4)
@@ -197,17 +262,19 @@ def resume_cases(p) -> None:
     watch(page)
     open_title(page)
     start(page, "daily")
-    answer(page, page.evaluate(ANSWER_FOR, 2))
-    next_dig(page)
-    expect(page.locator(".dig-no")).to_contain_text("Dig 2 of 7")
+    find(page, 1)
+    find(page, 2)
     page.reload()
     page.wait_for_load_state("networkidle")
     page.wait_for_timeout(600)
-    expect(page.locator("[data-act=daily]")).to_contain_text("Dig 3 of 7")
+    expect(page.locator("[data-act=daily]")).to_contain_text("Board 2 of 7")
     page.evaluate(LOAD_BANK)
     start(page, "daily")
-    expect(page.locator(".dig-no")).to_contain_text("Dig 3 of 7")
-    ok("reload during dig 2 → dig 2 caved in, resumes at dig 3")
+    expect(page.locator(".dig-no")).to_contain_text("Board 2 of 7")
+    page.wait_for_timeout(400)
+    drum = "".join(page.locator(".drum-d").all_inner_texts())
+    assert int(drum) == 300, drum
+    ok("reload mid-board closes it with its finds kept (300 m) and resumes at board 2")
 
     page.click("[aria-label='Back to title']")
     page.locator(".modal-confirm .btn-danger").click()
@@ -215,8 +282,9 @@ def resume_cases(p) -> None:
     page.evaluate(LOAD_BANK)
     start(page, "daily-tunnels")
     for _ in range(2):
-        answer(page, page.evaluate(ANSWER_FOR, 3))
-        next_dig(page)
+        find(page, 1)
+        miss(page)
+        next_board(page)
     page.locator(".panel-fork").wait_for(timeout=6000)
     page.reload()
     page.wait_for_load_state("networkidle")
@@ -239,14 +307,18 @@ def mobile_run(p) -> None:
     ok("dev date override works (#4 on 2026-12-01)")
     start(page, "practice-tunnels")
     assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth"), "horizontal scroll"
-    for tier in [6, 6]:
-        answer(page, page.evaluate(ANSWER_FOR, tier))
-        next_dig(page)
+    box = page.locator(".panel-board").bounding_box()
+    assert box and box["y"] >= 0 and box["y"] + box["height"] <= 812, f"billboard off screen: {box}"
+    ok("billboard fits a phone screen with no horizontal scroll")
+    for _ in range(2):
+        find(page, 1)
+        miss(page)
+        next_board(page)
     page.locator(".panel-fork").wait_for(timeout=6000)
     assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth"), "horizontal scroll at fork"
     page.locator(".fork-right").click()
-    page.locator(".panel-prompt").wait_for(timeout=8000)
-    ok("practice tunnels on mobile: fork buttons work by tap, no horizontal scroll")
+    page.locator(".panel-board").wait_for(timeout=8000)
+    ok("practice tunnels on mobile: fork buttons work by tap")
     browser.close()
 
 

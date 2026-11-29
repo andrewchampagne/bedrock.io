@@ -1,0 +1,142 @@
+{
+  "category": "food",
+  "buckets": {
+    "dishes": {
+      "pesto-genovese-ingredients": {
+        "q": "Ingredients of pesto alla genovese (salt aside)",
+        "kind": "set",
+        "difficulty": "easy",
+        "top": ["Basil|Genovese basil|Sweet basil|Basil leaves","Garlic|Garlic cloves","Pine nuts|Pinoli|Pignoli|Pine kernels","Parmesan|Parmigiano Reggiano|Parmigiano|Grana Padano|Parmesan cheese","Pecorino|Pecorino Romano|Fiore Sardo|Pecorino Sardo|Pecorino cheese","Olive oil|Extra virgin olive oil|Oil|EVOO"],
+        "near": ["Salt|Sea salt|Coarse salt","Walnuts","Lemon|Lemon juice","Black pepper|Pepper"],
+        "source": "Consorzio del Pesto Genovese / Regione Liguria recipe: Genovese basil, extra virgin olive oil, Parmigiano Reggiano (or Grana Padano), Pecorino (Romano or Fiore Sardo), garlic, pine nuts and coarse salt. The title removes the salt."
+      },
+      "ratatouille-vegetables": {
+        "q": "Vegetables in a classic ratatouille",
+        "kind": "set",
+        "difficulty": "medium",
+        "top": ["Tomatoes","Aubergine|Eggplant|Brinjal","Courgette|Zucchini|Summer squash|Squash","Bell pepper|Pepper|Sweet pepper|Capsicum|Red pepper|Green pepper","Onions","Garlic"],
+        "near": ["Carrots","Potatoes","Mushrooms","Celery"],
+        "source": "Typical Provencal ratatouille: tomatoes, onions, garlic, courgettes, aubergines and bell peppers (Wikipedia and standard recipes). The herbs are seasoning, not vegetables."
+      }
+    },
+    "drinks": {
+      "bestselling-classic-cocktails-2026": {
+        "q": "Best-selling classic cocktails at top bars (2026)",
+        "kind": "fan",
+        "difficulty": "hard",
+        "asOf": 2026,
+        "top": ["Negroni","Margarita","Old Fashioned|Old Fashion","Dry Martini|Martini|Gin Martini","Espresso Martini","Daiquiri|Daquiri"],
+        "near": ["Aperol Spritz|Spritz|Aperol","Paloma","Whiskey Sour|Whisky Sour","Manhattan"],
+        "source": "Drinks International Cocktail Report 2026 (April 2026), bestselling classics at the world's best bars, ranks 1-10. In 2025 Whiskey Sour was #6, so keep asOf."
+      },
+      "champagne-bottle-sizes": {
+        "q": "Champagne bottle sizes from 3 to 15 litres",
+        "kind": "set",
+        "difficulty": "hard",
+        "top": ["Jeroboam|Double Magnum","Rehoboam","Methuselah|Methusalem|Imperial","Salmanazar|Salmanasar|Shalmaneser","Balthazar|Balthasar","Nebuchadnezzar|Nabuchodonosor"],
+        "near": ["Magnum","Melchior|Solomon","Sovereign","Primat|Goliath"],
+        "source": "Champagne large formats: Jeroboam 3 L, Rehoboam 4.5 L, Methuselah 6 L, Salmanazar 9 L, Balthazar 12 L, Nebuchadnezzar 15 L. Magnum is 1.5 L and Melchior/Solomon 18 L (Decanter, Wine Folly)."
+      },
+      "chinese-tea-classes": {
+        "q": "The six classes of Chinese tea",
+        "kind": "set",
+        "difficulty": "medium",
+        "top": ["Green tea|Green|Lu cha","White tea|White|Bai cha","Yellow tea|Yellow|Huang cha","Oolong|Oolong tea|Wulong|Qing cha","Black tea|Black|Red tea|Hong cha","Dark tea|Dark|Hei cha|Pu-erh|Puer|Pu-erh tea|Post-fermented tea"],
+        "near": ["Herbal tea|Herbal","Matcha","Jasmine tea|Jasmine","Earl Grey"],
+        "source": "China's traditional six tea categories by processing (green, white, yellow, oolong, black/red, dark incl. pu-erh), also the basis of ISO 20715:2023."
+      },
+      "embury-six-basic-drinks": {
+        "q": "David Embury's six basic cocktails",
+        "kind": "set",
+        "difficulty": "hard",
+        "top": ["Martini|Dry Martini|Gin Martini","Manhattan","Old Fashioned|Old Fashion","Daiquiri|Daquiri","Sidecar","Jack Rose"],
+        "near": ["Margarita","Negroni","Whiskey Sour|Whisky Sour","Mojito"],
+        "source": "The six basic drinks of David A. Embury's The Fine Art of Mixing Drinks (1948), in his order."
+      },
+      "six-base-spirits": {
+        "q": "The six base spirits of cocktails",
+        "kind": "set",
+        "difficulty": "easy",
+        "top": ["Brandy|Cognac|Armagnac|Pisco","Gin","Rum","Tequila|Mezcal|Agave spirit","Vodka","Whisky|Whiskey|Bourbon|Scotch|Rye whiskey"],
+        "near": ["Absinthe","Sake","Liqueur","Schnapps"],
+        "source": "The standard bartending set of six base spirits (brandy, gin, rum, tequila, vodka, whisky) used by bar guides; listed alphabetically."
+      },
+      "top-wine-drinking-countries": {
+        "q": "Countries that drink the most wine (total volume)",
+        "kind": "stat",
+        "difficulty": "easy",
+        "asOf": 2025,
+        "top": ["United States|USA|US|America|United States of America","France","Italy","Germany","United Kingdom|UK|Britain|Great Britain|England","Spain"],
+        "near": ["Russia","Argentina","Portugal","Australia"],
+        "source": "OIV State of the World Wine Sector in 2025 (May 2026), Table 3, 2025 preliminary consumption: USA 31.9 mhl, France 22.0, Italy 20.2, Germany 17.8, UK 12.3, Spain 9.4; then Russia 8.0, Argentina 7.5, Portugal 5.6, Australia 5.3, China 4.8. Spain has beaten Russia every year since 2020 (2024: 9.9 vs 8.5). China was above Spain until 2021, so keep asOf."
+      },
+      "us-most-consumed-drinks": {
+        "q": "Most consumed drinks in the US (by volume)",
+        "kind": "stat",
+        "difficulty": "easy",
+        "asOf": 2024,
+        "top": ["Bottled water|Water|Mineral water|Spring water|Sparkling water","Soft drinks|Soda|Pop|Soda pop|Fizzy drinks|Fizzy pop|Carbonated soft drinks|Cola|Coke","Coffee|Iced coffee|Cold brew","Beer|Cider|Lager|Ale","Milk|Chocolate milk","Tea|Iced tea|Sweet tea"],
+        "near": ["Fruit juice|Juice|Orange juice|Fruit drinks|Fruit beverages","Sports drinks|Gatorade","Energy drinks|Red Bull","Wine"],
+        "source": "Beverage Marketing Corporation 2024 'share of stomach' by US beverage segment (IBWA Bottled Water Reporter, June 2025): bottled water 28.3%, carbonated soft drinks 20.3%, coffee 11.1%, beer/cider 10.3%, milk 8.5%, tea 5.7%; then fruit beverages 4.3%, sports drinks 2.9%, energy drinks 1.9%, wine 1.3%. Tap water isn't counted, so 'water' scores as bottled water."
+      }
+    },
+    "fast-food": {
+      "big-mac-jingle-fillings": {
+        "q": "What's in a Big Mac, per the jingle (bun aside)",
+        "kind": "set",
+        "difficulty": "easy",
+        "top": ["Two all-beef patties|All-beef patties|Beef patties|Beef patty|Patties|Patty|Beef|Meat|Burger patty","Special sauce|Big Mac sauce|Mac sauce|Sauce|Secret sauce|Thousand Island|Thousand Island dressing","Lettuce|Shredded lettuce","Cheese|American cheese|Cheese slice","Pickles|Pickle|Gherkins|Dill pickles","Onions|Onion|Chopped onions|Diced onions"],
+        "near": ["Sesame seed bun|Bun|Sesame bun|Bread","Tomato","Ketchup","Bacon"],
+        "source": "McDonald's 1974 'Two all-beef patties' jingle; the title excludes the closing 'sesame seed bun'."
+      },
+      "countries-most-starbucks-stores": {
+        "q": "Countries with the most Starbucks stores",
+        "kind": "stat",
+        "difficulty": "medium",
+        "asOf": 2025,
+        "top": ["United States|USA|US|America|United States of America","China|PRC|People's Republic of China|Mainland China","South Korea|Korea|Republic of Korea","Japan","Canada","United Kingdom|UK|Britain|Great Britain|England"],
+        "near": ["Mexico","Turkey|Turkiye","Indonesia","Taiwan"],
+        "source": "Starbucks FY2025 Form 10-K store tables (as of Sep 28, 2025): US 16,864; China 8,009 company-operated; Korea 2,077 licensed; Japan 1,883 company-operated; Canada 967 + 480 = 1,447; UK 524 + 900 = 1,424. Next: Mexico ~935 (Alsea, end 2025; 951 by June 2026), Turkey 762, Indonesia 597, Taiwan 592."
+      }
+    },
+    "produce": {
+      "most-produced-cereals": {
+        "q": "Most produced cereal grains worldwide",
+        "kind": "stat",
+        "difficulty": "medium",
+        "asOf": 2023,
+        "top": ["Maize|Corn","Wheat","Rice|Paddy rice|Paddy","Barley","Sorghum|Milo|Jowar","Millet|Pearl millet|Finger millet|Proso millet|Bajra|Ragi"],
+        "near": ["Oats","Rye","Triticale","Buckwheat"],
+        "source": "FAOSTAT/USDA world production: maize ~1.2 bn t, wheat and paddy rice ~0.8 bn t each, barley ~150 Mt, sorghum ~60 Mt, millet ~30 Mt. Oats (~21-26 Mt) trail millet every recent year; rye ~13 Mt."
+      },
+      "most-produced-vegetable-oils": {
+        "q": "Most produced vegetable oils worldwide",
+        "kind": "stat",
+        "difficulty": "hard",
+        "asOf": "2024/25",
+        "top": ["Palm oil|Palm","Soybean oil|Soybean|Soy|Soya|Soy oil|Soya oil","Rapeseed oil|Rapeseed|Canola|Canola oil","Sunflower oil|Sunflower|Sunflower seed oil","Palm kernel oil|Palm kernel","Peanut oil|Peanut|Groundnut oil|Groundnut|Arachis oil"],
+        "near": ["Cottonseed oil|Cottonseed","Coconut oil|Coconut","Olive oil|Olive"],
+        "source": "USDA FAS Oilseeds: World Markets and Trade: palm ~80 Mt, soybean ~65 Mt, rapeseed ~34 Mt, sunflower ~21 Mt, palm kernel ~9 Mt, peanut ~6.2 Mt; then cottonseed ~4.9 Mt, coconut ~3.7 Mt, olive ~3 Mt."
+      },
+      "top-rice-producing-countries": {
+        "q": "Top rice-producing countries",
+        "kind": "stat",
+        "difficulty": "medium",
+        "asOf": 2022,
+        "top": ["China|PRC|People's Republic of China","India","Bangladesh","Indonesia","Vietnam|Viet Nam","Thailand|Siam"],
+        "near": ["Myanmar|Burma","Philippines","Cambodia","Pakistan"],
+        "source": "FAOSTAT 2022 paddy rice: China and India each 200+ Mt, then Bangladesh 57 Mt, Indonesia 55 Mt, Vietnam 43 Mt, Thailand 34 Mt. Myanmar (25 Mt) is a clear #7, Philippines 20 Mt."
+      },
+      "top-tomato-producing-countries": {
+        "q": "Top tomato-producing countries",
+        "kind": "stat",
+        "difficulty": "hard",
+        "asOf": 2024,
+        "top": ["China|PRC|People's Republic of China","India","Turkey|Turkiye","United States|USA|US|America|United States of America","Egypt","Italy"],
+        "near": ["Spain","Mexico","Brazil","Nigeria"],
+        "source": "FAOSTAT tomato production 2024 (ranking via Global Note, Jan 2026; values via Helgi Library): China 61.6 Mt, India 21.3 Mt, Turkey 14.6 Mt, then US, Egypt and Italy 6.0 Mt; Spain 4.6 Mt and Mexico 4.4 Mt are #7-8. Same six in FAOSTAT 2023 (US 12.4, Egypt 6.2, Italy 6.0, Mexico 4.4 Mt)."
+      }
+    },
+    "sweets": {}
+  }
+}

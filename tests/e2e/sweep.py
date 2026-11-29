@@ -26,12 +26,13 @@ VIEWPORTS = {
     "844x390": dict(viewport={"width": 844, "height": 390}, device_scale_factor=3, is_mobile=True, has_touch=True),
 }
 
-LOAD_BANK = "async () => { const m = await import('/src/data/prompts.ts'); window.__bank = m.PROMPTS; }"
-ANSWER_FOR = """(tier) => {
-  const txt = document.querySelector('.prompt-text').textContent;
-  const p = window.__bank.find(x => x.text === txt);
-  return p.t[tier - 1].split(',')[0].split('|')[0].trim();
+LOAD_BANK = "async () => { const m = await import('/src/data/boards/index.ts'); window.__boards = m.BOARDS; }"
+ANSWER_FOR = """(rank) => {
+  const q = document.querySelector('.board-q').textContent;
+  const b = window.__boards.find(x => x.q === q);
+  return b.top[rank - 1].split('|')[0].trim();
 }"""
+OPEN_SLOTS = "document.querySelectorAll('.slot.open, .slot.prying').length"
 
 problems: list[str] = []
 errors: list[str] = []
@@ -44,10 +45,17 @@ def shot(page, vp: str, name: str) -> None:
         problems.append(f"{vp} {name}: scrolls sideways by {wide}px")
 
 
-def answer(page, tier: int) -> None:
-    page.fill(".answer-input", page.evaluate(ANSWER_FOR, tier))
+def find(page, rank: int) -> None:
+    before = page.evaluate(OPEN_SLOTS)
+    page.fill(".answer-input", page.evaluate(ANSWER_FOR, rank))
     page.press(".answer-input", "Enter")
-    page.locator(".panel-reveal").wait_for(timeout=4000)
+    page.wait_for_function(f"{OPEN_SLOTS} > {before}", timeout=3000)
+
+
+def miss(page) -> None:
+    page.fill(".answer-input", "zzqxv carburetor")
+    page.press(".answer-input", "Enter")
+    page.locator(".btn-next").wait_for(timeout=6000)
 
 
 def next_dig(page) -> None:
@@ -67,16 +75,20 @@ with sync_playwright() as p:
         shot(page, vp, "1-title")
 
         page.click("[data-act=practice-tunnels]")
-        page.locator(".panel-prompt").wait_for(timeout=8000)
-        page.wait_for_timeout(500)
-        shot(page, vp, "2-prompt")
-        answer(page, 6)
-        page.wait_for_timeout(1800)
-        shot(page, vp, "3-reveal")
+        page.locator(".panel-board").wait_for(timeout=8000)
+        page.wait_for_timeout(600)
+        shot(page, vp, "2-board")
+        find(page, 1)
+        find(page, 3)
+        page.wait_for_timeout(900)
+        shot(page, vp, "2b-board-finds")
+        miss(page)
+        page.wait_for_timeout(900)
+        shot(page, vp, "3-board-closed")
         next_dig(page)
-        page.locator(".panel-prompt").wait_for()
-        answer(page, 3)
-        page.wait_for_timeout(1200)
+        page.locator(".panel-board").wait_for()
+        find(page, 2)
+        miss(page)
         next_dig(page)
         page.locator(".panel-fork").wait_for(timeout=6000)
         page.wait_for_timeout(400)
@@ -84,17 +96,18 @@ with sync_playwright() as p:
         page.locator(".fork-left").click()
         page.wait_for_timeout(1500)
         shot(page, vp, "5-ride")
-        page.locator(".panel-prompt").wait_for(timeout=8000)
+        page.locator(".panel-board").wait_for(timeout=8000)
         page.wait_for_timeout(400)
         shot(page, vp, "6-new-shaft")
         while True:
             if page.locator(".panel-fork").count():
                 page.locator(".fork-right").click()
-                page.locator(".panel-prompt").wait_for(timeout=8000)
+                page.locator(".panel-board").wait_for(timeout=8000)
             if page.locator(".results-panel").count():
                 break
-            if page.locator(".panel-prompt").count():
-                answer(page, 5)
+            if page.locator(".answer-input:not([disabled])").count():
+                find(page, 1)
+                miss(page)
                 next_dig(page)
             page.wait_for_timeout(700)
         page.wait_for_timeout(1800)

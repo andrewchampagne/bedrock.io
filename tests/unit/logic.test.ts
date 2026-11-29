@@ -1,14 +1,18 @@
 import { describe, expect, it } from 'vitest';
-import { PROMPTS, PROMPT_IDS, promptById } from '../../src/data/prompts';
 import { GEMS, gemFor } from '../../src/data/gems';
-import { applyExtra } from '../../src/data/extras';
-import { buildIndex, editDistance, matchAnswer, matchDetailed, normalize, parseEntries, soundKey, typoLimit, type PromptDef } from '../../src/logic/match';
+import { buildIndex, buildNearIndex, editDistance, judgeGuess, matchDetailed, normalize, soundKey, typoLimit, type PromptDef, type TierStrings } from '../../src/logic/match';
 import { daysBetween, delveNumber, formatCountdown, previousKey } from '../../src/logic/daily';
-import { scoreRound, variantForDepth } from '../../src/logic/scoring';
-import { MAX_DEPTH, TIERS } from '../../src/config';
+import { digDepth, questionDepth, variantForDepth } from '../../src/logic/scoring';
+import { BEDROCK_DEPTH, MAX_DEPTH, QUESTIONS_PER_DELVE, ZONES, DIFFICULTY_BY_DIG } from '../../src/config';
+import { PALETTE } from '../../src/render/palette';
 
-const idx = (id: string) => buildIndex(promptById(id)!);
-const tierOf = (id: string, input: string) => matchAnswer(idx(id), input)?.tier ?? 0;
+const board = (id: string, top: string[]): PromptDef => ({ id, text: id, t: top as unknown as TierStrings });
+const POP = board('pop', ['India', 'China|PRC', 'United States|USA|US|America', 'Indonesia', 'Pakistan', 'Nigeria']);
+const POP_NEAR = buildNearIndex('pop', ['Brazil', 'Bangladesh', 'Russia', 'Ethiopia']);
+const WIVES = board('wives', ['Catherine of Aragon|Aragon', 'Anne Boleyn|Boleyn', 'Jane Seymour|Seymour', 'Anne of Cleves|Cleves', 'Catherine Howard|Howard', 'Catherine Parr|Parr']);
+const RIVERS = board('rivers', ['Nile', 'Amazon', 'Yangtze|Chang Jiang', 'Mississippi–Missouri|Mississippi|Missouri', 'Yenisei', 'Yellow River|Huang He']);
+const none = new Set<number>();
+const judge = (b: PromptDef, raw: string, found: Set<number> = none, near: ReturnType<typeof buildNearIndex> = null) => judgeGuess(buildIndex(b), raw, found, near);
 
 describe('normalize', () => {
   it('lowercases, strips accents, punctuation and leading articles', () => {
@@ -16,141 +20,131 @@ describe('normalize', () => {
     expect(normalize('Açaí')).toBe('acai');
     expect(normalize("Jack-o'-Lantern")).toBe('jack o lantern');
     expect(normalize('Ham & Cheese')).toBe('ham and cheese');
+    expect(normalize('C++')).toBe('c plus plus');
   });
 });
 
-describe('editDistance', () => {
-  it('counts substitutions, insertions and transpositions', () => {
-    expect(editDistance('banana', 'banana')).toBe(0);
+describe('fuzzy helpers', () => {
+  it('counts edits with transpositions', () => {
     expect(editDistance('banana', 'bananna')).toBe(1);
     expect(editDistance('rambutan', 'rmabutan')).toBe(1);
     expect(editDistance('kitten', 'sitting')).toBe(3);
   });
-});
-
-describe('matchAnswer', () => {
-  it('matches exact answers to the right tier', () => {
-    expect(tierOf('fruit', 'apple')).toBe(1);
-    expect(tierOf('fruit', 'Rambutan')).toBe(5);
-    expect(tierOf('fruit', 'jabuticaba')).toBe(6);
-  });
-  it('handles plurals', () => {
-    expect(tierOf('fruit', 'Apples')).toBe(1);
-    expect(tierOf('fruit', 'cherries')).toBe(2);
-    expect(tierOf('vegetable', 'tomatoes')).toBe(2);
-    expect(tierOf('vegetable', 'brussels sprouts')).toBe(4);
-  });
-  it('handles aliases', () => {
-    expect(tierOf('europe', 'Holland')).toBe(3);
-    expect(tierOf('dinosaur', 't-rex')).toBe(1);
-    expect(tierOf('dinosaur', 'T Rex')).toBe(1);
-    expect(tierOf('africa', 'swaziland')).toBe(5);
-  });
-  it('handles spacing differences', () => {
-    expect(tierOf('fruit', 'dragonfruit')).toBe(4);
-    expect(tierOf('fruit', 'dragon fruit')).toBe(4);
-  });
-  it('tolerates small typos on longer words only', () => {
-    expect(tierOf('fruit', 'bananna')).toBe(1);
-    expect(tierOf('fruit', 'pomegranite')).toBe(3);
-    expect(tierOf('africa', 'madagasgar')).toBe(2);
-    expect(tierOf('fruit', 'fug')).toBe(0); // too short for fuzzy
-  });
-  it('rejects nonsense and empty input', () => {
-    expect(tierOf('fruit', 'carburetor')).toBe(0);
-    expect(tierOf('fruit', '   ')).toBe(0);
-    expect(tierOf('fruit', '!!!')).toBe(0);
-  });
-});
-
-describe('lenient matching', () => {
   it('allows 1 typo from 4 letters, 2 from 7, 3 from 11', () => {
-    expect(typoLimit(3)).toBe(0);
-    expect(typoLimit(4)).toBe(1);
-    expect(typoLimit(7)).toBe(2);
-    expect(typoLimit(11)).toBe(3);
-    expect(tierOf('fruit', 'mangp')).toBe(2); // 5 letters, 1 typo
-    expect(tierOf('fruit', 'rasbery')).toBe(3); // raspberry, 2 typos
-    expect(tierOf('dog', 'chiwawa')).toBe(2); // chihuahua: sound + typos
-    expect(tierOf('element', 'molibdenim')).toBe(5); // molybdenum
+    expect([3, 4, 7, 11].map(typoLimit)).toEqual([0, 1, 2, 3]);
   });
   it('folds sound-alike spellings', () => {
     expect(soundKey('phoenix')).toBe(soundKey('foenix'));
-    expect(soundKey('xylophone')).toBe(soundKey('zylofone'));
-    expect(tierOf('fruit', 'rambootan')).toBe(5);
-    expect(tierOf('element', 'praseodimyum')).toBe(6);
-    expect(tierOf('dog', 'dashund')).toBe(2);
-  });
-  it('ignores word order', () => {
-    expect(tierOf('sea', 'shark hammerhead')).toBe(4);
-    expect(tierOf('fruit', 'orange blood')).toBe(4);
-  });
-  it('keeps symbols that matter', () => {
-    expect(normalize('C++')).toBe('c plus plus');
-    expect(normalize('C#')).toBe('c sharp');
-    expect(normalize('AT&T')).toBe('at and t');
-  });
-  it('asks instead of guessing when two answers fit equally', () => {
-    const p: PromptDef = { id: 'test-amb', text: 'Name a test', t: ['Mali, Bali', 'Peru', 'Chad', 'Togo', 'Fiji', 'Oman'] };
-    const r = matchDetailed(buildIndex(p), 'kali');
-    expect(r.entry).toBeNull();
-    expect(r.ambiguous?.map((e) => e.display).sort()).toEqual(['Bali', 'Mali']);
-    // a shared first letter breaks the tie
-    expect(matchDetailed(buildIndex(p), 'malu').entry?.display).toBe('Mali');
-  });
-  it('still rejects unrelated answers', () => {
-    expect(tierOf('europe', 'brazil')).toBe(0);
-    expect(tierOf('fruit', 'car')).toBe(0);
-    expect(tierOf('fruit', 'potato')).toBe(0);
-    expect(tierOf('africa', 'france')).toBe(0);
-    expect(tierOf('dog', 'kitten')).toBe(0);
-  });
-  it('reports how it matched', () => {
-    expect(matchDetailed(idx('fruit'), 'apple').how).toBe('exact');
-    expect(matchDetailed(idx('fruit'), 'apples').how).toBe('plural');
-    expect(matchDetailed(idx('fruit'), 'mangp').how).toBe('typo');
+    expect(soundKey('chihuahua')).toBe(soundKey('chiwawa'));
   });
 });
 
-describe('extra answers', () => {
-  const base: PromptDef = { id: 'x', text: 'Name a cocktail', t: ['Margarita', 'Mojito', 'Negroni', 'Gimlet', 'Aviation', 'Saturn'] };
-
-  it('accepts Madras for the cocktail prompt', () => {
-    const hit = matchAnswer(buildIndex(promptById('cocktail')!), 'madras');
-    expect(hit?.display).toBe('Madras');
-    expect(matchAnswer(buildIndex(promptById('cocktail')!), 'cosmo')?.display).toBe('Cosmopolitan');
+describe('judgeGuess: one guess on a Top 6 board', () => {
+  it('accepts clean matches, aliases and plurals straight away', () => {
+    expect(judge(POP, 'india')).toMatchObject({ kind: 'hit', entry: { tier: 1 } });
+    expect(judge(POP, 'USA')).toMatchObject({ kind: 'hit', entry: { tier: 3, display: 'United States' } });
+    expect(judge(POP, 'the united states')).toMatchObject({ kind: 'hit', entry: { tier: 3 } });
+    expect(judge(RIVERS, 'huang he')).toMatchObject({ kind: 'hit', entry: { tier: 6 } });
+    expect(judge(RIVERS, 'mississippi missouri')).toMatchObject({ kind: 'hit', entry: { tier: 4 } });
   });
 
-  it('appends answers to the right tier and aliases to existing entries', () => {
-    const p = applyExtra(base, { add: ['', '', 'Paloma|Palomita', '', '', ''], aliases: { negroni: ['Negroni Sbagliato'] } });
-    const entries = parseEntries(p);
-    expect(entries.find((e) => e.display === 'Paloma')?.tier).toBe(3);
-    expect(entries.find((e) => e.display === 'Negroni')?.keys).toContain('negroni sbagliato');
-    expect(applyExtra(base, undefined)).toBe(base);
+  it('asks "Did you mean…?" for misspellings instead of accepting them', () => {
+    expect(judge(POP, 'indonseia')).toMatchObject({ kind: 'confirm', entry: { display: 'Indonesia' } });
+    expect(judge(POP, 'pakistn')).toMatchObject({ kind: 'confirm', entry: { display: 'Pakistan' } });
+    expect(judge(WIVES, 'catherine howerd')).toMatchObject({ kind: 'confirm', entry: { display: 'Catherine Howard' } });
+  });
+
+  it('asks about longer phrases that contain an answer', () => {
+    expect(judge(RIVERS, 'nile river')).toMatchObject({ kind: 'confirm', entry: { display: 'Nile' } });
+    expect(judge(RIVERS, 'the amazon river')).toMatchObject({ kind: 'confirm', entry: { display: 'Amazon' } });
+  });
+
+  it('says "already up" for a found answer, without counting a miss', () => {
+    expect(judge(POP, 'India', new Set([1]))).toMatchObject({ kind: 'already', entry: { tier: 1 } });
+    expect(judge(POP, 'indai', new Set([1]))).toMatchObject({ kind: 'already' });
+  });
+
+  it('asks for more when the guess is only part of an answer', () => {
+    expect(judge(WIVES, 'Catherine')).toEqual({ kind: 'vague' });
+    expect(judge(WIVES, 'anne')).toEqual({ kind: 'vague' });
+    expect(judge(WIVES, 'anne', new Set([2, 4]))).toMatchObject({ kind: 'already' });
+    expect(judge(WIVES, 'boleyn')).toMatchObject({ kind: 'hit', entry: { tier: 2 } });
+  });
+
+  it('treats runners-up as misses, even when they look like a typo of an answer', () => {
+    expect(judge(POP, 'Brazil', none, POP_NEAR)).toEqual({ kind: 'miss', near: { display: 'Brazil', rank: 7 } });
+    const iraq = board('iraq', ['Iraq', 'Peru', 'Chad', 'Togo', 'Fiji', 'Oman']);
+    expect(judge(iraq, 'iran', none, buildNearIndex('iraq', ['Iran']))).toMatchObject({ kind: 'miss', near: { display: 'Iran' } });
+    expect(judge(iraq, 'iran')).toMatchObject({ kind: 'confirm', entry: { display: 'Iraq' } });
+  });
+
+  it('offers both when two answers fit equally', () => {
+    const b = board('amb', ['Mali', 'Bali', 'Peru', 'Chad', 'Togo', 'Fiji']);
+    const r = judge(b, 'kali');
+    expect(r.kind).toBe('ambiguous');
+    if (r.kind === 'ambiguous') expect(r.options.map((e) => e.display).sort()).toEqual(['Bali', 'Mali']);
+    expect(matchDetailed(buildIndex(b), 'malu').entry?.display).toBe('Mali');
+  });
+
+  it('rejects everything else and ignores empty input', () => {
+    expect(judge(POP, 'France')).toEqual({ kind: 'miss' });
+    expect(judge(POP, 'carburetor')).toEqual({ kind: 'miss' });
+    expect(judge(POP, '   ')).toEqual({ kind: 'empty' });
+    expect(judge(POP, '!!!')).toEqual({ kind: 'empty' });
   });
 });
 
-describe('question bank integrity', () => {
-  it('has unique prompt ids and enough prompts for a week without repeats', () => {
-    expect(new Set(PROMPT_IDS).size).toBe(PROMPT_IDS.length);
-    expect(PROMPTS.length).toBeGreaterThanOrEqual(42);
+describe('depth and scoring', () => {
+  it('doubles every find on a board: 100, 200, 400 … 3,200', () => {
+    expect([1, 2, 3, 4, 5, 6].map(digDepth)).toEqual([100, 200, 400, 800, 1600, 3200]);
+    expect(questionDepth(0)).toBe(0);
+    expect(questionDepth(3)).toBe(700);
+    expect(questionDepth(6)).toBe(6300);
+    expect(MAX_DEPTH).toBe(QUESTIONS_PER_DELVE * 6300);
   });
 
-  for (const p of PROMPTS) {
-    it(`${p.id}: every tier has answers and no key appears twice`, () => {
-      const entries = parseEntries(p);
-      for (let t = 1; t <= 6; t++) expect(entries.some((e) => e.tier === t), `tier ${t} empty`).toBe(true);
-      const seen = new Map<string, string>();
-      const dupes: string[] = [];
-      for (const e of entries) {
-        for (const k of e.keys) {
-          if (seen.has(k)) dupes.push(`"${k}" (T${e.tier} ${e.display} vs ${seen.get(k)})`);
-          else seen.set(k, `T${e.tier} ${e.display}`);
-        }
-      }
-      expect(dupes, dupes.join('; ')).toEqual([]);
-    });
-  }
+  it('makes bedrock hard: steady half-boards fall short, a full board plus a solid one gets there', () => {
+    expect(QUESTIONS_PER_DELVE * questionDepth(3)).toBeLessThan(BEDROCK_DEPTH);
+    expect(questionDepth(6) + questionDepth(4)).toBeGreaterThanOrEqual(BEDROCK_DEPTH);
+    expect(BEDROCK_DEPTH).toBeGreaterThanOrEqual(7000);
+    expect(BEDROCK_DEPTH).toBeLessThanOrEqual(8000);
+  });
+
+  it('ramps difficulty: 2 easy, 3 medium, 2 hard', () => {
+    expect(DIFFICULTY_BY_DIG).toEqual(['easy', 'easy', 'medium', 'medium', 'medium', 'hard', 'hard']);
+  });
+
+  it('maps depth to gem variants through the strata', () => {
+    expect(variantForDepth(0)).toBe(0);
+    expect(variantForDepth(500)).toBe(1);
+    expect(variantForDepth(2500)).toBe(2);
+    expect(variantForDepth(5000)).toBe(3);
+    expect(variantForDepth(40000)).toBe(3);
+  });
+
+  it('has a gem for every finds-count and variant', () => {
+    expect(GEMS).toHaveLength(24);
+    for (let t = 1; t <= 6; t++) for (let v = 0; v < 4; v++) expect(gemFor(t, v).tier).toBe(t);
+  });
+});
+
+describe('strata', () => {
+  it('runs eleven zones down to endless bedrock', () => {
+    expect(ZONES).toHaveLength(11);
+    expect(new Set(ZONES.map((z) => z.key)).size).toBe(ZONES.length);
+    for (let i = 1; i < ZONES.length; i++) expect(ZONES[i].top).toBeGreaterThan(ZONES[i - 1].top);
+    expect(ZONES[ZONES.length - 1]).toMatchObject({ key: 'bedrock', top: BEDROCK_DEPTH });
+    expect(ZONES.map((z) => z.key)).toContain('cascade');
+    expect(ZONES[ZONES.length - 2].key).toBe('diamond');
+  });
+
+  it('gives every zone its UI colours', () => {
+    const p = PALETTE as Record<string, string>;
+    for (const z of ZONES) {
+      expect(p[`z-${z.key}`], z.key).toBeTruthy();
+      expect(p[`zg-${z.key}`], z.key).toBeTruthy();
+    }
+  });
 });
 
 describe('calendar helpers', () => {
@@ -165,26 +159,12 @@ describe('calendar helpers', () => {
   });
 });
 
-describe('scoring', () => {
-  it('scores tiers with a small speed bonus', () => {
-    expect(scoreRound(1, 0)).toEqual({ points: 10, bonus: 0, depth: 50 });
-    expect(scoreRound(6, 20)).toEqual({ points: 100, bonus: 10, depth: 1000 });
-    expect(scoreRound(3, 10).bonus).toBe(5);
-  });
-  it('treats tier 0 as a cave-in', () => {
-    expect(scoreRound(0, 0).points).toBe(0);
-  });
-  it('seven motherlodes reach max depth', () => {
-    expect(TIERS[5].depth * 7).toBe(MAX_DEPTH);
-  });
-  it('maps depth to gem variants', () => {
-    expect(variantForDepth(0)).toBe(0);
-    expect(variantForDepth(600)).toBe(1);
-    expect(variantForDepth(2500)).toBe(2);
-    expect(variantForDepth(5200)).toBe(3);
-  });
-  it('has a gem for every tier/variant pair', () => {
-    expect(GEMS).toHaveLength(24);
-    for (let t = 1; t <= 6; t++) for (let v = 0; v < 4; v++) expect(gemFor(t, v).tier).toBe(t);
+describe('word order', () => {
+  it('matches the same words in any order, but never glues words together', () => {
+    const b = board('continents', ['Asia', 'Africa', 'North America', 'South America', 'Antarctica', 'Europe']);
+    expect(judge(b, 'america south')).toMatchObject({ kind: 'hit', entry: { display: 'South America' } });
+    expect(judge(b, 'americas').kind).not.toBe('hit');
+    const c = board('amer', ['American', 'Peru', 'Chad', 'Togo', 'Fiji', 'Oman']);
+    expect(judge(c, 'n america').kind).not.toBe('hit');
   });
 });

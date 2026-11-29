@@ -1,0 +1,142 @@
+{
+  "category": "geo",
+  "buckets": {
+    "borders-flags": {
+      "countries-bordering-italy": {
+        "q": "Countries that border Italy",
+        "kind": "set",
+        "difficulty": "medium",
+        "top": ["France","Switzerland","Austria","Slovenia","San Marino","Vatican City|Vatican|Holy See"],
+        "near": ["Germany","Croatia","Monaco","Malta"],
+        "source": "Italy's land borders west to east, then its two enclaves. Monaco borders only France. Near = common wrong guesses."
+      },
+      "countries-bordering-south-africa": {
+        "q": "Countries that border South Africa",
+        "kind": "set",
+        "difficulty": "hard",
+        "top": ["Namibia","Botswana","Zimbabwe","Mozambique|Moçambique","Eswatini|Swaziland","Lesotho"],
+        "near": ["Zambia","Angola","Malawi","Madagascar"],
+        "source": "South Africa's six land neighbours west to east, with the enclave Lesotho last. Near = common wrong guesses."
+      },
+      "most-populous-us-states": {
+        "q": "Most populous US states",
+        "kind": "stat",
+        "difficulty": "easy",
+        "asOf": 2025,
+        "top": ["California|CA|Calif|Cali","Texas|TX","Florida|FL","New York|NY|New York State","Pennsylvania|PA","Illinois|IL"],
+        "near": ["Ohio","Georgia","North Carolina","Michigan"],
+        "source": "US Census Bureau Vintage 2025 estimates (1 July 2025): CA 39.4M, TX 31.7M, FL 23.5M, NY 20.0M, PA ~13.1M, IL ~12.7M; next OH ~11.9M, then GA and NC ~11.2M."
+      }
+    },
+    "cities": {
+      "most-populous-italian-cities": {
+        "q": "Most populous Italian cities (city limits)",
+        "kind": "stat",
+        "difficulty": "medium",
+        "asOf": 2025,
+        "top": ["Rome|Roma","Milan|Milano","Naples|Napoli","Turin|Torino","Palermo","Genoa|Genova"],
+        "near": ["Bologna","Florence|Firenze","Bari","Catania"],
+        "source": "ISTAT resident population by comune, 2025: Rome 2.75M, Milan 1.37M, Naples 908k, Turin 857k, Palermo 626k, Genoa 564k; next Bologna 391k, Florence 362k. Metro rankings differ (Bari overtakes Genoa), hence city limits."
+      }
+    },
+    "countries": {
+      "largest-countries-by-area": {
+        "q": "Largest countries by area",
+        "kind": "stat",
+        "difficulty": "easy",
+        "top": ["Russia|Russian Federation","Canada","United States|USA|US|America|United States of America","China|PRC|People's Republic of China","Brazil|Brasil","Australia|Aus"],
+        "near": ["India","Argentina","Kazakhstan","Algeria"],
+        "source": "Total area incl. inland water (UN/CIA). The US/China order depends on whether coastal water counts; both are in the six either way. Australia 7.7M km² vs India 3.3M."
+      },
+      "largest-economies-by-gdp": {
+        "q": "Countries with the largest economies (nominal GDP)",
+        "kind": "stat",
+        "difficulty": "easy",
+        "asOf": 2026,
+        "top": ["United States|USA|US|America|United States of America","China|PRC|People's Republic of China","Germany|Deutschland","Japan","United Kingdom|UK|Britain|Great Britain|England|GB","India|Bharat"],
+        "near": ["France","Russia","Italy","Brazil"],
+        "source": "IMF World Economic Outlook (Oct 2026), nominal GDP in US$, 2026: US 32.6tn, China 21.5tn, Germany 5.5tn, Japan 4.3tn, UK 4.3tn, India 4.1tn; next France 3.6tn. Japan/UK/India swap often; all stay in the six."
+      },
+      "most-populous-countries": {
+        "q": "Most populous countries",
+        "kind": "stat",
+        "difficulty": "medium",
+        "asOf": 2025,
+        "top": ["India","China|PRC|People's Republic of China","United States|USA|US|America|United States of America","Indonesia","Pakistan","Nigeria"],
+        "near": ["Brazil","Bangladesh","Russia","Ethiopia"],
+        "source": "UN World Population Prospects 2024, 2025 estimates"
+      },
+      "most-populous-countries-americas": {
+        "q": "Most populous countries in the Americas",
+        "kind": "stat",
+        "difficulty": "easy",
+        "asOf": 2025,
+        "top": ["United States|USA|US|America|United States of America","Brazil|Brasil","Mexico","Colombia|Columbia","Argentina","Canada"],
+        "near": ["Peru","Venezuela","Chile","Guatemala"],
+        "source": "UN World Population Prospects 2024, 2025 estimates: US 347M, Brazil 213M, Mexico 132M, Colombia 53M, Argentina 46M, Canada 40M (StatCan ~41.5M); next Peru 35M, Venezuela 28M."
+      },
+      "smallest-countries-by-area": {
+        "q": "Smallest independent countries by area",
+        "kind": "stat",
+        "difficulty": "medium",
+        "top": ["Vatican City|Vatican|Holy See","Monaco","Nauru","Tuvalu","San Marino","Liechtenstein"],
+        "near": ["Marshall Islands","Saint Kitts and Nevis|St Kitts and Nevis|St Kitts","Maldives","Malta"],
+        "source": "Sovereign states by total area: Vatican 0.44 km², Monaco 2, Nauru 21, Tuvalu 26, San Marino 61, Liechtenstein 160; next Marshall Islands 181, St Kitts and Nevis 261, Maldives 298, Malta 316."
+      }
+    },
+    "landmarks": {
+      "most-unesco-world-heritage-sites": {
+        "q": "Countries with the most UNESCO World Heritage Sites",
+        "kind": "stat",
+        "difficulty": "hard",
+        "asOf": 2026,
+        "top": ["Italy|Italia","China|PRC","France","Germany|Deutschland","Spain|España","India|Bharat"],
+        "near": ["Mexico","United Kingdom|UK|Britain","Russia","Iran"],
+        "source": "World Heritage List after the July 2026 Busan session (shared sites count for each country): Italy 62, China 61, France 56, Germany 55, Spain 50, India 45; next Mexico 36, UK 35, Russia 33, Iran 30."
+      },
+      "tallest-buildings": {
+        "q": "Tallest buildings in the world",
+        "kind": "stat",
+        "difficulty": "hard",
+        "asOf": 2026,
+        "top": ["Burj Khalifa|Burj Dubai","Merdeka 118|Merdeka|PNB 118|Merdeka Tower","Shanghai Tower","Makkah Royal Clock Tower|Abraj Al-Bait|Mecca Clock Tower|Makkah Clock Tower|Clock Tower|Mecca Royal Clock Tower","Ping An Finance Center|Ping An|Ping An Finance Centre|Ping An Tower","Lotte World Tower|Lotte Tower|Lotte"],
+        "near": ["One World Trade Center|One WTC|Freedom Tower","Guangzhou CTF Finance Centre","Tianjin CTF Finance Centre","CITIC Tower|China Zun"],
+        "source": "CTBUH completed buildings, height to architectural top: Burj Khalifa 828 m, Merdeka 118 679, Shanghai Tower 632, Makkah Clock Tower 601, Ping An 599, Lotte World Tower 555; next One WTC 541. Goldin Finance 117 (597 m) is still unfinished: recheck if it completes."
+      }
+    },
+    "natural-features": {
+      "highest-mountains": {
+        "q": "Highest mountains on Earth",
+        "kind": "stat",
+        "difficulty": "hard",
+        "top": ["Mount Everest|Everest|Sagarmatha|Chomolungma|Mt Everest","K2|Mount Godwin-Austen|Chhogori","Kangchenjunga|Kanchenjunga","Lhotse","Makalu","Cho Oyu"],
+        "near": ["Dhaulagiri","Manaslu","Nanga Parbat","Annapurna"],
+        "source": "Heights above sea level of the 8,000 m peaks: Everest 8,849, K2 8,611, Kangchenjunga 8,586, Lhotse 8,516, Makalu 8,485, Cho Oyu 8,188; next Dhaulagiri 8,167."
+      },
+      "largest-continents-by-area": {
+        "q": "Largest continents by area",
+        "kind": "stat",
+        "difficulty": "easy",
+        "top": ["Asia","Africa","North America|N America","South America|S America","Antarctica|Antarctic","Europe"],
+        "near": ["Australia|Oceania","Eurasia","Arctic","Zealandia"],
+        "source": "Seven-continent model: Asia 44.6M km², Africa 30.4M, North America 24.7M, South America 17.8M, Antarctica 14.2M, Europe 10.2M; Australia/Oceania (8.5M) is the smallest. Near = #7 plus common wrong guesses."
+      },
+      "largest-islands": {
+        "q": "Largest islands (not counting Australia)",
+        "kind": "stat",
+        "difficulty": "medium",
+        "top": ["Greenland|Kalaallit Nunaat","New Guinea|Papua New Guinea|PNG|Papua","Borneo|Kalimantan","Madagascar","Baffin Island|Baffin","Sumatra|Sumatera"],
+        "near": ["Honshu","Victoria Island","Great Britain","Ellesmere Island"],
+        "source": "Island areas: Greenland 2.13M km², New Guinea 786k, Borneo 748k, Madagascar 587k, Baffin 507k, Sumatra 443k; next Honshu 228k. Australia counts as a continent."
+      },
+      "longest-rivers": {
+        "q": "Longest rivers in the world",
+        "kind": "stat",
+        "difficulty": "hard",
+        "top": ["Nile|Nile River|River Nile","Amazon|Amazon River","Yangtze|Yangtze River|Chang Jiang","Mississippi–Missouri|Mississippi|Missouri|Mississippi River|Missouri River","Yenisei|Yenisei River|Yenisey","Yellow River|Huang He|Huanghe"],
+        "near": ["Ob–Irtysh","Paraná","Congo","Amur"],
+        "source": "Standard river-system lengths. Nile/Amazon order is disputed; both are in the six either way."
+      }
+    }
+  }
+}

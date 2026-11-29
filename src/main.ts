@@ -1,5 +1,6 @@
 import './styles/main.css';
 import './styles/skin.css';
+import './styles/board.css';
 import { installChrome } from './ui/chrome';
 import { App } from './ui/app';
 

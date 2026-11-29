@@ -79,7 +79,7 @@ export function singularCandidates(n: string): string[] {
 const compactOf = (n: string) => n.replace(/ /g, '');
 
 /** Same words in any order: "bear grizzly" ≡ "grizzly bear". */
-export const wordsKey = (n: string) => n.split(' ').filter(Boolean).sort().join('');
+export const wordsKey = (n: string) => n.split(' ').filter(Boolean).sort().join(' ');
 
 /** A rough "sounds like" key: folds spellings people commonly mix up
  *  (ph/f, ck/k, c/k/s, z/s, y/i, doubled letters, silent letters). */
@@ -232,4 +232,113 @@ export function matchDetailed(index: PromptIndex, raw: string): MatchResult {
 
 export function matchAnswer(index: PromptIndex, raw: string): AnswerEntry | null {
   return matchDetailed(index, raw).entry;
+}
+
+// ---------------------------------------------------------------- Top 6 guesses
+// The billboard game asks one question per guess: which slot (if any) did
+// that pry open? Close spellings are never accepted silently. The player
+// confirms them, so a guess only lands where the player meant it to.
+
+export type Judgement =
+  /** Clean match: exact, plural, spacing or word order. */
+  | { kind: 'hit'; entry: AnswerEntry }
+  /** A misspelling or a longer phrase containing an answer: "Did you mean X?" */
+  | { kind: 'confirm'; entry: AnswerEntry }
+  /** Two answers fit equally well. */
+  | { kind: 'ambiguous'; options: AnswerEntry[] }
+  /** Already pried open. Not a miss. */
+  | { kind: 'already'; entry: AnswerEntry }
+  /** Part of an answer, e.g. "Catherine" when there are three. Not a miss. */
+  | { kind: 'vague' }
+  /** Not on the board. `near` is set when it's one of the runners-up. */
+  | { kind: 'miss'; near?: { display: string; rank: number } }
+  | { kind: 'empty' };
+
+const CLEAN: ReadonlySet<MatchHow> = new Set<MatchHow>(['exact', 'plural', 'spacing', 'words']);
+const FILLER = new Set(['of', 'and', 'the', 'de', 'la', 'le', 'van', 'von', 'da', 'del', 'el', 'a', 'an']);
+
+/** Runner-up entries (ranks 7+) as their own index. */
+export function buildNearIndex(id: string, near: readonly string[] | undefined): PromptIndex | null {
+  if (!near?.length) return null;
+  return buildIndex({ id: `${id}#near`, text: '', t: near as unknown as TierStrings });
+}
+
+const wordsOf = (k: string) => k.split(' ').filter(Boolean);
+
+/** Entries whose words all appear in the input, plus at most two extra words
+ *  ("nile river", "real madrid cf", "iron man 2"). */
+function containedEntries(index: PromptIndex, n: string): AnswerEntry[] {
+  const input = new Set(wordsOf(n));
+  const extra = (k: string) => input.size - wordsOf(k).length;
+  const hits = new Map<AnswerEntry, number>();
+  for (const e of index.entries) {
+    for (const k of e.keys) {
+      const kw = wordsOf(k);
+      if (compactOf(k).length < 3 || kw.length >= input.size || extra(k) > 2) continue;
+      if (kw.every((w) => input.has(w))) hits.set(e, Math.max(hits.get(e) ?? 0, compactOf(k).length));
+    }
+  }
+  if (!hits.size) return [];
+  const best = Math.max(...hits.values());
+  return [...hits.entries()].filter(([, len]) => len === best).map(([e]) => e);
+}
+
+/** Entries that contain every word of the input as whole words, but more
+ *  besides ("catherine" → Catherine of Aragon, Catherine Howard…). */
+function partialEntries(index: PromptIndex, n: string): AnswerEntry[] {
+  const iw = wordsOf(n).filter((w) => !FILLER.has(w));
+  if (!iw.length || compactOf(iw.join('')).length < 3) return [];
+  return index.entries.filter((e) => e.keys.some((k) => {
+    const kw = new Set(wordsOf(k));
+    return kw.size > iw.length && iw.every((w) => kw.has(w));
+  }));
+}
+
+export function judgeGuess(index: PromptIndex, raw: string, found: ReadonlySet<number>, near: PromptIndex | null = null): Judgement {
+  const n = normalize(raw);
+  // a stray keypress shouldn't cost the board
+  if (compactOf(n).length < 2) return { kind: 'empty' };
+  const isFound = (e: AnswerEntry) => found.has(e.tier);
+  const nearHit = (strict: boolean) => {
+    if (!near) return null;
+    const r = matchDetailed(near, raw);
+    if (!r.entry || (strict && !CLEAN.has(r.how!))) return null;
+    return { display: r.entry.display, rank: 6 + r.entry.tier };
+  };
+
+  const r = matchDetailed(index, raw);
+  if (r.entry) {
+    if (isFound(r.entry)) return { kind: 'already', entry: r.entry };
+    if (CLEAN.has(r.how!)) return { kind: 'hit', entry: r.entry };
+    // A typo of a board answer that is *exactly* a runner-up ("Iran" vs Iraq)
+    // is the runner-up, not a typo.
+    const nh = nearHit(true);
+    if (nh) return { kind: 'miss', near: nh };
+    return { kind: 'confirm', entry: r.entry };
+  }
+  if (r.ambiguous?.length) {
+    const open = r.ambiguous.filter((e) => !isFound(e));
+    const nh = nearHit(true);
+    if (nh) return { kind: 'miss', near: nh };
+    if (!open.length) return { kind: 'already', entry: r.ambiguous[0] };
+    if (open.length === 1) return { kind: 'confirm', entry: open[0] };
+    return { kind: 'ambiguous', options: open };
+  }
+
+  const nh = nearHit(false);
+  if (nh) return { kind: 'miss', near: nh };
+
+  const contained = containedEntries(index, n);
+  if (contained.length) {
+    const open = contained.filter((e) => !isFound(e));
+    if (!open.length) return { kind: 'already', entry: contained[0] };
+    return open.length === 1 ? { kind: 'confirm', entry: open[0] } : { kind: 'ambiguous', options: open.slice(0, 2) };
+  }
+
+  const partial = partialEntries(index, n);
+  if (partial.length) {
+    if (partial.some((e) => !isFound(e))) return { kind: 'vague' };
+    return { kind: 'already', entry: partial[0] };
+  }
+  return { kind: 'miss' };
 }

@@ -1,0 +1,144 @@
+{
+  "category": "books",
+  "buckets": {
+    "authors": {
+      "big-six-romantic-poets": {
+        "q": "The Big Six English Romantic poets",
+        "kind": "set",
+        "difficulty": "hard",
+        "top": ["William Blake|Blake","William Wordsworth|Wordsworth","Samuel Taylor Coleridge|Coleridge|S. T. Coleridge","Lord Byron|Byron|George Gordon Byron","Percy Bysshe Shelley|Shelley|Percy Shelley","John Keats|Keats"],
+        "near": ["Mary Shelley","Robert Burns|Burns","Robert Southey|Southey","John Clare|Clare"],
+        "source": "The traditional 'Big Six' of British Romantic poetry, in birth order (Blake 1757 to Keats 1795). William and John are shared first names, so they are not aliases."
+      },
+      "britains-best-loved-authors-2008": {
+        "q": "Britain's best-loved authors (2008 poll)",
+        "kind": "fan",
+        "difficulty": "easy",
+        "asOf": 2008,
+        "top": ["Enid Blyton|Blyton","Roald Dahl|Dahl","J. K. Rowling|JK Rowling|Rowling|Joanne Rowling","Jane Austen|Austen","William Shakespeare|Shakespeare|The Bard","Charles Dickens|Dickens"],
+        "near": ["J. R. R. Tolkien|JRR Tolkien|Tolkien","Agatha Christie|Christie","Stephen King","Beatrix Potter"],
+        "source": "Survey of 2,000 people commissioned to mark the 2008 Costa Book Awards (The Independent, 19 Aug 2008), ranks 1-10: Blyton, Dahl, Rowling, Austen, Shakespeare, Dickens, then Tolkien, Christie, Stephen King, Beatrix Potter."
+      },
+      "conan-doyle-favourite-holmes-stories": {
+        "q": "Conan Doyle's own favourite Holmes short stories",
+        "kind": "fan",
+        "difficulty": "hard",
+        "asOf": 1927,
+        "top": ["The Speckled Band|The Adventure of the Speckled Band","The Red-Headed League|Redheaded League","The Dancing Men|The Adventure of the Dancing Men","The Final Problem","A Scandal in Bohemia","The Empty House|The Adventure of the Empty House"],
+        "near": ["The Five Orange Pips","The Second Stain","The Devil's Foot","The Priory School"],
+        "source": "Arthur Conan Doyle, 'How I Made My List' (The Strand, June 1927): his ranked twelve best Holmes short stories, ranks 1-10 shown. He ruled out Silver Blaze for its faulty racing detail; the novels (The Hound of the Baskervilles etc.) aren't short stories."
+      },
+      "jane-austen-novels": {
+        "q": "Jane Austen's six major novels",
+        "kind": "set",
+        "difficulty": "medium",
+        "top": ["Sense and Sensibility","Pride and Prejudice","Mansfield Park","Emma","Northanger Abbey","Persuasion"],
+        "near": ["Lady Susan","Sanditon","The Watsons","Jane Eyre"],
+        "source": "Austen's six completed novels in publication order, 1811-1817 (Northanger Abbey and Persuasion posthumous). Lady Susan is a novella; Sanditon and The Watsons are unfinished."
+      }
+    },
+    "childrens-books": {
+      "nypl-most-borrowed-books": {
+        "q": "New York Public Library's most-borrowed books",
+        "kind": "stat",
+        "difficulty": "medium",
+        "asOf": 2020,
+        "top": ["The Snowy Day|Snowy Day","The Cat in the Hat|Cat in the Hat","Nineteen Eighty-Four|1984","Where the Wild Things Are","To Kill a Mockingbird|Mockingbird","Charlotte's Web"],
+        "near": ["Fahrenheit 451","How to Win Friends and Influence People","Harry Potter and the Sorcerer's Stone|Harry Potter and the Philosopher's Stone|Sorcerer's Stone|Philosopher's Stone|Harry Potter","The Very Hungry Caterpillar|Very Hungry Caterpillar|Hungry Caterpillar"],
+        "source": "NYPL 125th-anniversary list of all-time checkouts (Jan 2020): Snowy Day 485,583; Cat in the Hat 469,650; 1984 441,770; Where the Wild Things Are 436,016; To Kill a Mockingbird 422,912; Charlotte's Web 337,948; then Fahrenheit 451 316,404, How to Win Friends 284,524, Harry Potter 231,022, Very Hungry Caterpillar 189,550. Goodnight Moon is absent because NYPL refused to stock it until 1972."
+      }
+    },
+    "fairy-tales": {},
+    "mythology": {
+      "olympian-goddesses": {
+        "q": "The six goddesses of the Twelve Olympians",
+        "kind": "set",
+        "difficulty": "easy",
+        "top": ["Hera|Juno","Demeter|Ceres","Hestia|Vesta","Athena|Athene|Pallas Athena|Minerva","Aphrodite|Venus","Artemis|Diana"],
+        "near": ["Persephone|Proserpina","Hecate","Nike","Gaia"],
+        "source": "The canonical Twelve Olympians with Hestia: six gods and six goddesses, matching Rome's Dii Consentes. In lists where Dionysus replaces Hestia only five goddesses remain, so the title fixes the six."
+      },
+      "ragnarok-gods-who-die": {
+        "q": "Norse gods who die at Ragnarök",
+        "kind": "set",
+        "difficulty": "medium",
+        "top": ["Freyr|Frey|Yngvi","Týr|Tyr|Tiw","Heimdall|Heimdallr|Heimdal","Loki","Thor|Donar|Thunor","Odin|Odinn|Woden|Wotan"],
+        "near": ["Baldr|Balder|Baldur","Vidar|Vidarr|Vithar","Frigg|Frigga","Freyja|Freya"],
+        "source": "Prose Edda (Gylfaginning 51), in order of death: Freyr falls to Surtr, Tyr and Garm kill each other, Heimdall and Loki kill each other, Thor dies of the serpent's venom, Fenrir swallows Odin. Vidar, Vali, Baldr and Thor's sons survive."
+      }
+    },
+    "novels": {
+      "bbc-big-read-top-novels": {
+        "q": "The UK's best-loved novels (BBC Big Read)",
+        "kind": "fan",
+        "difficulty": "medium",
+        "asOf": 2003,
+        "top": ["The Lord of the Rings|Lord of the Rings|LOTR","Pride and Prejudice","His Dark Materials|Northern Lights|The Golden Compass","The Hitchhiker's Guide to the Galaxy|Hitchhiker's Guide|Hitchhikers Guide to the Galaxy","Harry Potter and the Goblet of Fire|Goblet of Fire|Harry Potter","To Kill a Mockingbird"],
+        "near": ["Winnie-the-Pooh","Nineteen Eighty-Four|1984","The Lion the Witch and the Wardrobe","Jane Eyre"],
+        "source": "BBC The Big Read public vote, 2003 (ranks 1–10)"
+      },
+      "frank-herbert-dune-novels": {
+        "q": "Frank Herbert's six Dune novels",
+        "kind": "set",
+        "difficulty": "hard",
+        "top": ["Dune","Dune Messiah|Messiah","Children of Dune","God Emperor of Dune|God Emperor","Heretics of Dune|Heretics","Chapterhouse: Dune|Chapterhouse"],
+        "near": ["House Atreides|Dune: House Atreides","Hunters of Dune","Sandworms of Dune","Paul of Dune"],
+        "source": "Frank Herbert's Dune series, 1965-1985, in publication order. The prequels and sequels are by Brian Herbert and Kevin J. Anderson."
+      },
+      "great-american-read-top-novels": {
+        "q": "America's best-loved novels (PBS Great American Read)",
+        "kind": "fan",
+        "difficulty": "medium",
+        "asOf": 2018,
+        "top": ["To Kill a Mockingbird|Mockingbird","Outlander|Outlander series","Harry Potter|Harry Potter series|Harry Potter books|Harry Potter and the Philosopher's Stone|Harry Potter and the Sorcerer's Stone|Philosopher's Stone|Sorcerer's Stone","Pride and Prejudice","The Lord of the Rings|Lord of the Rings|LOTR|The Fellowship of the Ring","Gone with the Wind"],
+        "near": ["Charlotte's Web","Little Women","The Chronicles of Narnia|Narnia|The Lion the Witch and the Wardrobe","Jane Eyre"],
+        "source": "PBS The Great American Read final results, 23 Oct 2018 (over 4 million votes), ranks 1-10 from pbs.org/the-great-american-read/results. Series count as one entry. The Great Gatsby was 15th."
+      },
+      "harry-potter-first-six-books": {
+        "q": "The first six Harry Potter books",
+        "kind": "set",
+        "difficulty": "easy",
+        "top": ["Philosopher's Stone|Sorcerer's Stone|Harry Potter and the Philosopher's Stone|Harry Potter and the Sorcerer's Stone","Chamber of Secrets|Chamber|Harry Potter and the Chamber of Secrets","Prisoner of Azkaban|Azkaban|Harry Potter and the Prisoner of Azkaban","Goblet of Fire|Goblet|Harry Potter and the Goblet of Fire","Order of the Phoenix|Phoenix|Harry Potter and the Order of the Phoenix","Half-Blood Prince|Harry Potter and the Half-Blood Prince"],
+        "near": ["Deathly Hallows|Harry Potter and the Deathly Hallows","The Cursed Child|Harry Potter and the Cursed Child","Fantastic Beasts and Where to Find Them|Fantastic Beasts","The Tales of Beedle the Bard|Beedle the Bard"],
+        "source": "J. K. Rowling's series in publication order, 1997-2005. Book seven, Deathly Hallows (2007), is the obvious miss."
+      },
+      "modern-library-best-novels": {
+        "q": "Modern Library's 100 Best Novels (board's list)",
+        "kind": "fan",
+        "difficulty": "hard",
+        "asOf": 1998,
+        "top": ["Ulysses","The Great Gatsby|Great Gatsby|Gatsby","A Portrait of the Artist as a Young Man|Portrait of the Artist","Lolita","Brave New World","The Sound and the Fury"],
+        "near": ["Catch-22","Darkness at Noon","Sons and Lovers","The Grapes of Wrath"],
+        "source": "Modern Library editorial board's 1998 ranking of the best English-language novels of the 20th century, ranks 1-10 (Penguin Random House site). Not the separate online Readers' List. Nineteen Eighty-Four is 13th."
+      }
+    },
+    "words": {
+      "eu-most-spoken-languages": {
+        "q": "Most widely spoken languages in the EU",
+        "kind": "stat",
+        "difficulty": "easy",
+        "asOf": 2024,
+        "top": ["English","German|Deutsch","French|Francais","Italian|Italiano","Spanish|Castilian|Espanol","Polish|Polski"],
+        "near": ["Dutch|Flemish|Nederlands","Russian","Romanian","Portuguese"],
+        "source": "Special Eurobarometer 540 'Europeans and their languages' (2024; fieldwork Sep-Oct 2023), mother tongue plus languages spoken well enough to converse. Native: German 19%, French 15%, Italian 13%, Spanish 9%, Polish 9%; foreign: English 47%, French 11%, German 10%, Spanish 7%. languageknowledge.eu's stricter EB540 measure gives the same six (English 36, German 25, French 20, Italian 15, Spanish 13, Polish 9) with Dutch 6% and Romanian 4% next. Russian (5% as a foreign language in the 2012 edition) and Portuguese (3%) sit in the same just-off group."
+      },
+      "india-most-spoken-languages-2011": {
+        "q": "Most spoken first languages in India (2011 census)",
+        "kind": "stat",
+        "difficulty": "hard",
+        "asOf": 2011,
+        "top": ["Hindi","Bengali|Bangla","Marathi","Telugu","Tamil","Gujarati"],
+        "near": ["Urdu","Kannada","Odia|Oriya","Malayalam"],
+        "source": "Census of India 2011, first-language speakers: Hindi 528M, Bengali 97M, Marathi 83M, Telugu 81M, Tamil 69M, Gujarati 55.5M; then Urdu 50.8M, Kannada 43.7M, Odia 37.5M. India's next census is due 2027."
+      },
+      "un-official-languages": {
+        "q": "Official languages of the United Nations",
+        "kind": "set",
+        "difficulty": "easy",
+        "top": ["Arabic","Chinese|Mandarin|Mandarin Chinese","English","French","Russian","Spanish|Castilian"],
+        "near": ["German","Portuguese","Hindi","Japanese"],
+        "source": "The UN's six official languages, listed alphabetically. Arabic was added in 1973 to the original five."
+      }
+    }
+  }
+}

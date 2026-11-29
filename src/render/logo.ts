@@ -1,9 +1,9 @@
-// The BEDROCK logo: chunky carved-stone letters with mossy tops, a deep
-// extrusion, and the Bedrock Heart set into the "O".
+// The BEDROCK logo: chunky carved-stone letters with mossy tops and a deep
+// extrusion. All seven are real letters of the same width, so the word sits
+// dead centre; a sliver of the Bedrock Heart crystal is set into the O's
+// hollow like a gem a miner left in the rock.
 
-import { gemById } from '../data/gems';
 import { hash2 } from '../logic/rng';
-import { gemSprite } from './gemArt';
 import { makeCanvas } from './pixel';
 
 const LETTERS: Record<string, string[]> = {
@@ -13,7 +13,12 @@ const LETTERS: Record<string, string[]> = {
   R: ['#####.', '##..##', '##..##', '#####.', '####..', '##.##.', '##..##', '##..##'],
   C: ['.#####', '##....', '##....', '##....', '##....', '##....', '##....', '.#####'],
   K: ['##..##', '##.##.', '####..', '###...', '####..', '##.##.', '##..##', '##..##'],
+  O: ['.####.', '##..##', '##..##', '##..##', '##..##', '##..##', '##..##', '.####.'],
 };
+
+/** The crystal inlaid in the O (Bedrock Heart colours), 4×10. */
+const CRYSTAL = ['.ww.', 'wllm', 'wlmm', 'llmd', 'lmmd', 'lmmd', 'lmdd', 'lmdd', 'mmdd', '.md.'];
+const HEART = { w: '#ffffff', l: '#ff7ad8', m: '#7a3ad0', d: '#3a1a6a' };
 
 const BLOCK = 3;
 const GAP = 3;
@@ -29,12 +34,11 @@ export interface LogoArt {
 }
 
 export function createLogo(): LogoArt {
-  const word = ['B', 'E', 'D', 'R', '*', 'C', 'K'];
+  const word = ['B', 'E', 'D', 'R', 'O', 'C', 'K'];
   const letterW = 6 * BLOCK;
   const letterH = 8 * BLOCK;
-  const gemW = 32;
   const pad = 4;
-  const width = pad * 2 + word.reduce((w, ch) => w + (ch === '*' ? gemW : letterW), 0) + GAP * (word.length - 1);
+  const width = pad * 2 + word.length * letterW + GAP * (word.length - 1);
   const top = pad + 4;
   const height = top + letterH + EXTRUDE + pad + 4;
   const [c, ctx] = makeCanvas(width, height);
@@ -42,13 +46,9 @@ export function createLogo(): LogoArt {
   // collect solid blocks
   const blocks: { x: number; y: number; li: number; r: number; c: number; rows: string[] }[] = [];
   let x = pad;
-  let gemX = 0;
+  let oX = 0;
   word.forEach((ch, li) => {
-    if (ch === '*') {
-      gemX = x;
-      x += gemW + GAP;
-      return;
-    }
+    if (ch === 'O') oX = x;
     const rows = LETTERS[ch];
     rows.forEach((row, r) => {
       for (let cc = 0; cc < row.length; cc++) if (row[cc] === '#') blocks.push({ x: x + cc * BLOCK, y: top + r * BLOCK, li, r, c: cc, rows });
@@ -91,21 +91,34 @@ export function createLogo(): LogoArt {
       if (hash2(b.x, b.y, 23) > 0.6) fill(b.x + 1, b.y - 2, 1, 1, '#5d8a3a');
     }
   }
-  // the Bedrock Heart in the O, at 2×
-  const heart = gemById('bedrockheart');
-  const gemY = top + Math.round(letterH / 2) - 16;
-  if (heart) {
-    const sprite = gemSprite(heart);
-    ctx.drawImage(sprite, gemX, gemY, 32, 32);
-  }
+  // the crystal set into the O: a dark recess, iron prongs, the gem
+  const hx = oX + 2 * BLOCK;
+  const hy = top + BLOCK;
+  const hw = 2 * BLOCK;
+  const hh = 6 * BLOCK;
+  fill(hx, hy, hw, hh, '#0d0a09');
+  fill(hx, hy, hw, 1, '#050304');
+  fill(hx, hy, 1, hh, '#1a1412');
+  const gx = hx + 1;
+  const gy = hy + Math.round((hh - CRYSTAL.length) / 2);
+  CRYSTAL.forEach((row, r) => {
+    for (let k = 0; k < row.length; k++) {
+      const col = HEART[row[k] as keyof typeof HEART];
+      if (col) fill(gx + k, gy + r, 1, 1, col);
+    }
+  });
+  fill(gx + 1, gy - 1, 2, 1, '#8b93a1');
+  fill(gx + 1, gy + CRYSTAL.length, 2, 1, '#555b67');
+  const gemX = gx + 1;
+  const gemY = gy + 1;
 
   c.className = 'logo-canvas';
   const el = document.createElement('div');
   el.className = 'logo-art';
   el.style.setProperty('--lw', String(width));
   el.style.setProperty('--lh', String(height));
-  el.style.setProperty('--gx', String(gemX + 16));
-  el.style.setProperty('--gy', String(gemY + 16));
+  el.style.setProperty('--gx', String(gemX));
+  el.style.setProperty('--gy', String(gemY));
   el.appendChild(c);
   const spark = document.createElement('span');
   spark.className = 'logo-spark';
