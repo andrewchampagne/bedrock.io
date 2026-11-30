@@ -8,7 +8,7 @@ import { Cosmos } from './cosmos';
 import type { CategoryDef as ThemeDef } from '../data/boards/categories';
 import { prefersReducedMotion } from '../ui/dom';
 import { LightLayer, type Light } from './light';
-import { drawCable, drawCageBack, drawCageFront, drawMiner, drawMinecart, drawThemeSign, drawTorch, type Pose } from './miner';
+import { DEFAULT_CART_LOOK, DEFAULT_MINER_LOOK, drawCable, drawCageBack, drawCageFront, drawCartCargo, drawMiner, drawMinecart, drawThemeSign, drawTorch, type CartLook, type MinerLook, type Pose } from './miner';
 import { Particles } from './particles';
 import { rgbStr } from './pixel';
 import { Surface, HEADFRAME_TOP, WHEEL_Y } from './surface';
@@ -118,6 +118,8 @@ export class Scene {
   private sway = 0;
   private swayV = 0;
   private pose: Pose = 'idle';
+  private minerLook: MinerLook = DEFAULT_MINER_LOOK;
+  private cartLook: CartLook = DEFAULT_CART_LOOK;
   private poseQueue: { pose: Pose; at: number }[] = [];
   private nextIdleFidget = 8;
   private cheering = false;
@@ -160,6 +162,13 @@ export class Scene {
 
   /** Where (as a fraction of screen height) the cage floor should sit, so
    *  the miner stays in the open space between the HUD and the answer panel. */
+  /** The Outfitter's choices for the miner and the minecarts. */
+  setOutfit(miner: MinerLook, cart: CartLook): void {
+    this.minerLook = miner;
+    this.cartLook = cart;
+    this.surface.cartLook = cart;
+  }
+
   setFocus(frac: number): void {
     this.focus = Math.max(0.26, Math.min(0.56, frac));
   }
@@ -727,7 +736,7 @@ export class Scene {
       const wall = cx + m.side * half - panX + (m.side > 0 ? 0 : -1);
       const far = ride && m.side === ride.side ? nextOx + cx - ride.side * half : wall + m.side * (W * 0.6);
       this.drawTunnel(wall, far, fy, lights, !!ride || !m.theme);
-      if (m.cart) drawMinecart(ctx, wall + m.side * CART_OFF, fy, t, false);
+      if (m.cart) drawMinecart(ctx, wall + m.side * CART_OFF, fy, t, false, this.cartLook);
       if (m.theme && !ride) {
         const sway = Math.sin(t * 1.6 + m.side) * 0.6;
         drawThemeSign(ctx, wall + m.side * 24, fy - TUNNEL_H - 19, m.theme.icon, m.theme.color, sway);
@@ -751,7 +760,7 @@ export class Scene {
       let lamp = { lampX: fx, lampY: cageY - 16 };
       if (withMiner) {
         const bob = this.pose === 'idle' && Math.floor(t * 1.6) % 2 === 0 ? -1 : 0;
-        lamp = drawMiner(ctx, fx - 3, cageY, this.pose, bob, Math.sin(t * 23) <= 0.92);
+        lamp = drawMiner(ctx, fx - 3, cageY, this.pose, bob, Math.sin(t * 23) <= 0.92, 1, this.minerLook);
       }
       const lantern = drawCageFront(ctx, fx, cageY, t);
       return { lamp, lantern };
@@ -789,9 +798,11 @@ export class Scene {
         pose = 'idle';
       }
       const cartX = ride.roll <= 0 ? cartFrom : ride.land <= 0 ? rollX : cartTo;
-      const m = drawMiner(ctx, Math.round(mx), Math.round(my), pose, 0, true, facing);
-      drawMinecart(ctx, cartX, railY, t, ride.roll > 0 && ride.roll < 1);
-      if (!inCart && ride.land > 0) drawMinecart(ctx, cartTo, railY, t, false);
+      // a rider sits in the load: cargo goes behind the miner, the cart in front
+      if (inCart) drawCartCargo(ctx, cartX, railY, this.cartLook);
+      const m = drawMiner(ctx, Math.round(mx), Math.round(my), pose, 0, true, facing, this.minerLook);
+      drawMinecart(ctx, cartX, railY, t, ride.roll > 0 && ride.roll < 1, this.cartLook, !inCart);
+      if (!inCart && ride.land > 0) drawMinecart(ctx, cartTo, railY, t, false, this.cartLook);
       lampX = m.lampX;
       lampY = m.lampY;
       if (ride.roll > 0 && ride.roll < 1 && Math.random() < 0.5) {

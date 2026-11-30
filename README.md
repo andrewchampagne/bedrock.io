@@ -24,6 +24,16 @@ A daily Top 6 trivia dig in retro pixel art. Each run is 7 billboards, each a To
     - Books & Myth
   - The fork signs are the only place players ever see categories.
 
+## The Outfitter
+
+The **Outfit** button on the title screen opens the Outfitter, with two tabs:
+- **Miner:** headwear and pickaxe.
+- **Minecart:** paint, trim, wheels and cargo.
+
+The chosen look shows on the cage miner, the fork carts, the cart ride and the cart parked at the surface.
+
+A few options in each slot are free. The rest unlock by digging deep in one run (practice counts) or by filling the Codex. Locked options show their hint. Newly unlocked gear gets a NEW tag, and a dot appears on the title button. The catalogue lives in `src/data/cosmetics.ts` and the unlock rules in `src/logic/cosmetics.ts`.
+
 ## Run it
 
 ```powershell
@@ -187,6 +197,7 @@ Dev-only helpers:
   - `categories.ts`: names, colours and icons
   - `validate.ts`: the rules and repeat detection
 - **`src/data/gems.ts`:** the 24 gems.
+- **`src/data/cosmetics.ts`:** the Outfitter's hats, pickaxes and cart parts (UI in `src/ui/outfitter.ts`).
 - **`src/logic/`:** all pure and tested.
   - `match.ts`: matching and `judgeGuess`
   - `sets.ts`: the daily 7

@@ -3,6 +3,7 @@
 
 import { hash2 } from '../logic/rng';
 import type { Light } from './light';
+import { DEFAULT_CART_LOOK, drawMinecart, type CartLook } from './miner';
 import { bayer, line, makeCanvas, tinyText } from './pixel';
 
 const SKY = ['#0b0818', '#120d24', '#1a1230', '#24173d', '#311b47', '#43204f', '#592656', '#722d58', '#8c3656', '#a84352', '#c2554d', '#d96c4a', '#ea874e'];
@@ -16,6 +17,8 @@ function fill(ctx: CanvasRenderingContext2D, x: number, y: number, w: number, h:
 }
 
 export class Surface {
+  /** The player's minecart (Outfitter), parked by the company sign. */
+  cartLook: CartLook = DEFAULT_CART_LOOK;
   private backdrop: HTMLCanvasElement | null = null;
   private bw = 0;
   private bh = 0;
@@ -174,27 +177,19 @@ export class Surface {
   }
 
   private drawCart(ctx: CanvasRenderingContext2D, x: number, y: number, time: number): void {
-    // gems heaped on top
-    const gems = ['#ffe066', '#62dcff', '#4fe596', '#c393ff', '#ff6a8a', '#ec8f4d', '#ffffff'];
-    for (let i = 0; i < 16; i++) {
-      const gx = x + 3 + (i % 8) * 2 - (i > 7 ? 1 : 0);
-      const gyy = y - 11 - (i > 7 ? 2 : 0) - (i % 3 === 0 ? 1 : 0);
-      fill(ctx, gx, gyy, 2, 2, gems[i % gems.length]);
+    const look = this.cartLook;
+    if (!look.cargo.rows) {
+      // no load chosen: the company's heap of gems
+      const gems = ['#ffe066', '#62dcff', '#4fe596', '#c393ff', '#ff6a8a', '#ec8f4d', '#ffffff'];
+      for (let i = 0; i < 16; i++) {
+        const gx = x + 3 + (i % 8) * 2 - (i > 7 ? 1 : 0);
+        const gyy = y - 11 - (i > 7 ? 2 : 0) - (i % 3 === 0 ? 1 : 0);
+        fill(ctx, gx, gyy, 2, 2, gems[i % gems.length]);
+      }
+      const tw = Math.floor(time * 3) % 16;
+      fill(ctx, x + 3 + (tw % 8) * 2, y - 13, 1, 1, '#ffffff');
     }
-    const tw = Math.floor(time * 3) % 16;
-    fill(ctx, x + 3 + (tw % 8) * 2, y - 13, 1, 1, '#ffffff');
-    // body
-    fill(ctx, x - 1, y - 11, 22, 9, '#0d0e12');
-    fill(ctx, x, y - 10, 20, 7, '#474d59');
-    fill(ctx, x, y - 10, 20, 1, '#7a8292');
-    fill(ctx, x + 1, y - 5, 18, 2, '#2e323b');
-    fill(ctx, x + 6, y - 9, 1, 5, '#2e323b');
-    fill(ctx, x + 13, y - 9, 1, 5, '#2e323b');
-    // wheels
-    for (const wx of [x + 4, x + 15]) {
-      fill(ctx, wx - 2, y - 3, 5, 4, '#0d0e12');
-      fill(ctx, wx - 1, y - 2, 3, 2, '#6d7584');
-    }
+    drawMinecart(ctx, x + 10, y + 1, time, false, look);
   }
 
   /** A hand-painted company sign on a crooked post. */

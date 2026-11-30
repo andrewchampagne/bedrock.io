@@ -16,12 +16,14 @@ import { rockReveal, routeMap, rubbleIcon, themeBadge } from '../render/reveal';
 import { dateKey, delveNumber, formatCountdown, msUntilNextDay } from '../logic/daily';
 import { buildIndex, buildNearIndex, judgeGuess, normalize, type AnswerEntry, type PromptIndex } from '../logic/match';
 import { hashString } from '../logic/rng';
-import { currentStreak, loadSettings, loadStats, saveSettings, type RoundRecord, type Settings } from '../logic/storage';
+import { currentStreak, loadOutfit, loadSettings, loadStats, saveOutfit, saveSettings, type Outfit, type RoundRecord, type Settings } from '../logic/storage';
+import { cartLookFor, loadProgress, minerLookFor, newUnlocks, sanitizeOutfit } from '../logic/cosmetics';
 import { FORK_AFTER, SHAFT_SIZES, sideArrow } from '../logic/tunnels';
 import * as S from '../game/session';
 import { clear, fmt, h } from './dom';
 import { icon } from './icons';
 import { confirmModal, isModalOpen, openCodex, openHelp, openSettings, openStats } from './modals';
+import { openOutfitter } from './outfitter';
 import { now } from './clock';
 
 type Phase = 'title' | 'entering' | 'question' | 'closing' | 'reveal' | 'fork' | 'riding' | 'results';
@@ -105,6 +107,7 @@ export class App {
   private toastEl = document.getElementById('toast')!;
   private scene: Scene;
   private settings: Settings = loadSettings();
+  private outfit: Outfit = sanitizeOutfit(loadOutfit(), loadProgress());
   private session: S.Session | null = null;
   private phase: Phase = 'title';
   private hud: HudRefs | null = null;
@@ -125,6 +128,7 @@ export class App {
   constructor(canvas: HTMLCanvasElement) {
     this.scene = new Scene(canvas);
     this.applySettings(this.settings);
+    this.applyOutfit(this.outfit);
     this.scene.onDepth = (m) => this.updateDepth(m);
     this.scene.onZone = (z) => this.zoneBanner(z);
     this.scene.onDrip = () => sfx.drip();
@@ -151,6 +155,20 @@ export class App {
     if (this.hud) this.hud.soundBtn.innerHTML = ico;
     document.querySelectorAll<HTMLElement>('.js-sound').forEach((b) => (b.innerHTML = ico));
   }
+
+  // ------------------------------------------------------------ outfit
+  private applyOutfit(o: Outfit): void {
+    this.outfit = o;
+    saveOutfit(o);
+    this.scene.setOutfit(minerLookFor(o), cartLookFor(o));
+    const fresh = newUnlocks(loadProgress(), o.seen).length > 0;
+    document.querySelectorAll<HTMLElement>('.js-outfit').forEach((b) => b.classList.toggle('has-new', fresh));
+  }
+
+  private openOutfitter = () => {
+    sfx.ui();
+    openOutfitter(this.outfit, loadProgress(), (o) => this.applyOutfit(o));
+  };
 
   private toggleSound = () => {
     this.applySettings({ ...this.settings, muted: !this.settings.muted });
@@ -228,6 +246,13 @@ export class App {
     }, h('span', { class: 'btn-label' }, label), h('span', { class: 'btn-sub' }, sub));
   }
 
+  private outfitButton(): HTMLElement {
+    const fresh = newUnlocks(loadProgress(), this.outfit.seen).length > 0;
+    return h('button', {
+      class: `btn btn-small btn-outfit js-outfit${fresh ? ' has-new' : ''}`, 'data-act': 'outfitter', onclick: this.openOutfitter,
+    }, h('span', { html: icon('helmet') }), 'Outfit', h('span', { class: 'new-dot', 'aria-label': 'New gear unlocked' }));
+  }
+
   showTitle(instant = false): void {
     this.stopTimer();
     this.scene.celebrate(false);
@@ -268,6 +293,7 @@ export class App {
               h('button', { class: 'btn btn-small', onclick: () => { sfx.ui(); openCodex(); } }, h('span', { html: icon('gem') }), 'Codex'),
               h('button', { class: 'btn btn-small', onclick: () => { sfx.ui(); openStats(this.todayKey()); } }, h('span', { html: icon('stats') }), 'Stats'),
               h('button', { class: 'btn btn-small', onclick: () => { sfx.ui(); openHelp(); } }, h('span', { html: icon('help') }), 'How to'),
+              this.outfitButton(),
             ),
           ),
           h('footer', { class: 'title-foot' },
@@ -910,6 +936,7 @@ export class App {
     const s = this.session!;
     S.finishSession(s);
     this.showResults(true);
+    if (newUnlocks(loadProgress(), this.outfit.seen).length) window.setTimeout(() => this.toast('New gear in the Outfitter!', 2800), 1600);
   }
 
   private showResults(fresh: boolean): void {
