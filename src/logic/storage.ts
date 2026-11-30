@@ -51,6 +51,39 @@ const DEFAULT_SETTINGS: Settings = { muted: false, crt: false, seenHelp: false }
 export const loadSettings = (): Settings => read('settings', DEFAULT_SETTINGS);
 export const saveSettings = (s: Settings): void => write('settings', s);
 
+// ---------------------------------------------------------------- outfit
+/** The miner's and minecart's look: one option id per slot (see
+ *  data/cosmetics.ts), plus the earned options already shown as "new". */
+export interface Outfit {
+  hat: string;
+  pick: string;
+  paint: string;
+  trim: string;
+  wheels: string;
+  cargo: string;
+  seen: string[];
+}
+
+export const DEFAULT_OUTFIT: Outfit = { hat: 'hardhat', pick: 'iron', paint: 'iron', trim: 'iron', wheels: 'spoked', cargo: 'empty', seen: [] };
+
+export function loadOutfit(): Outfit {
+  const o = read('outfit', { ...DEFAULT_OUTFIT, seen: [] as string[] });
+  if (!Array.isArray(o.seen)) o.seen = [];
+  return o;
+}
+
+export const saveOutfit = (o: Outfit): void => write('outfit', o);
+
+/** Deepest single run ever, practice included (stats only track dailies). */
+export function loadDeepest(): number {
+  const n = Number(readRaw('deepest'));
+  return Number.isFinite(n) && n > 0 ? n : 0;
+}
+
+export function recordDeepest(m: number): void {
+  if (m > loadDeepest()) writeRaw('deepest', String(m));
+}
+
 // ---------------------------------------------------------------- delves
 /** One guess on a board. rank = 1..6 when it pried a slot open, null for the miss. */
 export interface GuessRecord {

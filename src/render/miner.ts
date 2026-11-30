@@ -1,7 +1,25 @@
 // The miner and the cage elevator, drawn from primitives with a unified dark
 // outline so they read as hand-pixelled sprites at any pose.
 
-import { line } from './pixel';
+import { CARGOS, HATS, PAINTS, PICKS, TRIMS, WHEELS, type CargoDef, type HatDef, type PaintDef, type PickDef, type TrimDef, type WheelDef } from '../data/cosmetics';
+import { drawMatrix, line } from './pixel';
+
+/** What the miner wears (chosen in the Outfitter). */
+export interface MinerLook {
+  hat: HatDef;
+  pick: PickDef;
+}
+
+/** How the minecart is dressed (chosen in the Outfitter). */
+export interface CartLook {
+  paint: PaintDef;
+  trim: TrimDef;
+  wheels: WheelDef;
+  cargo: CargoDef;
+}
+
+export const DEFAULT_MINER_LOOK: MinerLook = { hat: HATS[0], pick: PICKS[0] };
+export const DEFAULT_CART_LOOK: CartLook = { paint: PAINTS[0], trim: TRIMS[0], wheels: WHEELS[0], cargo: CARGOS[0] };
 
 export type Pose = 'idle' | 'raise' | 'swing' | 'cheer' | 'brace' | 'wipe' | 'ride';
 
@@ -26,12 +44,12 @@ const POSES: Record<Pose, PoseDef> = {
 type Rect = [number, number, number, number, string];
 
 /** Feet-centre at (fx, fy). bob = 0 or -1 for breathing. */
-export function drawMiner(ctx: CanvasRenderingContext2D, fx: number, fy: number, pose: Pose, bob: number, lampBright: boolean, facing: 1 | -1 = 1): { lampX: number; lampY: number; tipX: number; tipY: number } {
+export function drawMiner(ctx: CanvasRenderingContext2D, fx: number, fy: number, pose: Pose, bob: number, lampBright: boolean, facing: 1 | -1 = 1, look: MinerLook = DEFAULT_MINER_LOOK): { lampX: number; lampY: number; tipX: number; tipY: number } {
   if (facing === -1) {
     ctx.save();
     ctx.translate(fx * 2 + 1, 0);
     ctx.scale(-1, 1);
-    const r = drawMiner(ctx, fx, fy, pose, bob, lampBright, 1);
+    const r = drawMiner(ctx, fx, fy, pose, bob, lampBright, 1, look);
     ctx.restore();
     return { lampX: fx * 2 - r.lampX, lampY: r.lampY, tipX: fx * 2 + 1 - r.tipX, tipY: r.tipY };
   }
@@ -47,9 +65,7 @@ export function drawMiner(ctx: CanvasRenderingContext2D, fx: number, fy: number,
     [-2, -9 + b, 3, 3, '#34509a'],
     [-2, -14 + b, 5, 4, '#e9b48a'],
     [-2, -14 + b, 1, 4, '#c48a64'],
-    [-2, -17 + b, 5, 1, '#f0b42e'],
-    [-3, -16 + b, 6, 1, '#f0b42e'],
-    [-3, -15 + b, 7, 1, '#c98c1e'],
+    ...look.hat.rects.map(([x, y, w, hh, c]): Rect => [x, y + b, w, hh, c]),
   ];
   const sx = fx;
   const sy = fy;
@@ -84,14 +100,19 @@ export function drawMiner(ctx: CanvasRenderingContext2D, fx: number, fy: number,
   ctx.fillRect(sx + 1, sy - 13 + b, 1, 1);
   ctx.fillStyle = '#6a4428';
   ctx.fillRect(sx + 1, sy - 11 + b, 2, 1);
+  for (const [x, y, c] of look.hat.dots ?? []) {
+    ctx.fillStyle = c;
+    ctx.fillRect(sx + x, sy + y + b, 1, 1);
+  }
   // helmet lamp
   const lampX = sx + 3;
   const lampY = sy - 16 + b;
   ctx.fillStyle = lampBright ? '#fffbe0' : '#ffd27a';
   ctx.fillRect(lampX, lampY - 1, 1, 2);
   // pickaxe
-  line(ctx, hStart[0], hStart[1], hEnd[0], hEnd[1], '#9a6434', 1);
-  for (let i = 0; i < headPts.length - 1; i++) line(ctx, headPts[i][0], headPts[i][1], headPts[i + 1][0], headPts[i + 1][1], i === 0 || i === headPts.length - 2 ? '#e0e6ee' : '#9aa3b0', 1);
+  const pk = look.pick;
+  line(ctx, hStart[0], hStart[1], hEnd[0], hEnd[1], pk.handle, 1);
+  for (let i = 0; i < headPts.length - 1; i++) line(ctx, headPts[i][0], headPts[i][1], headPts[i + 1][0], headPts[i + 1][1], i === 0 || i === headPts.length - 2 ? pk.edge : pk.head, 1);
   // front arm + hand
   line(ctx, shoulder[0], shoulder[1], hand[0], hand[1], '#b83a2a', 2);
   ctx.fillStyle = '#e9b48a';
@@ -178,22 +199,26 @@ export function drawTorch(ctx: CanvasRenderingContext2D, x: number, y: number, s
   }
 }
 
-/** A minecart on rails, side view, about 20×10 px. (x, y) = bottom centre. */
-export function drawMinecart(ctx: CanvasRenderingContext2D, x: number, y: number, time: number, moving: boolean): void {
+/** A minecart on rails, side view, about 20×10 px. (x, y) = bottom centre.
+ *  withCargo = false leaves the load off (draw it with drawCartCargo behind a
+ *  rider instead). */
+export function drawMinecart(ctx: CanvasRenderingContext2D, x: number, y: number, time: number, moving: boolean, look: CartLook = DEFAULT_CART_LOOK, withCargo = true): void {
   const o = '#0b0c10';
   const bx = x - 10;
   const by = y - 11;
+  const { paint, trim, wheels } = look;
   ctx.fillStyle = o;
   ctx.fillRect(bx - 1, by - 1, 22, 10);
-  ctx.fillStyle = '#4a505c';
+  if (withCargo) drawCartCargo(ctx, x, y, look);
+  ctx.fillStyle = paint.base;
   ctx.fillRect(bx, by, 20, 8);
-  ctx.fillStyle = '#8a93a3';
+  ctx.fillStyle = trim.rim;
   ctx.fillRect(bx, by, 20, 1);
-  ctx.fillStyle = '#2e323b';
+  ctx.fillStyle = paint.shadow;
   ctx.fillRect(bx + 1, by + 6, 18, 2);
   ctx.fillRect(bx + 6, by + 1, 1, 5);
   ctx.fillRect(bx + 13, by + 1, 1, 5);
-  ctx.fillStyle = '#6d7584';
+  ctx.fillStyle = trim.rivet;
   ctx.fillRect(bx + 2, by + 2, 1, 1);
   ctx.fillRect(bx + 17, by + 2, 1, 1);
   // wheels: a spoke pixel that turns while rolling
@@ -201,12 +226,24 @@ export function drawMinecart(ctx: CanvasRenderingContext2D, x: number, y: number
   for (const wx of [bx + 4, bx + 15]) {
     ctx.fillStyle = o;
     ctx.fillRect(wx - 2, y - 4, 5, 5);
-    ctx.fillStyle = '#5d636f';
+    ctx.fillStyle = wheels.hub;
     ctx.fillRect(wx - 1, y - 3, 3, 3);
-    ctx.fillStyle = '#b8c0cc';
-    const sp = [[0, -1], [1, 0], [0, 1], [-1, 0]][turn];
-    ctx.fillRect(wx + sp[0], y - 2 + sp[1], 1, 1);
+    if (wheels.spoke) {
+      ctx.fillStyle = wheels.spoke;
+      const sp = [[0, -1], [1, 0], [0, 1], [-1, 0]][turn];
+      ctx.fillRect(wx + sp[0], y - 2 + sp[1], 1, 1);
+    } else {
+      ctx.fillStyle = wheels.cap ?? '#8a93a3';
+      ctx.fillRect(wx, y - 2, 1, 1);
+    }
   }
+}
+
+/** The cart's load: a little heap resting on the rim. Same frame as drawMinecart. */
+export function drawCartCargo(ctx: CanvasRenderingContext2D, x: number, y: number, look: CartLook = DEFAULT_CART_LOOK): void {
+  const rows = look.cargo.rows;
+  if (!rows) return;
+  drawMatrix(ctx, rows, look.cargo.pal, x - 8, y - 11 - rows.length);
 }
 
 /** A hanging plank sign with a theme icon. (x, y) = top centre of the chain. */

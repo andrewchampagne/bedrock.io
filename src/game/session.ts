@@ -14,7 +14,7 @@ import { dateKey, delveNumber } from '../logic/daily';
 import { variantForDepth } from '../logic/scoring';
 import { dailySet, practiceSet } from '../logic/sets';
 import {
-  addGemToCodex, addSeen, loadDaily, loadSeen, recordDailyFinished, saveDaily,
+  addGemToCodex, addSeen, loadDaily, loadSeen, recordDailyFinished, recordDeepest, saveDaily,
   type DelveKind, type DelveRecord, type EndReason, type RoundRecord, type Stats,
 } from '../logic/storage';
 import { FORK_AFTER, SHAFT_SIZES, TUNNEL_DIGS, firstCategory, forkOptions, shaftBoards, shaftStart, type Side } from '../logic/tunnels';
@@ -210,6 +210,7 @@ function closeBoard(s: Session, endedBy: EndReason): BoardOutcome {
     gem = gemFor(count, variantForDepth(depthAfter));
     isNewGem = addGemToCodex(gem.id, s.rec.key);
   }
+  recordDeepest(depthAfter);
   const round: RoundRecord = { boardId: board?.id ?? '', guesses: cur.guesses, found: cur.found, count, depthGain, gemId: gem?.id ?? null, endedBy };
   s.rec.rounds.push(round);
   s.rec.current = null;
